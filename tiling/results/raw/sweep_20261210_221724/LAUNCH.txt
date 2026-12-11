@@ -1,0 +1,8 @@
+PID: 58728 (python3 scripts/sweep.py), wrapped by caffeinate -i PID 58730
+dir: tiling/results/raw/sweep_20261210_221724
+start: 2026-12-10 22:17:24 local (approx; from directory stamp)
+command: nohup caffeinate -i python3 scripts/sweep.py --yes-full --min-ms 100 --out-dir results/raw/sweep_20261210_221724 > sweep.log 2>&1 &
+config: full grid (no T pruning), 800 configs, min-ms 100, warmup 1, cooldown 2 s, seed 554, AC power
+estimate (extrapolation, not a measurement): 2.48 h (constant rate, optimistic) to 4.61 h (power-law); limit 10 h -> no pruning
+expected finish: about 00:45 to 03:00 local on 2026-12-11
+resume if interrupted: python3 scripts/sweep.py --yes-full --min-ms 100 --resume <dir>
