@@ -1,0 +1,14 @@
+configs=72  IQR/median>5%: 0 (0.0%)  gate<=20%: PASS
+checks: 72/72 PASS
+inner: min=1 max=37609; reps per config: [7]
+worst 10 (IQR/median, build kernel dtype n T, median_ns, rep index of slowest rep, inner):
+    4.11%  default accel f 512 0  median_ns=156212  slowest_rep=5  inner=660
+    3.12%  novec jki f 128 0  median_ns=1935594  slowest_rep=0  inner=56
+    2.55%  default ijk d 512 0  median_ns=101045875  slowest_rep=2  inner=1
+    1.99%  novec jki d 512 0  median_ns=612568125  slowest_rep=3  inner=1
+    1.83%  novec ijk d 512 0  median_ns=99778542  slowest_rep=0  inner=1
+    1.77%  novec ijk d 256 0  median_ns=9779352  slowest_rep=0  inner=11
+    1.53%  default tiled d 128 16  median_ns=411638  slowest_rep=3  inner=273
+    1.42%  novec ikj d 256 0  median_ns=2687060  slowest_rep=1  inner=39
+    1.31%  default tiled d 512 64  median_ns=20276175  slowest_rep=3  inner=5
+    1.24%  novec kij f 512 0  median_ns=20285875  slowest_rep=3  inner=5

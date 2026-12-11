@@ -1,0 +1,106 @@
+power: "Now drawing from 'AC Power'"  AC=True
+plan: 72 configs after static caps (0 skipped)  [tiled 18, naive 48, accel 6]
+make -s: rc=0 []
+make -s test: rc=0 ['ALL TESTS PASSED']
+make -s NOVEC=1: rc=0 []
+make -s NOVEC=1 test: rc=0 ['ALL TESTS PASSED']
+calibration GFLOPS (n=256, n=512), 1 rep each:
+  ('default', 'accel', 'd'): 400.851, 433.426
+  ('default', 'accel', 'f'): 1360.296, 1662.994
+  ('default', 'ijk', 'd'): 3.581, 2.621
+  ('default', 'ijk', 'f'): 3.598, 3.077
+  ('default', 'ikj', 'd'): 17.874, 17.159
+  ('default', 'ikj', 'f'): 34.610, 34.227
+  ('default', 'tiled', 'd'): 15.599, 11.094
+  ('default', 'tiled', 'f'): 20.724, 19.005
+  ('novec', 'ijk', 'd'): 3.571, 2.627
+  ('novec', 'ijk', 'f'): 3.574, 3.070
+  ('novec', 'ikj', 'd'): 13.310, 13.179
+  ('novec', 'ikj', 'f'): 12.969, 13.246
+  ('novec', 'jik', 'd'): 3.417, 2.296
+  ('novec', 'jik', 'f'): 3.514, 3.144
+  ('novec', 'jki', 'd'): 0.598, 0.462
+  ('novec', 'jki', 'f'): 0.668, 0.583
+  ('novec', 'kij', 'd'): 12.527, 12.635
+  ('novec', 'kij', 'f'): 13.069, 13.618
+  ('novec', 'kji', 'd'): 0.610, 0.471
+  ('novec', 'kji', 'f'): 0.695, 0.590
+after dynamic caps: 72 configs; 0 skipped total (see skipped.csv)
+min_ms=100.0 warmup=1 cooldown=2.0 overhead_s=0.5 configs=72 T_grid=[8, 12, 16, 24, 32, 40, 48, 56, 64, 72, 80, 96, 112, 128, 160, 192, 256, 384, 512]
+ESTIMATED runtime (constant calibrated rate (optimistic)): 0.07 h  (264 s)  -- extrapolation, not a measurement
+ESTIMATED runtime (power-law extrapolated rate): 0.07 h  (268 s)  -- extrapolation, not a measurement
+resume: 0 done, 72 to run
+[1/72] default tiled d n=256 T=32 reps=7  elapsed 0.0 min  (initial est total 4 min)
+[2/72] novec kji d n=128 T=0 reps=7  elapsed 0.1 min  (initial est total 4 min)
+[3/72] default ikj f n=128 T=0 reps=7  elapsed 0.1 min  (initial est total 4 min)
+[4/72] default accel f n=256 T=0 reps=7  elapsed 0.2 min  (initial est total 4 min)
+[5/72] default tiled d n=128 T=64 reps=7  elapsed 0.2 min  (initial est total 4 min)
+[6/72] default ijk f n=128 T=0 reps=7  elapsed 0.3 min  (initial est total 4 min)
+[7/72] novec ijk d n=128 T=0 reps=7  elapsed 0.3 min  (initial est total 4 min)
+[8/72] default accel f n=512 T=0 reps=7  elapsed 0.4 min  (initial est total 4 min)
+[9/72] novec ikj d n=128 T=0 reps=7  elapsed 0.4 min  (initial est total 4 min)
+[10/72] default tiled d n=128 T=32 reps=7  elapsed 0.5 min  (initial est total 4 min)
+[11/72] novec kji d n=512 T=0 reps=7  elapsed 0.6 min  (initial est total 4 min)
+[12/72] novec ikj d n=512 T=0 reps=7  elapsed 0.7 min  (initial est total 4 min)
+[13/72] default tiled f n=256 T=64 reps=7  elapsed 0.7 min  (initial est total 4 min)
+[14/72] default accel d n=512 T=0 reps=7  elapsed 0.8 min  (initial est total 4 min)
+[15/72] default ijk d n=256 T=0 reps=7  elapsed 0.8 min  (initial est total 4 min)
+[16/72] default ikj d n=512 T=0 reps=7  elapsed 0.9 min  (initial est total 4 min)
+[17/72] novec jki d n=256 T=0 reps=7  elapsed 0.9 min  (initial est total 4 min)
+[18/72] novec jik f n=128 T=0 reps=7  elapsed 1.0 min  (initial est total 4 min)
+[19/72] default ijk f n=512 T=0 reps=7  elapsed 1.0 min  (initial est total 4 min)
+[20/72] default tiled d n=512 T=32 reps=7  elapsed 1.1 min  (initial est total 4 min)
+[21/72] novec jki f n=512 T=0 reps=7  elapsed 1.2 min  (initial est total 4 min)
+[22/72] default ijk d n=512 T=0 reps=7  elapsed 1.3 min  (initial est total 4 min)
+[23/72] default accel f n=128 T=0 reps=7  elapsed 1.3 min  (initial est total 4 min)
+[24/72] default tiled f n=512 T=16 reps=7  elapsed 1.4 min  (initial est total 4 min)
+[25/72] novec jik d n=256 T=0 reps=7  elapsed 1.4 min  (initial est total 4 min)
+[26/72] novec jik f n=256 T=0 reps=7  elapsed 1.5 min  (initial est total 4 min)
+[27/72] novec kji f n=512 T=0 reps=7  elapsed 1.6 min  (initial est total 4 min)
+[28/72] default tiled d n=256 T=64 reps=7  elapsed 1.6 min  (initial est total 4 min)
+[29/72] default tiled d n=512 T=16 reps=7  elapsed 1.7 min  (initial est total 4 min)
+[30/72] default tiled f n=128 T=16 reps=7  elapsed 1.7 min  (initial est total 4 min)
+[31/72] novec jki d n=128 T=0 reps=7  elapsed 1.8 min  (initial est total 4 min)
+[32/72] novec kij d n=512 T=0 reps=7  elapsed 1.8 min  (initial est total 4 min)
+[33/72] default accel d n=256 T=0 reps=7  elapsed 1.9 min  (initial est total 4 min)
+[34/72] novec jki f n=256 T=0 reps=7  elapsed 1.9 min  (initial est total 4 min)
+[35/72] novec jik f n=512 T=0 reps=7  elapsed 2.0 min  (initial est total 4 min)
+[36/72] novec ikj f n=512 T=0 reps=7  elapsed 2.1 min  (initial est total 4 min)
+[37/72] default tiled f n=128 T=64 reps=7  elapsed 2.1 min  (initial est total 4 min)
+[38/72] default ikj d n=256 T=0 reps=7  elapsed 2.2 min  (initial est total 4 min)
+[39/72] default tiled f n=512 T=64 reps=7  elapsed 2.2 min  (initial est total 4 min)
+[40/72] novec ijk f n=128 T=0 reps=7  elapsed 2.3 min  (initial est total 4 min)
+[41/72] novec jik d n=128 T=0 reps=7  elapsed 2.3 min  (initial est total 4 min)
+[42/72] novec kji f n=128 T=0 reps=7  elapsed 2.4 min  (initial est total 4 min)
+[43/72] novec jik d n=512 T=0 reps=7  elapsed 2.4 min  (initial est total 4 min)
+[44/72] novec ijk f n=256 T=0 reps=7  elapsed 2.5 min  (initial est total 4 min)
+[45/72] default tiled f n=256 T=32 reps=7  elapsed 2.5 min  (initial est total 4 min)
+[46/72] novec ijk f n=512 T=0 reps=7  elapsed 2.6 min  (initial est total 4 min)
+[47/72] default ikj d n=128 T=0 reps=7  elapsed 2.6 min  (initial est total 4 min)
+[48/72] novec ijk d n=512 T=0 reps=7  elapsed 2.7 min  (initial est total 4 min)
+[49/72] default tiled f n=128 T=32 reps=7  elapsed 2.7 min  (initial est total 4 min)
+[50/72] default tiled d n=256 T=16 reps=7  elapsed 2.8 min  (initial est total 4 min)
+[51/72] default ikj f n=256 T=0 reps=7  elapsed 2.8 min  (initial est total 4 min)
+[52/72] novec kij f n=512 T=0 reps=7  elapsed 2.9 min  (initial est total 4 min)
+[53/72] default tiled f n=512 T=32 reps=7  elapsed 2.9 min  (initial est total 4 min)
+[54/72] default accel d n=128 T=0 reps=7  elapsed 3.0 min  (initial est total 4 min)
+[55/72] novec kij d n=128 T=0 reps=7  elapsed 3.0 min  (initial est total 4 min)
+[56/72] novec kji f n=256 T=0 reps=7  elapsed 3.1 min  (initial est total 4 min)
+[57/72] default ijk f n=256 T=0 reps=7  elapsed 3.2 min  (initial est total 4 min)
+[58/72] default ijk d n=128 T=0 reps=7  elapsed 3.2 min  (initial est total 4 min)
+[59/72] novec kji d n=256 T=0 reps=7  elapsed 3.3 min  (initial est total 4 min)
+[60/72] novec ikj f n=256 T=0 reps=7  elapsed 3.3 min  (initial est total 4 min)
+[61/72] novec kij f n=256 T=0 reps=7  elapsed 3.4 min  (initial est total 4 min)
+[62/72] novec ijk d n=256 T=0 reps=7  elapsed 3.4 min  (initial est total 4 min)
+[63/72] novec jki f n=128 T=0 reps=7  elapsed 3.5 min  (initial est total 4 min)
+[64/72] novec jki d n=512 T=0 reps=7  elapsed 3.6 min  (initial est total 4 min)
+[65/72] default tiled d n=128 T=16 reps=7  elapsed 3.7 min  (initial est total 4 min)
+[66/72] novec ikj d n=256 T=0 reps=7  elapsed 3.7 min  (initial est total 4 min)
+[67/72] default tiled f n=256 T=16 reps=7  elapsed 3.8 min  (initial est total 4 min)
+[68/72] default tiled d n=512 T=64 reps=7  elapsed 3.8 min  (initial est total 4 min)
+[69/72] novec kij f n=128 T=0 reps=7  elapsed 3.9 min  (initial est total 4 min)
+[70/72] novec kij d n=256 T=0 reps=7  elapsed 3.9 min  (initial est total 4 min)
+[71/72] novec ikj f n=128 T=0 reps=7  elapsed 4.0 min  (initial est total 4 min)
+[72/72] default ikj f n=512 T=0 reps=7  elapsed 4.0 min  (initial est total 4 min)
+measured run time 243 s for 72 configs; extrapolated estimate for the same configs was 268 s
+DONE: results/raw/pilot2_20261210_min100/sweep.csv + _summary.csv in results/raw/pilot2_20261210_min100

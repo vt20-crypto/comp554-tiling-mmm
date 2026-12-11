@@ -1,0 +1,31 @@
+power: "Now drawing from 'AC Power'"  AC=True
+plan: 810 configs after static caps (30 skipped)  [tiled 552, naive 226, accel 32]
+make -s: rc=0 []
+make -s test: rc=0 ['ALL TESTS PASSED']
+make -s NOVEC=1: rc=0 []
+make -s NOVEC=1 test: rc=0 ['ALL TESTS PASSED']
+calibration GFLOPS (n=256, n=512), 1 rep each:
+  ('default', 'accel', 'd'): 398.665, 433.952
+  ('default', 'accel', 'f'): 1348.922, 1654.028
+  ('default', 'ijk', 'd'): 3.533, 2.665
+  ('default', 'ijk', 'f'): 3.599, 3.080
+  ('default', 'ikj', 'd'): 17.329, 16.713
+  ('default', 'ikj', 'f'): 35.001, 32.872
+  ('default', 'tiled', 'd'): 14.451, 10.711
+  ('default', 'tiled', 'f'): 20.608, 18.383
+  ('novec', 'ijk', 'd'): 3.318, 2.675
+  ('novec', 'ijk', 'f'): 3.473, 3.067
+  ('novec', 'ikj', 'd'): 13.023, 13.072
+  ('novec', 'ikj', 'f'): 12.846, 13.253
+  ('novec', 'jik', 'd'): 3.447, 2.310
+  ('novec', 'jik', 'f'): 3.519, 3.143
+  ('novec', 'jki', 'd'): 0.598, 0.463
+  ('novec', 'jki', 'f'): 0.668, 0.583
+  ('novec', 'kij', 'd'): 12.298, 12.356
+  ('novec', 'kij', 'f'): 13.037, 13.253
+  ('novec', 'kji', 'd'): 0.608, 0.468
+  ('novec', 'kji', 'f'): 0.696, 0.589
+after dynamic caps: 800 configs; 40 skipped total (see skipped.csv)
+min_ms=100.0 warmup=1 cooldown=2.0 overhead_s=0.5 configs=800 T_grid=[8, 12, 16, 24, 32, 40, 48, 56, 64, 72, 80, 96, 112, 128, 160, 192, 256, 384, 512]
+ESTIMATED runtime (constant calibrated rate (optimistic)): 2.48 h  (8942 s)  -- extrapolation, not a measurement
+ESTIMATED runtime (power-law extrapolated rate): 4.49 h  (16170 s)  -- extrapolation, not a measurement

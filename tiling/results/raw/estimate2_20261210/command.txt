@@ -1,0 +1,2 @@
+VECLIB_MAXIMUM_THREADS=1 scripts/sweep.py --estimate --min-ms 100 --out-dir results/raw/estimate2_20261210
+seed=554
