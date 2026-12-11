@@ -1,0 +1,6 @@
+bin/memlat --mode size  --reps 7 --out results/raw/memlat_v1/size.csv
+bin/memlat --mode assoc --reps 7 --out results/raw/memlat_v1/assoc_l1.csv
+bin/memlat --mode assoc --l2 --reps 7 --out results/raw/memlat_v1/assoc_l2.csv
+bin/memlat --mode tlb   --reps 7 --out results/raw/memlat_v1/tlb.csv
+python3 -I analysis/memlat_knees.py --json results/raw/memlat_v1/knees.json results/raw/memlat_v1/size.csv results/raw/memlat_v1/assoc_l1.csv results/raw/memlat_v1/tlb.csv
+python3 -I analysis/memlat_knees.py results/raw/memlat_v1/assoc_l2.csv

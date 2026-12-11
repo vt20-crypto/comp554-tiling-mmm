@@ -1,0 +1,13 @@
+model: tile_model.py v1
+alloc_assumption: page_aligned
+ways_key: l1_ways_est_maxstep
+L1_bytes_per_way=16384 page=16384 VIPT_alias_free(L1/ways<=page)=True
+params_env: results/raw/model_v0/env.txt sha256=0aa8e76a61343fe1a44845e28669bfacb56c961f057980f6f0c404a1a90281ae
+parsed: L1D=131072 L2=16777216 line=128 page=16384
+knees: results/raw/memlat_v1/knees.json sha256=15c8cef8153b949d9d08a4b087e8d2728684013bbae4878f7d15702924890304
+assoc_ways_used: 8
+dtlb_entries_used: 128
+usable_fraction: 1.0
+sensitivity_assumptions: ways=(4, 8, 16) dtlb_entries=(64, 256) (assumed, not measured)
+grid: /Users/aneeshthatiparti/Documents/GitHub/comp554/tiling/model/sweep_grid.json sha256=0325816ee95c2e870674769f4d828c3057df78d4408e0ca32a418735dc919bb7
+predictions_sha256: ef8868e04c2e849a22f2cbb4fb8682a84f96cb4d7b162702dfbfee9269f70a09

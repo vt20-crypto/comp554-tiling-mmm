@@ -35,7 +35,7 @@ Options: `--kernel` ijk|ikj|jik|jki|kij|kji|tiled|accel (+ test-only broken_skip
 `--dtype d|f`; `--reps R` (default 5); `--warmup W` (default 1); `--qos p|e|none`;
 `--out file.csv` (appends); `--check 0|1`.
 
-Method: buffers 128-byte aligned (posix_memalign); A, B from a splitmix64 PRNG in
+Method: A, B, C allocated 16 KiB-page-aligned (posix_memalign 16384), so their bases are identical mod page and relative cache-set offsets are known; base addresses are recorded in the summary CSV and stdout; A, B from a splitmix64 PRNG in
 [-1,1] with fixed seeds (deterministic); C is zeroed with memset before every warm-up and
 measured rep, outside the timed region; timer is `clock_gettime_nsec_np(CLOCK_UPTIME_RAW)`;
 GFLOPS = 2n^3 / ns. QoS: `p` = QOS_CLASS_USER_INTERACTIVE, `e` = QOS_CLASS_BACKGROUND via
@@ -47,7 +47,7 @@ is an upper-bound reference, not same-hardware as the NEON/scalar kernels.
 Per-rep file (`--out X.csv`): `kernel,dtype,n,T,rep,ns,gflops,qos,build`
 (header written if the file is new/empty; rows appended).
 Summary file (`X_summary.csv`, one row per invocation):
-`kernel,dtype,n,T,reps,warmup,qos,build,median_ns,min_ns,q1_ns,q3_ns,iqr_ns,median_gflops,max_gflops,check_err,check_pass`.
+`kernel,dtype,n,T,reps,warmup,qos,build,median_ns,min_ns,q1_ns,q3_ns,iqr_ns,median_gflops,max_gflops,check_err,check_pass,addr_A,addr_B,addr_C`.
 Quartiles use linear interpolation (numpy default); `check_*` are `NA` when `--check 0`.
 The same summary is printed to stdout. Environment/provenance is captured separately by
 `scripts/env_capture.sh OUTFILE [1=NOVEC]` (date, clang version, flags, git commit + dirty flag,

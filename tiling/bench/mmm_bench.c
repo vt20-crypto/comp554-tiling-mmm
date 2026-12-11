@@ -52,10 +52,11 @@ static double quantile(const uint64_t *s, int m, double q) {
   return lo + 1 < m ? s[lo] * (1 - fr) + s[lo + 1] * fr : (double)s[lo];
 }
 
+#define BUF_ALIGN 16384 /* 16 KiB page: A, B, C bases are then identical mod page (known relative cache-set offsets) */
 static void *alloc128(size_t bytes) {
   size_t sz = (bytes + 127) & ~(size_t)127; if (!sz) sz = 128;
   void *p = NULL;
-  if (posix_memalign(&p, 128, sz) != 0) { fprintf(stderr, "alloc of %zu bytes failed\n", sz); exit(2); }
+  if (posix_memalign(&p, BUF_ALIGN, sz) != 0) { fprintf(stderr, "alloc of %zu bytes failed\n", sz); exit(2); }
   return p;
 }
 
@@ -64,13 +65,14 @@ static int is_header_needed(const char *path) {
   fseek(f, 0, SEEK_END); long len = ftell(f); fclose(f); return len == 0;
 }
 
-typedef struct { double err; int pass; } chk_t;
+typedef struct { double err; int pass; uintptr_t aA, aB, aC; } chk_t;
 
 #define DEFINE_RUN(TY, S, EPS, FABS)                                                         \
 static int run_##S(const kentry *ke, int n, int T, int reps, int warmup, int check,          \
                    uint64_t *ns, chk_t *chk) {                                               \
   size_t nn = (size_t)n * n;                                                                 \
   TY *A = alloc128(nn * sizeof(TY)), *B = alloc128(nn * sizeof(TY)), *C = alloc128(nn * sizeof(TY)); \
+  chk->aA = (uintptr_t)A; chk->aB = (uintptr_t)B; chk->aC = (uintptr_t)C;                   \
   rng_state = 0x1234ABCD5678EF01ULL; for (size_t i = 0; i < nn; i++) A[i] = (TY)rng_next();  \
   rng_state = 0x0FEDCBA987654321ULL; for (size_t i = 0; i < nn; i++) B[i] = (TY)rng_next();  \
   for (int r = -warmup; r < reps; r++) {                                                     \
@@ -151,15 +153,17 @@ int main(int argc, char **argv) {
     else snprintf(sp, sizeof sp, "%s_summary.csv", out);
     hdr = is_header_needed(sp); f = fopen(sp, "a");
     if (!f) { perror(sp); return 2; }
-    if (hdr) fprintf(f, "kernel,dtype,n,T,reps,warmup,qos,build,median_ns,min_ns,q1_ns,q3_ns,iqr_ns,median_gflops,max_gflops,check_err,check_pass\n");
+    if (hdr) fprintf(f, "kernel,dtype,n,T,reps,warmup,qos,build,median_ns,min_ns,q1_ns,q3_ns,iqr_ns,median_gflops,max_gflops,check_err,check_pass,addr_A,addr_B,addr_C\n");
     char errs[64]; if (check) snprintf(errs, sizeof errs, "%.6g", chk.err); else strcpy(errs, "NA");
-    fprintf(f, "%s,%c,%d,%d,%d,%d,%s,%s,%.1f,%llu,%.1f,%.1f,%.1f,%.6f,%.6f,%s,%s\n", kname, dtype, n, T, reps, warmup, qos,
+    fprintf(f, "%s,%c,%d,%d,%d,%d,%s,%s,%.1f,%llu,%.1f,%.1f,%.1f,%.6f,%.6f,%s,%s,0x%llx,0x%llx,0x%llx\n", kname, dtype, n, T, reps, warmup, qos,
             BUILD_VARIANT, med, (unsigned long long)sorted[0], q1, q3, q3 - q1, flops / med, flops / (double)sorted[0],
-            errs, check ? (chk.pass ? "PASS" : "FAIL") : "NA");
+            errs, check ? (chk.pass ? "PASS" : "FAIL") : "NA",
+            (unsigned long long)chk.aA, (unsigned long long)chk.aB, (unsigned long long)chk.aC);
     fclose(f);
   }
-  printf("kernel=%s dtype=%c n=%d T=%d reps=%d qos=%s build=%s median_ns=%.0f min_ns=%llu iqr_ns=%.0f median_gflops=%.4f\n",
-         kname, dtype, n, T, reps, qos, BUILD_VARIANT, med, (unsigned long long)sorted[0], q3 - q1, flops / med);
+  printf("kernel=%s dtype=%c n=%d T=%d reps=%d qos=%s build=%s median_ns=%.0f min_ns=%llu iqr_ns=%.0f median_gflops=%.4f addr_A=0x%llx addr_B=0x%llx addr_C=0x%llx\n",
+         kname, dtype, n, T, reps, qos, BUILD_VARIANT, med, (unsigned long long)sorted[0], q3 - q1, flops / med,
+         (unsigned long long)chk.aA, (unsigned long long)chk.aB, (unsigned long long)chk.aC);
   if (check) {
     printf("check: err=%.6g threshold=%.1f %s\n", chk.err, CHECK_THRESHOLD, chk.pass ? "PASS" : "FAIL");
     if (!chk.pass) return 1;

@@ -66,3 +66,28 @@ clustering with printed thresholds; the output is a bracket on the sweep grid, n
 prefetchers (random order largely defeats them but not entirely), the SLC between L2 and DRAM, pseudo-random replacement
 (rises are gradual, so associativity is +-1), physical-page mapping for strides >= 16 KiB (L2 set conflicts are not
 controlled by virtual stride), and TLB walks competing for cache. None of this has been measured yet.
+
+## v1 (frozen before any pilot/sweep; inputs = `results/raw/memlat_v1/` only)
+- Inputs: `results/raw/memlat_v1/knees.json` (memlat run on AC power) and the sysctl record `results/raw/model_v0/env.txt`.
+  Command: `python3 model/tile_model.py --env results/raw/model_v0/env.txt --knees results/raw/memlat_v1/knees.json
+  --ways-key l1_ways_est_maxstep --alloc page_aligned --version v1 --out model/predictions_frozen_v1.csv
+  --detail model/tile_detail_v1.csv --meta model/predictions_frozen_v1.meta.txt`.
+- **L1 associativity key.** The primary rule in `memlat_knees.py` gave `l1_ways_est = 4` (first knee K=5), but the same K=4->5
+  step (0.20->0.67 ns) also appears at the control stride S = 4 KiB where no set conflict is possible, and at every stride, so that
+  value is contaminated by a non-associativity effect (K = 1, 2, 4, 8 chains are anomalously fast, ~0.1-0.2 ns). A secondary
+  rule (largest single latency step per stride >= 16 KiB) was added to the analyzer AFTER seeing this microbenchmark data (no sweep
+  data exists): it gives K = 9 at S = 16, 32, 64 KiB (3/3), ways = 8, consistent with S = 8 KiB (2 sets x 8 ways -> knee K = 17).
+  v1 uses the secondary value (8). Both values are in `knees.json`; the primary (4) remains visible as `sens_W3_conf_w4`.
+  Replacement is pseudo-random, so +-1 applies. L2 associativity was NOT determined (knees inconsistent across strides).
+- **Allocation control.** The harness now allocates A, B, C with `posix_memalign(16384)`, so the three bases are identical mod page and the
+  relative set offsets are known; base addresses are written to the summary CSV (`addr_A/B/C`). The v0 "unknown base offsets" pessimism is
+  replaced by an explicit simulation: for A(ti,tk), B(tk,tj), C(ti,tj) the model sums per-set line counts (`unionmax{w}`) over 4^3
+  evenly spaced tile-index triples and reports `frac_fit{w}`, the fraction of triples whose worst set holds <= w lines (columns in
+  `tile_detail_v1.csv`). The headline feasibility rule is unchanged (`3*maxocc <= w` for the origin tile triple, which is exactly the
+  union occupancy of triple (0,0,0) under page-aligned buffers; i.e. exact, not an upper bound, for that triple).
+- **VIPT.** The L1 is alias-free (index bits inside the page offset, so the virtual page-offset bits determine the L1 set) iff
+  L1_size/ways <= page size. With the measured w = 8: 131072/8 = 16384 B = page size, so the condition holds with equality, and the
+  L1 conflict term is exact for virtual addresses (given w = 8 is right; w = 4 would give 32 KiB > page and it would not hold).
+  The L2 is physically indexed (16 KiB pages map arbitrarily to physical frames), so the L2 conflict term remains an approximation
+  (the model only applies a capacity bound at L2).
+- dTLB: `l1_dtlb_entries_est_lo = 128` (bracket 128..192 entries from the delta knee) is used as e; second-level TLB bracket 3072..4096 is not used.

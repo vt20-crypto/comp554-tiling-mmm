@@ -105,6 +105,25 @@ def do_assoc(rows):
         mk, cnt = collections.Counter(big).most_common(1)[0]
         res.update(l1_ways_est=mk - 1, l1_ways_agree=f"{cnt}/{len(big)} strides >= 16 KiB",
                    l1_ways_rule="ways = (first K on higher plateau) - 1, modal over strides >= 16 KiB")
+    # Secondary rule (added after first look at memlat_v1 data; microbenchmark data only, no sweep data):
+    # the primary rule above is contaminated when a knee appears at the control stride S=4 KiB (no conflicts possible there).
+    # Here: per stride >= 16 KiB take the K with the LARGEST single latency step (K-1 -> K); ways = K-1 if all agree.
+    big_steps = []
+    for s in strides:
+        if s < 16384: continue
+        kk = [k for k in ks if (s, k) in m]; best = None
+        for a, b in zip(kk, kk[1:]):
+            d = m[(s, b)][0] - m[(s, a)][0]
+            if best is None or d > best[0]: best = (d, b)
+        if best: big_steps.append(best[1])
+    if big_steps:
+        mk2, cnt2 = collections.Counter(big_steps).most_common(1)[0]
+        res.update(l1_ways_est_maxstep=mk2 - 1, l1_ways_maxstep_agree=f"{cnt2}/{len(big_steps)} strides >= 16 KiB",
+                   l1_ways_maxstep_rule="ways = (K with largest latency step) - 1, modal over strides >= 16 KiB")
+        print(f"  SECONDARY rule (largest latency step per stride >= 16 KiB): K = {big_steps} -> ways = {mk2-1} ({cnt2}/{len(big_steps)} agree)")
+        ctl = [k for s, k in firsts.get(1, []) if s == 4096]
+        if ctl: print(f"  NOTE: control stride S=4 KiB shows a first knee at K={ctl[0]} although no set conflict is possible there; "
+                      "the primary rule's value is contaminated by that effect.")
     return res
 
 def do_tlb(rows):

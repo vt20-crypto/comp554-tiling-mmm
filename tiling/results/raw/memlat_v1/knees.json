@@ -1,0 +1,112 @@
+{
+ "size": {
+  "plateaus": [
+   {
+    "x_first": 4096,
+    "x_last": 131072,
+    "median_ns": 0.665
+   },
+   {
+    "x_first": 196608,
+    "x_last": 4194304,
+    "median_ns": 6.026949999999999
+   },
+   {
+    "x_first": 6291456,
+    "x_last": 12582912,
+    "median_ns": 7.8478
+   },
+   {
+    "x_first": 16777216,
+    "x_last": 16777216,
+    "median_ns": 16.3283
+   },
+   {
+    "x_first": 25165824,
+    "x_last": 25165824,
+    "median_ns": 25.5659
+   },
+   {
+    "x_first": 33554432,
+    "x_last": 33554432,
+    "median_ns": 55.5533
+   },
+   {
+    "x_first": 50331648,
+    "x_last": 50331648,
+    "median_ns": 75.0647
+   },
+   {
+    "x_first": 67108864,
+    "x_last": 67108864,
+    "median_ns": 113.2956
+   }
+  ],
+  "knees": [
+   {
+    "last_lower_bytes": 131072,
+    "first_higher_bytes": 196608
+   },
+   {
+    "last_lower_bytes": 4194304,
+    "first_higher_bytes": 6291456
+   },
+   {
+    "last_lower_bytes": 12582912,
+    "first_higher_bytes": 16777216
+   },
+   {
+    "last_lower_bytes": 16777216,
+    "first_higher_bytes": 25165824
+   },
+   {
+    "last_lower_bytes": 25165824,
+    "first_higher_bytes": 33554432
+   },
+   {
+    "last_lower_bytes": 33554432,
+    "first_higher_bytes": 50331648
+   },
+   {
+    "last_lower_bytes": 50331648,
+    "first_higher_bytes": 67108864
+   }
+  ]
+ },
+ "assoc": {
+  "first_knee_K_per_stride": {
+   "4096": 5,
+   "8192": 5,
+   "16384": 5,
+   "32768": 5,
+   "65536": 5
+  },
+  "l1_ways_est": 4,
+  "l1_ways_agree": "3/3 strides >= 16 KiB",
+  "l1_ways_rule": "ways = (first K on higher plateau) - 1, modal over strides >= 16 KiB",
+  "l1_ways_est_maxstep": 8,
+  "l1_ways_maxstep_agree": "3/3 strides >= 16 KiB",
+  "l1_ways_maxstep_rule": "ways = (K with largest latency step) - 1, modal over strides >= 16 KiB"
+ },
+ "tlb": {
+  "knees": [
+   {
+    "last_lower_pages": 128,
+    "first_higher_pages": 192
+   },
+   {
+    "last_lower_pages": 3072,
+    "first_higher_pages": 4096
+   }
+  ],
+  "l1_dtlb_entries_est_lo": 128,
+  "l1_dtlb_entries_est_hi": 192,
+  "l2_tlb_entries_est_lo": 3072,
+  "l2_tlb_entries_est_hi": 4096
+ },
+ "inputs": [
+  "results/raw/memlat_v1/size.csv",
+  "results/raw/memlat_v1/assoc_l1.csv",
+  "results/raw/memlat_v1/tlb.csv"
+ ]
+}

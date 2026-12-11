@@ -49,6 +49,29 @@ def tile_set_counts(n, T, s, L, nsets):
         cnt += np.bincount(np.arange(a // L, (a + T * s - 1) // L + 1) % nsets, minlength=nsets)
     return cnt
 
+def tile_counts_at(n, T, s, L, nsets, r0, c0):
+    """Lines per set for the T x T tile whose top-left element is (r0, c0), base address 0 mod page (page-aligned buffers)."""
+    cnt = np.zeros(nsets, dtype=np.int64)
+    for r in range(T):
+        a = ((r0 + r) * n + c0) * s
+        cnt += np.bincount(np.arange(a // L, (a + T * s - 1) // L + 1) % nsets, minlength=nsets)
+    return cnt
+
+def union_stats(n, T, s, L, nsets, ways, naxis=4):
+    """Page-aligned A, B, C (equal base mod page): combined per-set occupancy of A(ti,tk)+B(tk,tj)+C(ti,tj) over a deterministic
+    set of naxis^3 tile-index triples (evenly spaced tile indices). Returns (max occupancy, fraction of triples with max <= ways)."""
+    nt = max(1, n // T); idx = sorted({min(nt - 1, (i * nt) // naxis) for i in range(naxis)})
+    cache = {}
+    def tc(a, b):
+        if (a, b) not in cache: cache[(a, b)] = tile_counts_at(n, T, s, L, nsets, a * T, b * T)
+        return cache[(a, b)]
+    mx = 0; ok = 0; tot = 0
+    for ti in idx:
+        for tk in idx:
+            for tj in idx:
+                m = int((tc(ti, tk) + tc(tk, tj) + tc(ti, tj)).max()); mx = max(mx, m); tot += 1; ok += (m <= ways)
+    return mx, ok / tot
+
 def pages_tile(n, T, s, page):
     pg = set()
     for r in range(T):
@@ -62,6 +85,7 @@ def tile_metrics(n, T, s, P, ways_list):
     for w in ways_list:
         nsets = P["L1"] // (w * L)
         m[f"occ{w}"] = int(tile_set_counts(n, T, s, L, nsets).max())
+        m[f"unionmax{w}"], m[f"frac_fit{w}"] = union_stats(n, T, s, L, nsets, w)
     return m
 
 def feasible(n, s, P, grid, cache_bytes, ways=None, tlb=None, use="W3", cache_metrics=None):
@@ -88,12 +112,15 @@ def sha(path):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--env", required=True); ap.add_argument("--knees")
     ap.add_argument("--out", required=True); ap.add_argument("--detail"); ap.add_argument("--meta")
+    ap.add_argument("--ways-key", default="l1_ways_est", help="knees.json key for L1 associativity (default: primary rule)")
+    ap.add_argument("--alloc", default="unknown", choices=["unknown", "page_aligned"], help="A/B/C base alignment assumption (recorded)")
+    ap.add_argument("--version", default="v0")
     a = ap.parse_args()
     P = parse_env(a.env); grid_path = os.path.join(HERE, "sweep_grid.json"); G = json.load(open(grid_path))
     ways = tlb = None; knees_note = "none (associativity and dTLB entries UNKNOWN)"
     if a.knees:
         kj = json.load(open(a.knees)); knees_note = a.knees
-        ways = (kj.get("assoc") or {}).get("l1_ways_est")
+        ways = (kj.get("assoc") or {}).get(a.ways_key)
         tlb = (kj.get("tlb") or {}).get("l1_dtlb_entries_est_lo")
     ways_list = sorted(set(SENS_WAYS) | ({ways} if ways else set()))
     rows, det = [], []
@@ -128,7 +155,9 @@ def main():
             w = csv.DictWriter(f, fieldnames=list(det[0])); w.writeheader(); w.writerows(det)
     if a.meta:
         with open(a.meta, "w") as f:
-            f.write("model: tile_model.py v0\n")
+            f.write(f"model: tile_model.py {a.version}\n")
+            f.write(f"alloc_assumption: {a.alloc}\nways_key: {a.ways_key}\n")
+            if ways: f.write(f"L1_bytes_per_way={P['L1']//ways} page={P['page']} VIPT_alias_free(L1/ways<=page)={P['L1']//ways <= P['page']}\n")
             f.write(f"params_env: {a.env} sha256={sha(a.env)}\n")
             f.write(f"parsed: L1D={P['L1']} L2={P['L2']} line={P['line']} page={P['page']}\n")
             f.write(f"knees: {knees_note}" + (f" sha256={sha(a.knees)}" if a.knees else "") + "\n")
