@@ -1,0 +1,1 @@
+VECLIB_MAXIMUM_THREADS=1 bin/mmm_bench --kernel ikj --n 256 --dtype d --reps 3 --warmup 1 --qos none --check 1 --out results/raw/smoke/smoke_ikj_n256.csv

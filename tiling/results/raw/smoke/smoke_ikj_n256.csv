@@ -1,0 +1,4 @@
+kernel,dtype,n,T,rep,ns,gflops,qos,build
+ikj,d,256,0,0,3723542,9.011428,none,default
+ikj,d,256,0,1,3414209,9.827879,none,default
+ikj,d,256,0,2,3187750,10.526055,none,default

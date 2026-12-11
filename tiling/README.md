@@ -1,0 +1,75 @@
+# tiling/ - Project 2 implementation workspace (M0-M2)
+
+Row-major n x n `C += A*B` kernels (double and float) plus a benchmark/correctness
+harness for Apple M4 Pro. Status: naive loop orders, corrected 1-level tiled MMM,
+Accelerate reference, harness, tests. No benchmark results are recorded here yet;
+`results/raw/smoke/` is a battery-powered pipeline smoke test, not a result.
+
+## Build
+Run from `tiling/`:
+```
+make              # bin/mmm_bench        (-O3 -mcpu=apple-m4 -std=c11 -Wall -Wextra, no -ffast-math)
+make NOVEC=1      # bin/mmm_bench_novec  (adds -fno-vectorize -fno-slp-vectorize)
+make asm          # build/asm/naive_orders_{default,novec}.s
+```
+Both link `-framework Accelerate` with `-DACCELERATE_NEW_LAPACK`. The build variant
+is compiled in (`BUILD_VARIANT`) and written to every CSV row.
+
+## Test
+```
+make test            # default binary
+make NOVEC=1 test    # NOVEC binary
+```
+Runs the harness with `--check 1` on: 6 naive orders + accel x {d,f} x n in
+{1,2,3,7,16,17,63,64,65,100,129,256}; tiled x T in {1,7,16,32,48,64,100} x {d,f} x same n
+(includes T > n); and a negative control, `broken_skipk` (ikj that skips the last k,
+test-only), which must FAIL the check (n >= 2). Exit status is non-zero on any failure.
+
+## Run
+```
+export VECLIB_MAXIMUM_THREADS=1      # scripts must export this; the harness also setenv()s it
+bin/mmm_bench --kernel ikj --n 512 --dtype d --reps 7 --warmup 2 --qos p --check 1 --out results/raw/x.csv
+```
+Options: `--kernel` ijk|ikj|jik|jki|kij|kji|tiled|accel (+ test-only broken_skipk);
+`--n`; `--T` (tile size, required >= 1 for `tiled`, ignored otherwise, recorded as 0);
+`--dtype d|f`; `--reps R` (default 5); `--warmup W` (default 1); `--qos p|e|none`;
+`--out file.csv` (appends); `--check 0|1`.
+
+Method: buffers 128-byte aligned (posix_memalign); A, B from a splitmix64 PRNG in
+[-1,1] with fixed seeds (deterministic); C is zeroed with memset before every warm-up and
+measured rep, outside the timed region; timer is `clock_gettime_nsec_np(CLOCK_UPTIME_RAW)`;
+GFLOPS = 2n^3 / ns. QoS: `p` = QOS_CLASS_USER_INTERACTIVE, `e` = QOS_CLASS_BACKGROUND via
+`pthread_set_qos_class_self_np`. macOS cannot hard-pin cores; QoS only steers scheduling.
+The `accel` kernel is `cblas_{d,s}gemm` with beta=1, single-threaded; it uses AMX/SME, so it
+is an upper-bound reference, not same-hardware as the NEON/scalar kernels.
+
+## CSV schema
+Per-rep file (`--out X.csv`): `kernel,dtype,n,T,rep,ns,gflops,qos,build`
+(header written if the file is new/empty; rows appended).
+Summary file (`X_summary.csv`, one row per invocation):
+`kernel,dtype,n,T,reps,warmup,qos,build,median_ns,min_ns,q1_ns,q3_ns,iqr_ns,median_gflops,max_gflops,check_err,check_pass`.
+Quartiles use linear interpolation (numpy default); `check_*` are `NA` when `--check 0`.
+The same summary is printed to stdout. Environment/provenance is captured separately by
+`scripts/env_capture.sh OUTFILE [1=NOVEC]` (date, clang version, flags, git commit + dirty flag,
+sysctl cache/core values, `pmset -g batt`, `pmset -g therm`, `sw_vers`). Store one per run batch.
+
+## Correctness criterion
+After the last measured rep (C holds exactly one `A*B`), compare with Accelerate
+(`cblas_dgemm`/`sgemm`, beta=0) in the same precision:
+
+    err = max_ij |C - Cref| / ( n * eps * max|A| * max|B| )      (eps = DBL_EPSILON or FLT_EPSILON)
+
+PASS iff `err <= 10` (NaN fails); exit status 1 on failure, error value printed.
+Justification: rounding error of a length-n dot product is bounded by roughly
+n*u*sum|a||b| with u = eps/2; two different summation orders may differ by about twice that,
+so legitimately reordered kernels land at O(1) or below in this normalisation (the typical
+error for random data is much smaller). A threshold of 10 leaves margin yet is many orders of
+magnitude below a real bug: the skip-last-k kernel gives err ~ 1e13 (double) and ~ 3e4 (float)
+at n=256. Observed: in-order kernels typically match Accelerate to err = 0 (identical rounding),
+so a 0 is not by itself suspicious; the negative control shows the check is not vacuous.
+Limits: a kernel can pass only for the inputs tested (random in [-1,1]); n = 1 is trivially exact.
+
+## Layout
+`src/` kernels (`naive_orders.c`, `tiled.c`, `accel_ref.c`, test-only `broken.c`, `kernels.h`);
+`bench/mmm_bench.c`; `tests/run_tests.sh`; `scripts/env_capture.sh`; `results/raw/`;
+`model/`, `analysis/` (empty so far).

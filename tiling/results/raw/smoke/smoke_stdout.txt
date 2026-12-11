@@ -1,0 +1,2 @@
+kernel=ikj dtype=d n=256 T=0 reps=3 qos=none build=default median_ns=3414209 min_ns=3187750 iqr_ns=267896 median_gflops=9.8279
+check: err=0 threshold=10.0 PASS
