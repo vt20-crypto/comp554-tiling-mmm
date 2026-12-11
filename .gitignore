@@ -1,0 +1,10 @@
+# build outputs
+bin/
+build/
+*.o
+*.dSYM/
+*.s
+# macOS / python
+.DS_Store
+__pycache__/
+*.pyc

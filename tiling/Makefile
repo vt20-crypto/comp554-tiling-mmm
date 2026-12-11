@@ -1,0 +1,48 @@
+# Project 2 tiling workspace. Run `make` from tiling/.
+#   make            default build  -> bin/mmm_bench
+#   make NOVEC=1    no-vectorize   -> bin/mmm_bench_novec
+#   make test       build + run tests (honours NOVEC=1)
+#   make asm        emit assembly for naive_orders.c (both variants) into build/asm/
+CC      := clang
+WARN    := -Wall -Wextra
+BASE    := -O3 -mcpu=apple-m4 -std=c11 $(WARN) -DACCELERATE_NEW_LAPACK
+ifeq ($(NOVEC),1)
+VARIANT := novec
+VEC     := -fno-vectorize -fno-slp-vectorize
+SUFFIX  := _novec
+else
+VARIANT := default
+VEC     :=
+SUFFIX  :=
+endif
+CFLAGS  := $(BASE) $(VEC) -DBUILD_VARIANT=\"$(VARIANT)\"
+LDFLAGS := -framework Accelerate
+OBJDIR  := build/$(VARIANT)
+BIN     := bin/mmm_bench$(SUFFIX)
+SRCS    := src/naive_orders.c src/tiled.c src/accel_ref.c src/broken.c bench/mmm_bench.c
+OBJS    := $(SRCS:%.c=$(OBJDIR)/%.o)
+
+.PHONY: all test clean asm print-flags
+all: $(BIN)
+
+$(BIN): $(OBJS)
+	@mkdir -p bin
+	$(CC) $(CFLAGS) -o $@ $(OBJS) $(LDFLAGS)
+
+$(OBJDIR)/%.o: %.c src/kernels.h
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -Isrc -c -o $@ $<
+
+test: $(BIN)
+	BIN=$(BIN) sh tests/run_tests.sh
+
+asm:
+	@mkdir -p build/asm
+	$(CC) $(BASE) -Isrc -S -o build/asm/naive_orders_default.s src/naive_orders.c
+	$(CC) $(BASE) -fno-vectorize -fno-slp-vectorize -Isrc -S -o build/asm/naive_orders_novec.s src/naive_orders.c
+
+print-flags:
+	@echo "$(CC) $(CFLAGS) | link: $(LDFLAGS)"
+
+clean:
+	rm -rf bin build
