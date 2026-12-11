@@ -1,0 +1,12 @@
+BIN=bin/mmm_bench sh tests/run_tests.sh
+== naive orders + accel (7 kernels x 2 dtypes x 12 n): pass=168 fail=0
+== tiled (7 T x 2 dtypes x 12 n, includes T > n): pass=336 fail=0
+== broken kernel caught: 22/22
+TOTAL: pass=358 fail=0
+ALL TESTS PASSED
+BIN=bin/mmm_bench_novec sh tests/run_tests.sh
+== naive orders + accel (7 kernels x 2 dtypes x 12 n): pass=168 fail=0
+== tiled (7 T x 2 dtypes x 12 n, includes T > n): pass=336 fail=0
+== broken kernel caught: 22/22
+TOTAL: pass=358 fail=0
+ALL TESTS PASSED

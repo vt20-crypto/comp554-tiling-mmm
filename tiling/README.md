@@ -10,7 +10,7 @@ Run from `tiling/`:
 ```
 make              # bin/mmm_bench        (-O3 -mcpu=apple-m4 -std=c11 -Wall -Wextra, no -ffast-math)
 make NOVEC=1      # bin/mmm_bench_novec  (adds -fno-vectorize -fno-slp-vectorize)
-make asm          # build/asm/naive_orders_{default,novec}.s
+make asm          # build/asm/naive_orders_{default,novec}.s and tiled_default.s
 ```
 Both link `-framework Accelerate` with `-DACCELERATE_NEW_LAPACK`. The build variant
 is compiled in (`BUILD_VARIANT`) and written to every CSV row.
@@ -33,28 +33,36 @@ bin/mmm_bench --kernel ikj --n 512 --dtype d --reps 7 --warmup 2 --qos p --check
 Options: `--kernel` ijk|ikj|jik|jki|kij|kji|tiled|accel (+ test-only broken_skipk);
 `--n`; `--T` (tile size, required >= 1 for `tiled`, ignored otherwise, recorded as 0);
 `--dtype d|f`; `--reps R` (default 5); `--warmup W` (default 1); `--qos p|e|none`;
-`--out file.csv` (appends); `--check 0|1`.
+`--out file.csv` (appends); `--check 0|1`; `--min-ms M` (default 100; 0 = one call per rep, as in the pilot).
 
 Method: A, B, C allocated 16 KiB-page-aligned (posix_memalign 16384), so their bases are identical mod page and relative cache-set offsets are known; base addresses are recorded in the summary CSV and stdout; A, B from a splitmix64 PRNG in
 [-1,1] with fixed seeds (deterministic); C is zeroed with memset before every warm-up and
-measured rep, outside the timed region; timer is `clock_gettime_nsec_np(CLOCK_UPTIME_RAW)`;
-GFLOPS = 2n^3 / ns. QoS: `p` = QOS_CLASS_USER_INTERACTIVE, `e` = QOS_CLASS_BACKGROUND via
+measured batch, outside the timed region; timer is `clock_gettime_nsec_np(CLOCK_UPTIME_RAW)`;
+GFLOPS = 2n^3 / ns.
+**Min-time reps (`--min-ms M`)**: before measuring, `inner` (back-to-back kernel calls per timed rep) is calibrated by timing
+batches, scaling by 1.1*M/elapsed until one batch takes >= M ms (cap 2^28); the calibration batches double as warm-up.
+Each rep times `inner` consecutive calls and records total/inner (rounded to ns) as the per-call time; `inner` is
+fixed per invocation and written to the CSV. C is zeroed once before each batch, so inside a batch the kernel does
+`C += A*B` repeatedly (values grow, no overflow at these sizes; timing is data-independent for these kernels). The
+correctness check runs afterwards on a separate, freshly zeroed single call, not on the timed C. `tests/run_tests.sh`
+uses `--min-ms 0`. Added after the pilot failed the noise gate (IQR/median > 5% in 33/72 configs).
+QoS: `p` = QOS_CLASS_USER_INTERACTIVE, `e` = QOS_CLASS_BACKGROUND via
 `pthread_set_qos_class_self_np`. macOS cannot hard-pin cores; QoS only steers scheduling.
 The `accel` kernel is `cblas_{d,s}gemm` with beta=1, single-threaded; it uses AMX/SME, so it
 is an upper-bound reference, not same-hardware as the NEON/scalar kernels.
 
 ## CSV schema
-Per-rep file (`--out X.csv`): `kernel,dtype,n,T,rep,ns,gflops,qos,build`
+Per-rep file (`--out X.csv`): `kernel,dtype,n,T,rep,ns,gflops,qos,build,inner`
 (header written if the file is new/empty; rows appended).
 Summary file (`X_summary.csv`, one row per invocation):
-`kernel,dtype,n,T,reps,warmup,qos,build,median_ns,min_ns,q1_ns,q3_ns,iqr_ns,median_gflops,max_gflops,check_err,check_pass,addr_A,addr_B,addr_C`.
+`kernel,dtype,n,T,reps,warmup,qos,build,median_ns,min_ns,q1_ns,q3_ns,iqr_ns,median_gflops,max_gflops,check_err,check_pass,addr_A,addr_B,addr_C,inner,min_ms`.
 Quartiles use linear interpolation (numpy default); `check_*` are `NA` when `--check 0`.
 The same summary is printed to stdout. Environment/provenance is captured separately by
 `scripts/env_capture.sh OUTFILE [1=NOVEC]` (date, clang version, flags, git commit + dirty flag,
 sysctl cache/core values, `pmset -g batt`, `pmset -g therm`, `sw_vers`). Store one per run batch.
 
 ## Correctness criterion
-After the last measured rep (C holds exactly one `A*B`), compare with Accelerate
+After the timed reps, on a separate freshly zeroed single call (C holds exactly one `A*B`), compare with Accelerate
 (`cblas_dgemm`/`sgemm`, beta=0) in the same precision:
 
     err = max_ij |C - Cref| / ( n * eps * max|A| * max|B| )      (eps = DBL_EPSILON or FLT_EPSILON)

@@ -91,3 +91,16 @@ controlled by virtual stride), and TLB walks competing for cache. None of this h
   The L2 is physically indexed (16 KiB pages map arbitrarily to physical frames), so the L2 conflict term remains an approximation
   (the model only applies a capacity bound at L2).
 - dTLB: `l1_dtlb_entries_est_lo = 128` (bracket 128..192 entries from the delta knee) is used as e; second-level TLB bracket 3072..4096 is not used.
+
+## Threat to validity: anomalously fast short pointer-chase chains, and the choice of w = 8 (added 2026-12-10)
+Very short pointer-chase chains (K <= 8 lines) measured 0.1-0.2 ns per load in `results/raw/memlat_v1/`, which is below any
+plausible L1 hit latency. We **hypothesise** this is load-address/value prediction (or a similar mechanism) on M-series
+cores; the literature for this is to be verified in the literature recheck, and nothing is cited here yet. The mechanism is
+therefore unconfirmed. Consequence: the primary associativity rule (first knee, giving w = 4 at K = 5) is treated as a
+measurement artifact, and the secondary max-step rule (w = 8) was adopted for v1.
+
+Order of events, for the record: the max-step rule was added to `analysis/memlat_knees.py` AFTER seeing the memlat data and
+BEFORE any sweep data existed. The v1 predictions CSV (`model/predictions_frozen_v1.csv`, frozen) keeps the w = 4 result as
+the sensitivity column `sens_W3_conf_w4`. This is a researcher degree of freedom (a rule chosen after seeing microbenchmark
+data) and is listed as a threat to validity. If w = 4 were correct, the L1 would also no longer be alias-free under the
+VIPT argument above (131072/4 = 32 KiB > the 16 KiB page), so the L1 conflict term would only be approximate.

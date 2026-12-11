@@ -2,7 +2,7 @@
 #   make            default build  -> bin/mmm_bench
 #   make NOVEC=1    no-vectorize   -> bin/mmm_bench_novec
 #   make test       build + run tests (honours NOVEC=1)
-#   make asm        emit assembly for naive_orders.c (both variants) into build/asm/
+#   make asm        emit assembly for naive_orders.c (both variants) and tiled.c (default) into build/asm/
 CC      := clang
 WARN    := -Wall -Wextra
 BASE    := -O3 -mcpu=apple-m4 -std=c11 $(WARN) -DACCELERATE_NEW_LAPACK
@@ -45,6 +45,7 @@ asm:
 	@mkdir -p build/asm
 	$(CC) $(BASE) -Isrc -S -o build/asm/naive_orders_default.s src/naive_orders.c
 	$(CC) $(BASE) -fno-vectorize -fno-slp-vectorize -Isrc -S -o build/asm/naive_orders_novec.s src/naive_orders.c
+	$(CC) $(BASE) -Isrc -S -o build/asm/tiled_default.s src/tiled.c
 
 print-flags:
 	@echo "$(CC) $(CFLAGS) | link: $(LDFLAGS)"

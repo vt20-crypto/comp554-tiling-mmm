@@ -9,7 +9,7 @@ pass=0; fail=0; failed=""
 
 run() { # expect_rc kernel dtype n T
   exp=$1; k=$2; d=$3; n=$4; T=$5
-  out=$($BIN --kernel "$k" --dtype "$d" --n "$n" --T "$T" --reps 1 --warmup 0 --check 1 2>&1); rc=$?
+  out=$($BIN --kernel "$k" --dtype "$d" --n "$n" --T "$T" --reps 1 --warmup 0 --min-ms 0 --check 1 2>&1); rc=$?
   if [ "$exp" = 0 ]; then ok=$([ $rc -eq 0 ] && echo 1 || echo 0)
   else ok=$([ $rc -eq 1 ] && echo 1 || echo 0); fi
   if [ "$ok" = 1 ]; then pass=$((pass+1)); else fail=$((fail+1)); failed="$failed\n  $k $d n=$n T=$T rc=$rc: $(echo "$out" | grep check:)"; fi
@@ -27,7 +27,7 @@ b0=$pass; f0=$fail
 caught=0; total=0
 for d in d f; do for n in 2 3 7 16 17 63 64 65 100 129 256; do
   total=$((total+1))
-  $BIN --kernel broken_skipk --dtype $d --n $n --reps 1 --warmup 0 --check 1 >/dev/null 2>&1; rc=$?
+  $BIN --kernel broken_skipk --dtype $d --n $n --reps 1 --warmup 0 --min-ms 0 --check 1 >/dev/null 2>&1; rc=$?
   if [ $rc -eq 1 ]; then caught=$((caught+1)); else fail=$((fail+1)); failed="$failed\n  broken_skipk $d n=$n NOT caught (rc=$rc)"; fi
 done; done
 pass=$((pass+caught))

@@ -30,7 +30,9 @@ TILING = os.path.dirname(HERE)
 GRID = json.load(open(os.path.join(TILING, "model", "sweep_grid.json")))
 SLOW = {"ijk", "jik", "jki", "kji"}
 ORDERS = ["ijk", "ikj", "jik", "jki", "kij", "kji"]
-WARMUP = 1
+WARMUP = 1          # default; overridden by --warmup
+MIN_MS = 100.0      # default; overridden by --min-ms
+OVERHEAD_S = 0.5    # per-config fixed cost assumed in estimates (process start, RNG init, check); checked against the pilot
 
 def sh(cmd, **kw):
     return subprocess.run(cmd, shell=isinstance(cmd, str), capture_output=True, text=True, **kw)
@@ -68,9 +70,9 @@ def static_cap_ok(kernel, n):
     if kernel in ("ikj", "kij"): return n <= 4096
     return True
 
-def run_harness(build, kernel, d, n, T, reps, warmup, out, timeout=None, check=1):
+def run_harness(build, kernel, d, n, T, reps, warmup, out, timeout=None, check=1, min_ms=0.0):
     cmd = [binary(build), "--kernel", kernel, "--n", str(n), "--dtype", d, "--reps", str(reps),
-           "--warmup", str(warmup), "--qos", "p", "--check", str(check), "--out", out]
+           "--warmup", str(warmup), "--qos", "p", "--check", str(check), "--min-ms", str(min_ms), "--out", out]
     if kernel == "tiled": cmd += ["--T", str(T)]
     env = dict(os.environ, VECLIB_MAXIMUM_THREADS="1")
     return sh(cmd, env=env, timeout=timeout), cmd
@@ -105,7 +107,10 @@ def est_seconds(cal, cfg, reps, mode, cooldown):
     b, k, d, n, T = cfg
     key = (b, k, d)
     flop = 2.0 * n ** 3
-    return (WARMUP + reps) * flop / (rate_at(cal, key, n, mode) * 1e9) + cooldown
+    tk = flop / (rate_at(cal, key, n, mode) * 1e9)           # one kernel call, seconds
+    tr = max(tk, 1.1 * MIN_MS / 1e3)                          # one timed rep: inner calls take >= ~1.1*min_ms
+    calib = tk + 1.1 * MIN_MS / 1e3                           # inner-count calibration batches (also warm-up)
+    return calib + (WARMUP + reps) * tr + OVERHEAD_S + cooldown
 
 def reps_for(cal, cfg):
     b, k, d, n, T = cfg
@@ -118,9 +123,15 @@ def main():
     ap.add_argument("--dry-run", action="store_true"); ap.add_argument("--plumbing", action="store_true")
     ap.add_argument("--resume"); ap.add_argument("--out-dir"); ap.add_argument("--seed", type=int, default=554)
     ap.add_argument("--cooldown", type=float, default=2.0); ap.add_argument("--max-config-seconds", type=float, default=120.0)
+    ap.add_argument("--min-ms", type=float, default=100.0, help="min wall time per timed rep (harness --min-ms)")
+    ap.add_argument("--warmup", type=int, default=1, help="warm-up batches per config")
+    ap.add_argument("--T-list", help="comma list overriding the T grid of model/sweep_grid.json (pruning; recorded in command.txt)")
     ap.add_argument("--yes-full", action="store_true", help="required to start the FULL sweep")
     a = ap.parse_args()
 
+    global WARMUP, MIN_MS, GRID
+    WARMUP, MIN_MS = a.warmup, a.min_ms
+    if a.T_list: GRID = dict(GRID, T=[int(x) for x in a.T_list.split(",")])
     ac, acline = on_ac()
     cfgs = plan(a.pilot, a.plumbing)
     # static caps
@@ -177,10 +188,13 @@ def main():
     print(f"after dynamic caps: {len(cfgs)} configs; {len(skipped)} skipped total (see skipped.csv)")
 
     if cal:
+        lines = [f"min_ms={MIN_MS} warmup={WARMUP} cooldown={a.cooldown} overhead_s={OVERHEAD_S} configs={len(cfgs)} T_grid={GRID['T']}"]
         for mode in ("const", "extrap"):
             tot = sum(est_seconds(cal, c, reps_for(cal, c), mode, a.cooldown) for c in cfgs)
-            print(f"ESTIMATED runtime ({'constant calibrated rate (optimistic)' if mode=='const' else 'power-law extrapolated rate'}): "
-                  f"{tot/3600:.2f} h  ({tot:.0f} s)  -- extrapolation, not a measurement")
+            lines.append(f"ESTIMATED runtime ({'constant calibrated rate (optimistic)' if mode=='const' else 'power-law extrapolated rate'}): "
+                         f"{tot/3600:.2f} h  ({tot:.0f} s)  -- extrapolation, not a measurement")
+        print("\n".join(lines))
+        with open(os.path.join(outdir, "runtime_estimate.txt"), "w") as f: f.write("\n".join(lines) + "\n")
     if a.estimate: return 0
 
     random.Random(a.seed).shuffle(cfgs)
@@ -199,13 +213,18 @@ def main():
             print("  thermal limit active (", why, ") sleeping 30 s"); time.sleep(30)
         reps = 1 if a.plumbing else reps_for(cal, c)
         r, cmd = run_harness(b, k, d, n, T, reps, 0 if a.plumbing else WARMUP, outcsv,
-                             timeout=None if cal is None else max(600, 6 * a.max_config_seconds))
+                             timeout=None if cal is None else max(600, 6 * a.max_config_seconds),
+                             min_ms=0.0 if a.plumbing else MIN_MS)
         if r.returncode != 0:
             print("ABORT: harness failed:", " ".join(cmd)); print(r.stdout + r.stderr); return 1
         el = time.time() - t_start
         print(f"[{i+1}/{len(todo)}] {b} {k} {d} n={n} T={T} reps={reps}  elapsed {el/60:.1f} min" +
               (f"  (initial est total {est_left/60:.0f} min)" if est_left else ""), flush=True)
         time.sleep(0 if a.plumbing else a.cooldown)
+    tot = time.time() - t_start
+    msg = f"measured run time {tot:.0f} s for {len(todo)} configs" + (f"; extrapolated estimate for the same configs was {est_left:.0f} s" if est_left else "")
+    print(msg)
+    with open(os.path.join(outdir, "timing.txt"), "a") as f: f.write(msg + "\n")
     print(f"DONE: {outcsv} + _summary.csv in {outdir}")
     return 0
 
