@@ -1,0 +1,2 @@
+VECLIB_MAXIMUM_THREADS=1 scripts/sweep.py --pilot
+seed=554
