@@ -1,0 +1,4 @@
+# no timed measurement here: environment record used as the model's machine-parameter source
+sh scripts/env_capture.sh results/raw/model_v0/env.txt 0
+python3 -I model/tile_model.py --env results/raw/model_v0/env.txt --out model/predictions_frozen_v0.csv --detail model/tile_detail_v0.csv --meta model/predictions_frozen_v0.meta.txt
+# pmset in env.txt shows Battery Power: microbenchmarks were NOT run (power gate), so associativity and TLB are unknown parameters in v0.
