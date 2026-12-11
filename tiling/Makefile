@@ -22,8 +22,13 @@ BIN     := bin/mmm_bench$(SUFFIX)
 SRCS    := src/naive_orders.c src/tiled.c src/accel_ref.c src/broken.c bench/mmm_bench.c
 OBJS    := $(SRCS:%.c=$(OBJDIR)/%.o)
 
-.PHONY: all test clean asm print-flags
+.PHONY: all test clean asm print-flags memlat
 all: $(BIN)
+
+memlat: bin/memlat
+bin/memlat: bench/memlat.c
+	@mkdir -p bin
+	$(CC) -O2 -mcpu=apple-m4 -std=c11 $(WARN) -o $@ $<
 
 $(BIN): $(OBJS)
 	@mkdir -p bin

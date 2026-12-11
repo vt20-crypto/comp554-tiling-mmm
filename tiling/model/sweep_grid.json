@@ -1,0 +1,7 @@
+{
+  "_comment": "Single source of the planned sweep grid; read by scripts/sweep.py and model/tile_model.py.",
+  "n": [64, 96, 128, 192, 256, 384, 512, 768, 1000, 1024, 1536, 2000, 2048, 3000, 3072, 4096],
+  "T": [8, 12, 16, 24, 32, 40, 48, 56, 64, 72, 80, 96, 112, 128, 160, 192, 256, 384, 512],
+  "dtypes": ["d", "f"],
+  "rule_T_gt_n": "configs with T > n are not run (T >= n degenerates to untiled ikj)"
+}
