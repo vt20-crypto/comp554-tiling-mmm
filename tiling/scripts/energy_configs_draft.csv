@@ -1,0 +1,58 @@
+# DRAFT -- the final T list will be chosen AFTER the sweep analysis. Not a result; do not run as-is without review.
+# header: build,kernel,dtype,n,T,mc,kc,nc,qos   (qos p = QOS_CLASS_USER_INTERACTIVE, e = BACKGROUND)
+build,kernel,dtype,n,T,mc,kc,nc,qos
+default,tiled,d,1000,16,,,,p
+default,tiled,d,1000,32,,,,p
+default,tiled,d,1000,64,,,,p
+default,tiled,d,1000,128,,,,p
+default,tiled,d,1000,256,,,,p
+default,tiled,d,1000,512,,,,p
+default,tiled,d,2048,16,,,,p
+default,tiled,d,2048,32,,,,p
+default,tiled,d,2048,64,,,,p
+default,tiled,d,2048,128,,,,p
+default,tiled,d,2048,256,,,,p
+default,tiled,d,2048,512,,,,p
+default,tiled,d,3000,16,,,,p
+default,tiled,d,3000,32,,,,p
+default,tiled,d,3000,64,,,,p
+default,tiled,d,3000,128,,,,p
+default,tiled,d,3000,256,,,,p
+default,tiled,d,3000,512,,,,p
+default,tiled,f,1000,16,,,,p
+default,tiled,f,1000,32,,,,p
+default,tiled,f,1000,64,,,,p
+default,tiled,f,1000,128,,,,p
+default,tiled,f,1000,256,,,,p
+default,tiled,f,1000,512,,,,p
+default,tiled,f,2048,16,,,,p
+default,tiled,f,2048,32,,,,p
+default,tiled,f,2048,64,,,,p
+default,tiled,f,2048,128,,,,p
+default,tiled,f,2048,256,,,,p
+default,tiled,f,2048,512,,,,p
+default,tiled,f,3000,16,,,,p
+default,tiled,f,3000,32,,,,p
+default,tiled,f,3000,64,,,,p
+default,tiled,f,3000,128,,,,p
+default,tiled,f,3000,256,,,,p
+default,tiled,f,3000,512,,,,p
+default,ikj,d,1000,0,,,,p
+default,accel,d,1000,0,,,,p
+default,ikj,d,2048,0,,,,p
+default,accel,d,2048,0,,,,p
+default,ikj,d,3000,0,,,,p
+default,accel,d,3000,0,,,,p
+default,ikj,f,1000,0,,,,p
+default,accel,f,1000,0,,,,p
+default,ikj,f,2048,0,,,,p
+default,accel,f,2048,0,,,,p
+default,ikj,f,3000,0,,,,p
+default,accel,f,3000,0,,,,p
+# --- PLACEHOLDER: neon micro-kernel configs (filled later; harness has no neon kernel yet, so leave commented) ---
+# default,neon,d,1000,64,<mc>,<kc>,<nc>,p
+# --- small E-core subset (qos e) ---
+default,tiled,d,1000,32,,,,e
+default,tiled,d,1000,64,,,,e
+default,tiled,d,1000,256,,,,e
+default,ikj,d,1000,0,,,,e

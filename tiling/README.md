@@ -81,3 +81,22 @@ Limits: a kernel can pass only for the inputs tested (random in [-1,1]); n = 1 i
 `src/` kernels (`naive_orders.c`, `tiled.c`, `accel_ref.c`, test-only `broken.c`, `kernels.h`);
 `bench/mmm_bench.c`; `tests/run_tests.sh`; `scripts/env_capture.sh`; `results/raw/`;
 `model/`, `analysis/` (empty so far).
+
+## Energy measurement (objective O2: energy per GFLOP vs T) -- tooling only, NO results yet
+Files: `scripts/energy_run.py` (driver, root), `analysis/energy_analyze.py`, `scripts/energy_configs_draft.csv` (DRAFT; final T list
+chosen after the sweep analysis), `tests/test_energy_analyze.py` (parser test on a hand-written SYNTHETIC powermetrics sample).
+Per config: 20 s idle baseline, bench run (`--min-ms 10000 --reps 3 --warmup 1 --qos p|e --check 1`, `VECLIB_MAXIMUM_THREADS=1`),
+20 s cool-down, in shuffled order (seed recorded). One `powermetrics -i 100 -s cpu_power,gpu_power,ane_power,thermal --format plist`
+process covers the whole session; every phase start/end is logged to `markers.csv` in CLOCK_REALTIME ns (`time.time_ns()`).
+powermetrics power is Apple's modelled estimate: use for relative comparison on this machine only.
+
+Dry run (no sudo, runs nothing): `scripts/energy_run.py scripts/energy_configs_draft.csv --dry-run`
+Real run -- in your own Terminal, plugged in, other apps closed, after `make` and `make NOVEC=1` as yourself, and ONLY after the
+full sweep has finished (it must not overlap any other benchmark):
+```
+cd ~/Documents/GitHub/comp554/tiling
+sudo scripts/energy_run.py scripts/energy_configs_draft.csv --out-dir results/raw/energy_$(date +%Y%m%d_%H%M%S)
+python3 analysis/energy_analyze.py results/raw/energy_<stamp>      # writes energy_summary.csv with metric definitions in its header
+```
+Expected duration for the 52-config draft: see the dry-run ESTIMATED line (about 85 min); it is a lower bound if a single call of
+a slow kernel exceeds 10 s (e.g. ikj n=3000). Output files are chowned back to the invoking user. `--limit 2` gives a quick smoke test.
