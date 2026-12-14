@@ -6,3 +6,8 @@ config: full grid (no T pruning), 800 configs, min-ms 100, warmup 1, cooldown 2 
 estimate (extrapolation, not a measurement): 2.48 h (constant rate, optimistic) to 4.61 h (power-law); limit 10 h -> no pruning
 expected finish: about 00:45 to 03:00 local on 2026-12-11
 resume if interrupted: python3 scripts/sweep.py --yes-full --min-ms 100 --resume <dir>
+
+# RESUME (after AC-power abort at 631/800)
+resume time: 2026-12-14 17:07:05 CST
+PID: 96327 (caffeinate -dims wrapper; child python3 scripts/sweep.py)
+command: cd /Users/aneeshthatiparti/Documents/GitHub/comp554/tiling && nohup caffeinate -dims python3 scripts/sweep.py --yes-full --min-ms 100 --resume results/raw/sweep_20261210_221724 >> results/raw/sweep_20261210_221724/sweep.log 2>&1 &

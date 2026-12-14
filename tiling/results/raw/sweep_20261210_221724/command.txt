@@ -1,0 +1,2 @@
+VECLIB_MAXIMUM_THREADS=1 scripts/sweep.py --yes-full --min-ms 100 --out-dir results/raw/sweep_20261210_221724
+seed=554

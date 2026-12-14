@@ -1,0 +1,41 @@
+build,kernel,dtype,n,T,reason
+default,ijk,d,3000,0,static cap
+novec,ijk,d,3000,0,static cap
+novec,jik,d,3000,0,static cap
+novec,jki,d,3000,0,static cap
+novec,kji,d,3000,0,static cap
+default,ijk,d,3072,0,static cap
+novec,ijk,d,3072,0,static cap
+novec,jik,d,3072,0,static cap
+novec,jki,d,3072,0,static cap
+novec,kji,d,3072,0,static cap
+default,ijk,d,4096,0,static cap
+novec,ijk,d,4096,0,static cap
+novec,jik,d,4096,0,static cap
+novec,jki,d,4096,0,static cap
+novec,kji,d,4096,0,static cap
+default,ijk,f,3000,0,static cap
+novec,ijk,f,3000,0,static cap
+novec,jik,f,3000,0,static cap
+novec,jki,f,3000,0,static cap
+novec,kji,f,3000,0,static cap
+default,ijk,f,3072,0,static cap
+novec,ijk,f,3072,0,static cap
+novec,jik,f,3072,0,static cap
+novec,jki,f,3072,0,static cap
+novec,kji,f,3072,0,static cap
+default,ijk,f,4096,0,static cap
+novec,ijk,f,4096,0,static cap
+novec,jik,f,4096,0,static cap
+novec,jki,f,4096,0,static cap
+novec,kji,f,4096,0,static cap
+novec,jki,d,1536,0,dynamic cap > 120.0s
+novec,kji,d,1536,0,dynamic cap > 120.0s
+novec,jki,d,2000,0,dynamic cap > 120.0s
+novec,kji,d,2000,0,dynamic cap > 120.0s
+novec,jki,d,2048,0,dynamic cap > 120.0s
+novec,kji,d,2048,0,dynamic cap > 120.0s
+novec,jki,f,2000,0,dynamic cap > 120.0s
+novec,kji,f,2000,0,dynamic cap > 120.0s
+novec,jki,f,2048,0,dynamic cap > 120.0s
+novec,kji,f,2048,0,dynamic cap > 120.0s
