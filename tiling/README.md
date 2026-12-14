@@ -10,7 +10,8 @@ Run from `tiling/`:
 ```
 make              # bin/mmm_bench        (-O3 -mcpu=apple-m4 -std=c11 -Wall -Wextra, no -ffast-math)
 make NOVEC=1      # bin/mmm_bench_novec  (adds -fno-vectorize -fno-slp-vectorize)
-make asm          # build/asm/naive_orders_{default,novec}.s and tiled_default.s
+make asm          # build/asm/naive_orders_{default,novec}.s, tiled_default.s, neon_default.s
+make BINDIR=d BUILDDIR=e ...   # override output dirs (defaults bin, build)
 ```
 Both link `-framework Accelerate` with `-DACCELERATE_NEW_LAPACK`. The build variant
 is compiled in (`BUILD_VARIANT`) and written to every CSV row.
@@ -22,7 +23,8 @@ make NOVEC=1 test    # NOVEC binary
 ```
 Runs the harness with `--check 1` on: 6 naive orders + accel x {d,f} x n in
 {1,2,3,7,16,17,63,64,65,100,129,256}; tiled x T in {1,7,16,32,48,64,100} x {d,f} x same n
-(includes T > n); and a negative control, `broken_skipk` (ikj that skips the last k,
+(includes T > n); NEON x {d,f} x 9 (mc,kc,nc) combos (defaults, tiny, non-multiples of MR/NR, larger than n) x
+n in {1,2,3,7,16,17,63,64,65,100,129,256,257,515}; and a negative control, `broken_skipk` (ikj that skips the last k,
 test-only), which must FAIL the check (n >= 2). Exit status is non-zero on any failure.
 
 ## Run
@@ -30,9 +32,9 @@ test-only), which must FAIL the check (n >= 2). Exit status is non-zero on any f
 export VECLIB_MAXIMUM_THREADS=1      # scripts must export this; the harness also setenv()s it
 bin/mmm_bench --kernel ikj --n 512 --dtype d --reps 7 --warmup 2 --qos p --check 1 --out results/raw/x.csv
 ```
-Options: `--kernel` ijk|ikj|jik|jki|kij|kji|tiled|accel (+ test-only broken_skipk);
+Options: `--kernel` ijk|ikj|jik|jki|kij|kji|tiled|neon|accel (+ test-only broken_skipk);
 `--n`; `--T` (tile size, required >= 1 for `tiled`, ignored otherwise, recorded as 0);
-`--dtype d|f`; `--reps R` (default 5); `--warmup W` (default 1); `--qos p|e|none`;
+`--mc/--kc/--nc` (neon only, 0 = default, see below); `--dtype d|f`; `--reps R` (default 5); `--warmup W` (default 1); `--qos p|e|none`;
 `--out file.csv` (appends); `--check 0|1`; `--min-ms M` (default 100; 0 = one call per rep, as in the pilot).
 
 Method: A, B, C allocated 16 KiB-page-aligned (posix_memalign 16384), so their bases are identical mod page and relative cache-set offsets are known; base addresses are recorded in the summary CSV and stdout; A, B from a splitmix64 PRNG in
@@ -52,10 +54,13 @@ The `accel` kernel is `cblas_{d,s}gemm` with beta=1, single-threaded; it uses AM
 is an upper-bound reference, not same-hardware as the NEON/scalar kernels.
 
 ## CSV schema
-Per-rep file (`--out X.csv`): `kernel,dtype,n,T,rep,ns,gflops,qos,build,inner`
+Per-rep file (`--out X.csv`): `kernel,dtype,n,T,rep,ns,gflops,qos,build,inner,mc,kc,nc`
 (header written if the file is new/empty; rows appended).
 Summary file (`X_summary.csv`, one row per invocation):
-`kernel,dtype,n,T,reps,warmup,qos,build,median_ns,min_ns,q1_ns,q3_ns,iqr_ns,median_gflops,max_gflops,check_err,check_pass,addr_A,addr_B,addr_C,inner,min_ms`.
+`kernel,dtype,n,T,reps,warmup,qos,build,median_ns,min_ns,q1_ns,q3_ns,iqr_ns,median_gflops,max_gflops,check_err,check_pass,addr_A,addr_B,addr_C,inner,min_ms,mc,kc,nc`.
+`mc,kc,nc` are the NEON blocking parameters after defaults (0 for all other kernels). They were appended to the
+schema after the first full sweep (`results/raw/sweep_20261210_221724/`, old schema without them); the harness refuses to append
+to a CSV whose header differs, so old and new schemas cannot be mixed in one file.
 Quartiles use linear interpolation (numpy default); `check_*` are `NA` when `--check 0`.
 The same summary is printed to stdout. Environment/provenance is captured separately by
 `scripts/env_capture.sh OUTFILE [1=NOVEC]` (date, clang version, flags, git commit + dirty flag,
@@ -78,7 +83,7 @@ so a 0 is not by itself suspicious; the negative control shows the check is not 
 Limits: a kernel can pass only for the inputs tested (random in [-1,1]); n = 1 is trivially exact.
 
 ## Layout
-`src/` kernels (`naive_orders.c`, `tiled.c`, `accel_ref.c`, test-only `broken.c`, `kernels.h`);
+`src/` kernels (`naive_orders.c`, `tiled.c`, `neon.c`, `accel_ref.c`, test-only `broken.c`, `kernels.h`);
 `bench/mmm_bench.c`; `tests/run_tests.sh`; `scripts/env_capture.sh`; `results/raw/`;
 `model/`, `analysis/` (empty so far).
 
@@ -100,3 +105,19 @@ python3 analysis/energy_analyze.py results/raw/energy_<stamp>      # writes ener
 ```
 Expected duration for the 52-config draft: see the dry-run ESTIMATED line (about 85 min); it is a lower bound if a single call of
 a slow kernel exceeds 10 s (e.g. ikj n=3000). Output files are chowned back to the invoking user. `--limit 2` gives a quick smoke test.
+
+## NEON Goto/BLIS kernel (`src/neon.c`, `--kernel neon`)
+Two-level cache-blocked GEMM with packing and an intrinsics micro-kernel, `C += A*B`, double and float.
+- Loops: the five BLIS loops jc(NC) / pc(KC) / ic(MC) / jr(NR) / ir(MR). B is packed into a KC x NC panel of NR-wide
+  micro-panels, A into an MC x KC block of MR-tall micro-panels; both zero-padded at the edges. Packing buffers are
+  16 KiB-aligned, allocated once and cached across calls (not thread-safe), freed by `mmm_neon_release()` at harness exit.
+- Micro-kernel (`vfmaq_laneq`): double MR x NR = 8 x 4 (16 accumulator V-registers); float 8 x 8 (16 accumulators).
+  Partial edge tiles run the full kernel into a zeroed local tile and add the valid corner to C with scalar code.
+- Parameters `--mc --kc --nc` (0 = default). Defaults are INITIAL CHOICES derived from the cache sizes, to be tuned by
+  a sweep: double MC/KC/NC = 256/256/2048, float 512/256/2048 (rationale in the `neon.c` header). MC is rounded up to a
+  multiple of MR and NC to NR, then clamped to the problem size; KC is clamped to n. The CSV records the requested values.
+- `--T` is ignored (recorded as 0). `NOVEC=1` does **not** apply: the kernel uses `arm_neon.h` intrinsics, so
+  `mmm_bench_novec` still contains the NEON kernel fully vectorized. Compare NOVEC builds only for the C-loop kernels.
+- Asm check (`make asm` -> `build/asm/neon_default.s`): the micro-kernel is inlined; its k-loop has 16 `fmla` per
+  iteration, 16 accumulators in v0-v7/v16-v23, no stack access in the loop. A code-review bundle is in
+  `docs/neon_review_bundle.md`.

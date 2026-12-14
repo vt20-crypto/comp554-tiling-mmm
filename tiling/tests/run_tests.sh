@@ -15,12 +15,28 @@ run() { # expect_rc kernel dtype n T
   if [ "$ok" = 1 ]; then pass=$((pass+1)); else fail=$((fail+1)); failed="$failed\n  $k $d n=$n T=$T rc=$rc: $(echo "$out" | grep check:)"; fi
 }
 
+runneon() { # dtype n mc kc nc  (--T is passed but must be ignored by neon)
+  d=$1; n=$2; mc=$3; kc=$4; nc=$5
+  out=$($BIN --kernel neon --dtype "$d" --n "$n" --T 77 --mc "$mc" --kc "$kc" --nc "$nc" --reps 1 --warmup 0 --min-ms 0 --check 1 2>&1); rc=$?
+  if [ $rc -eq 0 ]; then pass=$((pass+1)); else fail=$((fail+1)); failed="$failed\n  neon $d n=$n mc=$mc kc=$kc nc=$nc rc=$rc: $(echo "$out" | grep check:)"; fi
+}
+
 sect() { echo "== $1: pass=$pass fail=$fail"; }
 
 for d in d f; do for k in ijk ikj jik jki kij kji accel; do for n in $NS; do run 0 $k $d $n 0; done; done; done
 sect "naive orders + accel (7 kernels x 2 dtypes x 12 n)"
 for d in d f; do for T in $TS; do for n in $NS; do run 0 tiled $d $n $T; done; done; done
 sect "tiled (7 T x 2 dtypes x 12 n, includes T > n)"
+# NEON Goto/BLIS kernel (intrinsics: vectorized in the NOVEC build too, the NOVEC flag does not apply to it).
+# (mc,kc,nc) combos: defaults (0), tiny (below MR/NR; rounded up internally), non-multiples of MR/NR, kc not
+# dividing n, and blocks larger than n.
+NEON_NS="1 2 3 7 16 17 63 64 65 100 129 256 257 515"
+NEON_COMBOS="0,0,0 1,1,1 3,5,7 8,4,8 16,32,12 24,7,20 100,100,100 64,64,64 1000,1000,1000"
+for d in d f; do for c in $NEON_COMBOS; do
+  mc=${c%%,*}; r=${c#*,}; kc=${r%%,*}; nc=${r#*,}
+  for n in $NEON_NS; do runneon $d $n $mc $kc $nc; done
+done; done
+sect "neon (2 dtypes x 9 (mc,kc,nc) combos x 14 n)"
 b0=$pass; f0=$fail
 # Negative control: the broken kernel (skips last k) MUST fail the check (rc=1).
 # n=1 is excluded: skipping the last k is a no-op-free wrong kernel only when n >= 2.

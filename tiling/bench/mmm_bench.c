@@ -29,6 +29,7 @@ typedef struct { const char *name; int tiled; void *fd, *ff; } kentry;
 static const kentry KTAB[] = {
   P(ijk), P(ikj), P(jik), P(jki), P(kij), P(kji),
   { "tiled", 1, (void *)mmm_tiled_d, (void *)mmm_tiled_f },
+  { "neon", 0, (void *)mmm_neon_d, (void *)mmm_neon_f },
   { "accel", 0, (void *)mmm_accel_d, (void *)mmm_accel_f },
   { "broken_skipk", 0, (void *)mmm_broken_skipk_d, (void *)mmm_broken_skipk_f }, /* test-only */
 };
@@ -61,9 +62,15 @@ static void *alloc128(size_t bytes) {
   return p;
 }
 
-static int is_header_needed(const char *path) {
+/* Returns 1 if the file is new/empty (caller writes the header). If it exists with a different first line
+ * (e.g. an older schema without mc,kc,nc) refuse to append: mixing schemas would corrupt the CSV. */
+static int is_header_needed(const char *path, const char *hdr) {
   FILE *f = fopen(path, "r"); if (!f) return 1;
-  fseek(f, 0, SEEK_END); long len = ftell(f); fclose(f); return len == 0;
+  char line[1024]; int have = fgets(line, sizeof line, f) != NULL; fclose(f);
+  if (!have) return 1;
+  line[strcspn(line, "\r\n")] = 0;
+  if (strcmp(line, hdr)) { fprintf(stderr, "%s: existing header differs from this binary's CSV schema; refusing to append\n", path); exit(2); }
+  return 0;
 }
 
 typedef struct { double err; int pass; uintptr_t aA, aB, aC; } chk_t;
@@ -121,12 +128,13 @@ DEFINE_RUN(float, f, FLT_EPSILON, fabsf)
 static void usage(void) {
   fprintf(stderr, "usage: mmm_bench --kernel K --n N [--T T] [--dtype d|f] [--reps R] [--warmup W]\n"
                   "                 [--qos p|e|none] [--out file.csv] [--check 0|1] [--min-ms M]\n"
-                  "kernels: ijk ikj jik jki kij kji tiled accel (broken_skipk is test-only)\n");
+                  "                 [--mc MC --kc KC --nc NC]   (neon only; 0 = default; --T is ignored by neon)\n"
+                  "kernels: ijk ikj jik jki kij kji tiled neon accel (broken_skipk is test-only)\n");
 }
 
 int main(int argc, char **argv) {
   const char *kname = NULL, *out = NULL, *qos = "none";
-  int n = 0, T = 0, reps = 5, warmup = 1, check = 0; char dtype = 'd'; double min_ms = 100.0; long inner = 1;
+  int n = 0, T = 0, reps = 5, warmup = 1, check = 0, mc = 0, kc = 0, nc = 0; char dtype = 'd'; double min_ms = 100.0; long inner = 1;
   for (int i = 1; i < argc; i++) {
     if (i + 1 >= argc) { usage(); return 2; }
     const char *k = argv[i], *v = argv[++i];
@@ -134,6 +142,8 @@ int main(int argc, char **argv) {
     else if (!strcmp(k, "--T")) T = atoi(v); else if (!strcmp(k, "--dtype")) dtype = v[0];
     else if (!strcmp(k, "--reps")) reps = atoi(v); else if (!strcmp(k, "--warmup")) warmup = atoi(v);
     else if (!strcmp(k, "--qos")) qos = v; else if (!strcmp(k, "--out")) out = v;
+    else if (!strcmp(k, "--mc")) mc = atoi(v); else if (!strcmp(k, "--kc")) kc = atoi(v);
+    else if (!strcmp(k, "--nc")) nc = atoi(v);
     else if (!strcmp(k, "--check")) check = atoi(v); else if (!strcmp(k, "--min-ms")) min_ms = atof(v);
     else { fprintf(stderr, "unknown option %s\n", k); usage(); return 2; }
   }
@@ -143,6 +153,9 @@ int main(int argc, char **argv) {
   if (!ke) { fprintf(stderr, "unknown kernel %s\n", kname); usage(); return 2; }
   if (ke->tiled && T < 1) { fprintf(stderr, "kernel tiled requires --T >= 1\n"); return 2; }
   if (!ke->tiled) T = 0;
+  int is_neon = !strcmp(kname, "neon");
+  if (is_neon) { mmm_neon_set_params(mc, kc, nc); mmm_neon_resolved(dtype, &mc, &kc, &nc); }
+  else if (mc || kc || nc) { fprintf(stderr, "--mc/--kc/--nc apply only to kernel neon\n"); return 2; }
 
   accel_init_single_thread(); /* before first Accelerate call */
   if (!strcmp(qos, "p")) pthread_set_qos_class_self_np(QOS_CLASS_USER_INTERACTIVE, 0);
@@ -159,29 +172,31 @@ int main(int argc, char **argv) {
   double med = quantile(sorted, reps, 0.5), q1 = quantile(sorted, reps, 0.25), q3 = quantile(sorted, reps, 0.75);
 
   if (out) {
-    int hdr = is_header_needed(out); FILE *f = fopen(out, "a");
+    static const char H1[] = "kernel,dtype,n,T,rep,ns,gflops,qos,build,inner,mc,kc,nc", H2[] = "kernel,dtype,n,T,reps,warmup,qos,build,median_ns,min_ns,q1_ns,q3_ns,iqr_ns,median_gflops,max_gflops,check_err,check_pass,addr_A,addr_B,addr_C,inner,min_ms,mc,kc,nc";
+    int hdr = is_header_needed(out, H1); FILE *f = fopen(out, "a");
     if (!f) { perror(out); return 2; }
-    if (hdr) fprintf(f, "kernel,dtype,n,T,rep,ns,gflops,qos,build,inner\n");
+    if (hdr) fprintf(f, "%s\n", H1);
     for (int r = 0; r < reps; r++)
-      fprintf(f, "%s,%c,%d,%d,%d,%llu,%.6f,%s,%s,%ld\n", kname, dtype, n, T, r,
-              (unsigned long long)ns[r], flops / (double)ns[r], qos, BUILD_VARIANT, inner);
+      fprintf(f, "%s,%c,%d,%d,%d,%llu,%.6f,%s,%s,%ld,%d,%d,%d\n", kname, dtype, n, T, r,
+              (unsigned long long)ns[r], flops / (double)ns[r], qos, BUILD_VARIANT, inner, mc, kc, nc);
     fclose(f);
     char sp[4096]; size_t L = strlen(out);
     if (L > 4 && !strcmp(out + L - 4, ".csv")) snprintf(sp, sizeof sp, "%.*s_summary.csv", (int)(L - 4), out);
     else snprintf(sp, sizeof sp, "%s_summary.csv", out);
-    hdr = is_header_needed(sp); f = fopen(sp, "a");
+    hdr = is_header_needed(sp, H2); f = fopen(sp, "a");
     if (!f) { perror(sp); return 2; }
-    if (hdr) fprintf(f, "kernel,dtype,n,T,reps,warmup,qos,build,median_ns,min_ns,q1_ns,q3_ns,iqr_ns,median_gflops,max_gflops,check_err,check_pass,addr_A,addr_B,addr_C,inner,min_ms\n");
+    if (hdr) fprintf(f, "%s\n", H2);
     char errs[64]; if (check) snprintf(errs, sizeof errs, "%.6g", chk.err); else strcpy(errs, "NA");
-    fprintf(f, "%s,%c,%d,%d,%d,%d,%s,%s,%.1f,%llu,%.1f,%.1f,%.1f,%.6f,%.6f,%s,%s,0x%llx,0x%llx,0x%llx,%ld,%g\n", kname, dtype, n, T, reps, warmup, qos,
+    fprintf(f, "%s,%c,%d,%d,%d,%d,%s,%s,%.1f,%llu,%.1f,%.1f,%.1f,%.6f,%.6f,%s,%s,0x%llx,0x%llx,0x%llx,%ld,%g,%d,%d,%d\n", kname, dtype, n, T, reps, warmup, qos,
             BUILD_VARIANT, med, (unsigned long long)sorted[0], q1, q3, q3 - q1, flops / med, flops / (double)sorted[0],
             errs, check ? (chk.pass ? "PASS" : "FAIL") : "NA",
-            (unsigned long long)chk.aA, (unsigned long long)chk.aB, (unsigned long long)chk.aC, inner, min_ms);
+            (unsigned long long)chk.aA, (unsigned long long)chk.aB, (unsigned long long)chk.aC, inner, min_ms, mc, kc, nc);
     fclose(f);
   }
-  printf("inner=%ld min_ms=%g kernel=%s dtype=%c n=%d T=%d reps=%d qos=%s build=%s median_ns=%.0f min_ns=%llu iqr_ns=%.0f median_gflops=%.4f addr_A=0x%llx addr_B=0x%llx addr_C=0x%llx\n",
-         inner, min_ms, kname, dtype, n, T, reps, qos, BUILD_VARIANT, med, (unsigned long long)sorted[0], q3 - q1, flops / med,
+  printf("inner=%ld min_ms=%g kernel=%s dtype=%c n=%d T=%d mc=%d kc=%d nc=%d reps=%d qos=%s build=%s median_ns=%.0f min_ns=%llu iqr_ns=%.0f median_gflops=%.4f addr_A=0x%llx addr_B=0x%llx addr_C=0x%llx\n",
+         inner, min_ms, kname, dtype, n, T, mc, kc, nc, reps, qos, BUILD_VARIANT, med, (unsigned long long)sorted[0], q3 - q1, flops / med,
          (unsigned long long)chk.aA, (unsigned long long)chk.aB, (unsigned long long)chk.aC);
+  mmm_neon_release();
   if (check) {
     printf("check: err=%.6g threshold=%.1f %s\n", chk.err, CHECK_THRESHOLD, chk.pass ? "PASS" : "FAIL");
     if (!chk.pass) return 1;
