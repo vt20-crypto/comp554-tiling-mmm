@@ -1,0 +1,7 @@
+POST-HOC T-grid extension (not part of the pre-planned sweep grid)
+Date: 2026-12-14 (run 17:58-18:14 local, AC power, caffeinate -dims, QoS p, VECLIB_MAXIMUM_THREADS=1, --check 1, --min-ms 100, warmup 1, reps 7 (5 if one call est. > 1 s), cooldown 2 s, seed 554).
+Why: in the main sweep (results/raw/sweep_20261210_221724) the empirical best T hit the upper grid edge T=512 at large n (n=1024,1536,2048,3072,4096, both dtypes), so the optimum there was not bracketed. Added T in {640,768,1024} (T < n) for n in {768,1000,1024,1536,2000,2048,3000,3072,4096}, tiled kernel, default build, both dtypes (44 configs), chosen AFTER seeing the main-sweep result. 
+Plus 3 ANCHOR re-runs of main-sweep configs (tiled d n=2048 T=512; tiled f n=3000 T=256; ikj d n=1000 default build) to check between-session consistency. Anchor rows duplicate main-sweep keys: the merge/analysis must exclude them from the data union.
+Code state: main sweep ran from commit ab41cf1 (dirty:true, see its env_default.txt). This run: commit 8fe888f. 'git diff ab41cf1 HEAD -- src/tiled.c' output size =        0 bytes (0 = empty = tiled.c unchanged; last change to tiled.c is 8465cac, 2026-12-10, before the main sweep).
+The harness has since gained columns mc,kc,nc (NEON commit 28c3726) -> sweep.csv / sweep_summary.csv here have those 3 extra columns (0 for tiled/ikj); the main sweep files do not. Merge by column name.
+Driver: scripts/run_list.py scripts/ext_T_configs.csv (see command.txt, configs.csv = run order).

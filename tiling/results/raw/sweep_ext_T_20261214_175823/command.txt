@@ -1,0 +1,2 @@
+VECLIB_MAXIMUM_THREADS=1 scripts/run_list.py scripts/ext_T_configs.csv --out-dir results/raw/sweep_ext_T_20261214_175823 --ref-sweep results/raw/sweep_20261210_221724
+seed=554
