@@ -1,0 +1,11 @@
+% Citations use existing p2_ keys in refs.bib. Miss counts for 128 B lines are our own arithmetic (flagged as derived).
+\section{Background}
+\label{sec:background}
+\subsection{Loop orders and miss counts}
+For $C \mathrel{+}= AB$ with row-major $n\times n$ matrices, the six loop orders differ in which operand is traversed with stride 1. Following CS:APP~\cite{p2_bryant2016csapp}, with 8-byte doubles and 32~B blocks (one miss per four sequential accesses, one per strided access), the misses per inner iteration are 1.25 for \emph{ijk}/\emph{jik}, 0.5 for \emph{kij}/\emph{ikj} and 2.0 for \emph{jki}/\emph{kji}. With a 128~B line a sequential double access misses with probability $1/16$, which would change these to 1.0625, 0.125 and 2.0 (our arithmetic, not a measurement). These are not universal miss counts, and the $1/16$ figure ignores capacity and conflict misses, prefetching and interactions among operands. The grouping, not the absolute numbers, is what the textbook argument predicts.
+
+\subsection{Tiling and the footprint model}
+Tiling restructures the loops over $T\times T$ tiles so that data is reused while it is still cached~\cite{p2_lam1991}. The textbook bound requires the three tiles of $A$, $B$, $C$ to fit: $3T^2 s \le S_{\rm cache}$ for element size $s$. Coleman and McKinley~\cite{p2_coleman1995} show that tile-size selection must also consider cache organization and data layout, because tiles of power-of-two-strided arrays can conflict in the cache. Our model (Section~\ref{sec:model}) makes the footprint line-granular and adds conflict and TLB terms.
+
+\subsection{Goto/BLIS blocking}
+High-performance GEMM libraries use a hierarchy of blocking with packing: Goto and van de Geijn~\cite{p2_goto2008} and BLIS~\cite{p2_vanzee2015} describe five loops around a register-blocked micro-kernel, with a packed $K_c\times N_c$ panel of $B$ and an $M_c\times K_c$ block of $A$ sized for the cache levels. Low et al.~\cite{p2_low2016} show that analytical models of cache parameters can choose these block sizes for BLIS. Our NEON kernel follows this structure (Section~\ref{sec:platform}).

@@ -1,0 +1,109 @@
+% ===== Project 2 body (mergeable): sections prefixed "Project 2:" =====
+\section{Project 2: Why We Picked It}
+\label{sec:p2-why}
+
+Matrix multiplication (GEMM) is the standard example in our course for how the memory hierarchy decides performance. The lecture slides, following Bryant and O'Hallaron~\cite{p2_bryant2016csapp}, compare the six loop orders by misses per inner iteration (1.25 for \emph{ijk}/\emph{jik}, 0.5 for \emph{kij}/\emph{ikj}, 2.0 for \emph{jki}/\emph{kji}) and then introduce tiling, following the classic analysis of blocked algorithms~\cite{p2_lam1991,p2_coleman1995}. GEMM is also the kernel underneath most machine learning and scientific computing, so understanding it is directly useful for performance-engineering careers.
+
+We chose this project for five reasons.
+
+\emph{(1) The course material was written for a different machine.} The slides' Core~i7 example and the 0.25 miss-rate argument assume 32-byte blocks (the slides use 64~B elsewhere). With 8-byte doubles, a 128-byte line would give $1/16=0.0625$ misses per sequential access instead. Apple M-series cores have much larger caches (for example, a 128~KB L1 data cache and a 12~MB L2 shared across the P-cluster on the M1~\cite{p2_catalan2026}). On our team's Mac, an Apple M4~Pro, \texttt{sysctl} reports (measured 2026-11-09) a 128-byte cache line (\texttt{hw.cachelinesize}) and a 16~KB page (\texttt{hw.pagesize}\,=\,16384), against the 32--64-byte lines assumed in the slides. Whether the textbook tile-size rules still hold here is an open, testable question.
+
+\emph{(2) The reference code needs fixing.} The tiled loop on one slide increments the wrong indices in the inner loops, uses undeclared block indices and an undefined tile size $T$, and has no handling for $n \bmod T \neq 0$. Writing a correct version and measuring it is a good way to learn the material.
+
+\emph{(3) Recent Apple GEMM work targets accelerators, not CPU tiling.} Hello SME!~\cite{p2_remke2024sme} and MpGEMM~\cite{p2_deng2025mpgemm} generate or hand-write SME kernels; Bhan~\cite{p2_bhan2026} studies hand-written AMX kernels on the M1 and sweeps panel widths and depths ($N_c$, $K_c$) empirically; H\"ubner et al.~\cite{p2_hubner2025} characterize M1--M4 performance and efficiency for HPC. The closest work is Catalán et al.~\cite{p2_catalan2026} (Future Generation Computer Systems, 2026), which compares the CPU (reference BLIS), AMX, GPU, and Neural Engine across M1--M4~Pro with GEMM and reports GFLOPS and GFLOPS/W measured with \texttt{powermetrics}. Their CPU results use library defaults at a fixed large size ($n=20{,}000$), and they list memory-bound benchmarks and custom kernels with alternative blocking as future work. In our reading, none of these papers studies tile-size selection for plain C or NEON code, a model that uses line size and page size, a cache-oblivious comparison, or energy as a function of tile size. That is the gap we target. We do not claim novelty beyond this reading and will recheck the literature before the final report.
+
+\emph{(4) Established background.} Goto and van de Geijn~\cite{p2_goto2008}, BLIS~\cite{p2_vanzee2015}, and Low et al.~\cite{p2_low2016} show that analytical models of cache parameters can pick blocking sizes for high-end BLAS implementations. Frigo et al.~\cite{p2_frigo1999} and Yotov et al.~\cite{p2_yotov2007} give the cache-oblivious alternative and an experimental comparison in which cache-conscious code won. We want to see how these results look on a new microarchitecture, without hand-written assembly.
+
+\emph{(5) Feasibility.} All our team members can run experiments on a Mac, and Rice NOTS gives us an x86 machine with \texttt{perf} counters. The project needs no special hardware or paid services.
+
+\section{Project 2: Plans}
+\label{sec:p2-plans}
+
+\subsection{Objectives}
+We have four objectives (O1--O4) plus a baseline. They are listed in Table~\ref{tab:obj}. The baseline (B) is the standard loop-order and tiling sweep; we treat it as known material and use it only to validate our setup. O1 is the main contribution.
+
+\begin{table}[t]
+\centering
+\caption{Planned objectives. All CPU code is plain C (with NEON intrinsics where stated).}
+\label{tab:obj}
+\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}p{0.07\columnwidth}p{0.36\columnwidth}p{0.45\columnwidth}@{}}
+\toprule
+ID & Question & Measure \\
+\midrule
+B & Loop orders and 1-level tiling (baseline) & GFLOPS, ns per inner iteration \\
+O1 & Can a footprint model predict the best tile size $T$ on M-series? & Predicted vs.\ empirical $T$, prediction error \\
+O2 & How does energy per GFLOP vary with $T$? & Joules, GFLOPS/W \\
+O3 & Cache-oblivious recursion vs.\ tiled & GFLOPS vs.\ $n$, sensitivity to tuning \\
+O4 & Do miss counts agree with the model on x86? & \texttt{perf} miss rates on NOTS \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Methodology}
+\emph{Platform.} Our primary platform is a team member's Apple Silicon Mac (Apple M4~Pro: 10 performance and 4 efficiency cores, 24~GB unified memory; parameters in Table~\ref{tab:hw}, measured with \texttt{sysctl} on 2026-11-09). Apple's hardware performance counters are hard to access from user code, so we use Rice NOTS x86 nodes for counter-based validation with \texttt{perf}. We will also record OS version and compiler version and flags.
+
+\begin{table}[t]
+\centering
+\caption{Measured cache parameters (M4~Pro, \texttt{sysctl}, 2026-11-09); L1D is per core. Line size 128~B, page 16~KB.}
+\label{tab:hw}
+\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}lcrl@{}}
+\toprule
+Core & Count & L1D & L2 \\
+\midrule
+P & 10 (2$\times$5) & 128~KB & 16~MB/cluster \\
+E & 4 & 64~KB & 4~MB shared \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Implementations.} (i) The six naive loop orders. (ii) A corrected one-level tiled version with edge handling, shown below. (iii) Two-level (L1/L2) tiling plus register blocking. (iv) A NEON SIMD micro-kernel. (v) A cache-oblivious recursive version~\cite{p2_frigo1999}. (vi) Apple Accelerate (\texttt{cblas\_dgemm}/\texttt{sgemm}) as an upper-bound reference only. Accelerate dispatches to matrix hardware (AMX, or SME on newer chips) that our NEON code cannot use~\cite{p2_catalan2026,p2_bhan2026}, so it is not a same-hardware comparison; we report it separately.
+
+{\footnotesize
+\begin{verbatim}
+for (ii=0; ii<n; ii+=T)
+ for (jj=0; jj<n; jj+=T)
+  for (kk=0; kk<n; kk+=T) {
+   im=min(ii+T,n); jm=min(jj+T,n);
+   km=min(kk+T,n);
+   for (i=ii; i<im; i++)
+    for (k=kk; k<km; k++) {
+     r = A[i*n+k];
+     for (j=jj; j<jm; j++)
+      C[i*n+j] += r * B[k*n+j];
+    }
+  }
+\end{verbatim}
+}
+
+\emph{Analytical model (O1).} Following the footprint idea in~\cite{p2_lam1991,p2_coleman1995}, three $T\times T$ tiles of element size $s$ must fit in a cache of capacity $C$: $3T^2 s \le \alpha C$, where $\alpha<1$ accounts for associativity and other data. With the measured P-core L1 of 128~KB ($131072$~B) and doubles ($s=8$), $3T^2\cdot 8 \le 131072$ gives $T^2\le 5461$, i.e., $T\le 73$ before applying $\alpha$ ($T\le 104$ for \texttt{float}). For the 16~MB per-cluster L2 the same bound gives $T\le 836$ for doubles, and on an E-core (64~KB L1) $T\le 52$. A 128-byte line holds 16 doubles, so we will round $T$ to a multiple of 16. We will refine it with (a) line size $L$ (round tile rows to multiples of $L$, so a row of $T$ elements spans $\lceil Ts/L\rceil$ lines), (b) associativity and power-of-two strides, which map tile rows to the same sets, and (c) page size and TLB reach (when the row stride $ns$ exceeds a page, each tile row touches a different page, which limits $T$). We will fit $\alpha$ on a subset of sizes and test on held-out sizes, in the spirit of~\cite{p2_low2016}, and report predicted versus empirically best $T$.
+
+\emph{Sweep.} Matrix sizes $n$ from 64 to 4096, including powers of two and nearby non-powers to expose conflict misses; a range of $T$ values; \texttt{float} and \texttt{double}; single thread first, then P-core versus E-core runs if feasible.
+
+\subsection{Evaluation}
+\emph{Metrics:} GFLOPS ($2n^3$ operations over time), cycles or ns per inner iteration, speedup over the naive version, model prediction error (e.g., relative difference between predicted and best $T$ and the performance gap at the predicted $T$), and energy (Joules, GFLOPS/W) from \texttt{powermetrics} sampled during each run. Miss rates on NOTS come from \texttt{perf} counters (L1 and last-level misses). We will use medians over repeated runs with warm-up, report variation, and verify every kernel against a reference result. We will also place our best kernels on a roofline plot~\cite{p2_williams2009} to show how far they are from the compute and bandwidth limits. We will treat \texttt{powermetrics} numbers as relative comparisons between our own runs on one machine, since Apple describes the tool as suitable for comparing software on its hardware but not other devices~\cite{p2_catalan2026}.
+
+\subsection{Resources}
+A team member's Apple Silicon Mac, Rice NOTS x86 nodes (with \texttt{perf}), a C compiler (Apple clang and GCC), and the public slides. Apple's \texttt{powermetrics} needs administrator rights, which the Mac owner has. We use no paid services.
+
+\subsection{Timeline}
+% TODO: align weeks with official course milestones and the final-report deadline (dates \% TODO).
+We plan about 6 weeks to the final report.
+\emph{Week 1:} confirm cache parameters; naive loop orders; timing and verification harness.
+\emph{Week 2:} corrected tiled code; first $T$ and $n$ sweeps.
+\emph{Week 3:} two-level and register blocking; NEON micro-kernel.
+\emph{Week 4:} analytical model; compare predictions to sweeps.
+\emph{Week 5:} cache-oblivious version; \texttt{powermetrics} energy runs; NOTS \texttt{perf} runs.
+\emph{Week 6:} analysis and writing.
+% TODO: assign team roles.
+
+\subsection{Risks and Mitigations}
+\emph{\texttt{powermetrics} granularity and noise:} the tool samples at a coarse interval and includes background activity; we will use long runs, idle baselines, and repeated trials, and report energy only as relative differences.
+\emph{Thermal throttling:} we will use cool-down gaps, log frequency, and randomize run order.
+\emph{AMX confound:} Accelerate may use matrix hardware, so we keep it as a labeled reference and rely on our own NEON and plain C code for conclusions.
+\emph{No easy hardware counters on macOS:} we validate miss counts on NOTS x86, which is a different cache design, so we state the comparison is of trends, not absolute values. If Apple's Instruments counters prove usable (they are used in~\cite{p2_catalan2026}), we will add them as a stretch goal.
+\emph{Compiler effects:} the compiler may auto-tile or vectorize; we will check the generated code and flags.
+\emph{Time:} if behind schedule, we will drop the cache-oblivious variant (O3) first and keep O1 and O2.

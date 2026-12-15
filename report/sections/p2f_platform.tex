@@ -1,0 +1,51 @@
+\section{Platform and Methodology}
+\label{sec:platform}
+\subsection{Platform and measured parameters}
+All timed runs use one Apple M4~Pro (10 P-cores, 4 E-cores, 24~GB; macOS 27.0, build 26A428; Apple clang 21.0.0, target \texttt{arm64-apple-darwin27.0.0}), plugged in and run under \texttt{caffeinate}. Table~\ref{tab:hw} gives the \texttt{sysctl} values recorded in each run's environment file.
+\begin{table}[t]
+\centering
+\caption{Cache parameters from \texttt{sysctl} (\texttt{hw.perflevel*}); line 128~B, page 16384~B.}
+\label{tab:hw}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Core & Count & L1D (B) & L2 (B)\\
+\midrule
+P & 10 & 131072 & 16777216\\
+E & 4 & 65536 & 4194304\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Cache-latency microbenchmarks.} The model's unknowns (L1 associativity, TLB entries) are measured with a pointer-chase benchmark (random cyclic permutation, one node per 128~B line, dependent loads, median of 7 repetitions, run on AC power). The L1 size knee lies between 128~KiB (0.665~ns) and 192~KiB (5.439~ns). The L2 plateau spans 192~KiB to 4~MiB (median 6.027~ns), with further steps between 4 and 6~MiB and between 12 and 16~MiB; 64~MiB costs 113.296~ns. A paged-versus-packed chase brackets the L1 dTLB at 128 to 192 entries (reach 2 to 3~MiB) and the second-level TLB at 3072 to 4096 entries. L2 associativity was not determined: the knees were inconsistent across strides.
+
+\emph{L1 associativity and the $w=8$ rule.} The primary analyzer rule (first latency knee, $w=K-1$) gave $w=4$ ($K=5$). However, the same $K{:}4\to5$ step (0.20 to 0.67~ns) also appears at the control stride of 4~KiB, where no set conflict is possible, and chains of 1, 2, 4 and 8 lines are anomalously fast (0.1 to 0.2~ns per load, below any plausible L1 latency). We cannot explain this; load-address or value prediction is an untested, uncited hypothesis. We therefore added a second rule (largest single latency step at strides $\ge 16$~KiB), which gives $K=9$ and $w=8$ at all 3 of 3 strides and is consistent with the 8~KiB stride. This rule was added after seeing the microbenchmark data and before any sweep data existed; it is a researcher degree of freedom (Section~\ref{sec:threats}). The $w=4$ result is kept as a frozen sensitivity column. Replacement appears pseudo-random, so $w$ is uncertain by $\pm1$.
+
+\subsection{Harness}
+The harness (\texttt{bench/mmm\_bench.c}) allocates $A$, $B$, $C$ with 16~KiB alignment, so their bases are congruent modulo the page size. Inputs are drawn from a fixed-seed PRNG in $[-1,1]$. For each configuration it calibrates an inner repeat count so that one timed repetition lasts at least 100~ms, performs a warm-up, then records 5 or 7 repetitions and reports the median and the interquartile range (IQR). GFLOPS is $2n^3$ divided by the median time. Configurations are run in randomized order (seed 554) with a 2~s cool-down. P-core runs use QoS \texttt{USER\_INTERACTIVE} and E-core runs use \texttt{BACKGROUND} through \texttt{pthread\_set\_qos\_class\_self\_np}; macOS cannot pin threads, so QoS only steers scheduling. Accelerate runs with \texttt{VECLIB\_MAXIMUM\_THREADS=1} and is single-threaded.
+
+\emph{Correctness.} After timing, a separate freshly zeroed call is compared with Accelerate in the same precision using $\mathrm{err}=\max_{ij}|C-C_{\rm ref}|/(n\,\epsilon\,\max|A|\max|B|)$; a configuration passes iff $\mathrm{err}\le 10$. A deliberately broken kernel (an \emph{ikj} that skips the last $k$) must fail: at $n=256$ it gives $\mathrm{err}\approx 10^{13}$ (double) and $\approx 3\times10^{4}$ (float). All 846 main-sweep configurations passed.
+
+\subsection{Compiler, flags and the vectorization confound}
+Kernels are built with \texttt{-O3 -mcpu=apple-m4 -std=c11}, without \texttt{-ffast-math}. The \emph{default} build lets clang auto-vectorize; the \emph{NOVEC} build adds \texttt{-fno-vectorize -fno-slp-vectorize}. This matters: auto-vectorization changes the \emph{ikj} loop but barely the \emph{ijk} loop (Section~\ref{sec:results}), so loop-order comparisons use NOVEC, whereas the tiled kernel is measured in the default build and is compared with the default-build plain loops. The NEON micro-kernel uses intrinsics and stays vectorized under NOVEC (only its surrounding C code is affected).
+
+\subsection{The corrected tiled kernel}
+The tiled code on slide~13 of the course notes has these defects: \texttt{i1}, \texttt{j1}, \texttt{k1} are used but not declared; the tile size \texttt{T} is undefined; $n \bmod T \ne 0$ is not handled; a stray \texttt{calloc} appears outside any function; and $C$ is assumed zero-initialized. The two sources also differ: the text layer of the PDF shows the inner loops incrementing \texttt{i++}/\texttt{j++}/\texttt{k++}, while the rendered slide image shows \texttt{i1++}/\texttt{j1++}/\texttt{k1++}. We report both as found and do not assert which was intended. Our version, with \texttt{min()} bounds for edge tiles and the i-k-j order inside a tile:
+{\footnotesize
+\begin{verbatim}
+for (ii=0; ii<n; ii+=T) {
+ iend = min(ii+T, n);
+ for (jj=0; jj<n; jj+=T) {
+  jend = min(jj+T, n);
+  for (kk=0; kk<n; kk+=T) {
+   kend = min(kk+T, n);
+   for (i=ii; i<iend; i++)
+    for (k=kk; k<kend; k++) {
+     r = A[i*n+k];
+     for (j=jj; j<jend; j++)
+      C[i*n+j] += r * B[k*n+j];
+    } } } }
+\end{verbatim}
+}
+\subsection{NEON kernel}
+The NEON kernel is a Goto/BLIS-style five-loop GEMM with packing and an intrinsics micro-kernel ($8\times4$ for double, $8\times8$ for float, 16 accumulator registers). Default requested $(M_c,K_c,N_c)$ is $256/256/2048$ for double and $512/256/2048$ for float (clamped to $n$ and rounded to $M_r$/$N_r$ inside the kernel); these were initial choices derived from cache sizes, then examined by a blocking sweep.

@@ -1,0 +1,133 @@
+% NOTE: results section. Every number comes from tiling/analysis/out/final_20261214/ (summary.txt, tables) -- see p2f_number_audit.md.
+\section{Results}
+\label{sec:results}
+All numbers below are medians of 5 or 7 repetitions on the P-core steering QoS unless stated. The main sweep (800 configurations) and the post-hoc T-extension (46 added configurations) give 846 configurations, 0 missing and all passing the correctness check; 8 of 846 have IQR/median above 5\% (worst 11.5\%).
+
+\subsection{Loop orders (NOVEC)}
+Table~\ref{tab:loop} and Fig.~\ref{fig:loop} show the six loop orders in the NOVEC build at the largest $n$ for which all six were run. The three groups predicted by the miss counts appear in the predicted order: \emph{ikj}/\emph{kij} are fastest (0.1447 and 0.1587~ns per inner iteration in double), \emph{ijk}/\emph{jik} are in the middle (0.8037 and 0.9440~ns), and \emph{jki}/\emph{kji} are slowest (6.4431 and 6.4553~ns). The measured time ratios between groups are much larger than the 1.25:0.5:2.0 miss ratios, as expected since misses are not time. Float shows the same grouping.
+\begin{table}[t]
+\centering
+\caption{NOVEC loop orders at the largest common $n$ (median GFLOPS and ns per inner iteration).}
+\label{tab:loop}
+\footnotesize
+\input{sections/p2f_tab_loop}
+\end{table}
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\columnwidth]{figures/fig1_loop_orders_novec.png}
+\caption{NOVEC loop orders versus $n$ (top: GFLOPS with IQR bars; bottom: ns per inner iteration).}
+\label{fig:loop}
+\end{figure}
+
+\subsection{Vectorization confound}
+Table~\ref{tab:vec} compares default and NOVEC builds. The default build speeds up \emph{ikj} by 1.19$\times$ at $n=1024$ and 1.14$\times$ at $n=4096$ in double, and by 2.36$\times$ and 2.27$\times$ in float, but leaves \emph{ijk} within 0.96$\times$ to 1.02$\times$ at the sizes shown. Comparing tiled (default build) with a NOVEC loop therefore overstates tiling; we compare against the default-build plain loops unless stated.
+\begin{table}[t]
+\centering
+\caption{Default versus NOVEC GFLOPS; ratio = default/NOVEC.}
+\label{tab:vec}
+\footnotesize
+\input{sections/p2f_tab_vec}
+\end{table}
+
+\subsection{Tiled GFLOPS versus $T$ and $n$}
+Fig.~\ref{fig:heat} shows tiled GFLOPS (double) over $n$ and $T$; the best $T$ for each $n$ is starred. For $n$ up to 128 the best tile equals $n$ (an untiled run): 64, 96 and 128 in double. For the non-power-of-two sizes $n\in\{1000, 2000, 3000\}$ the best double tile is small (112, 96, 112), while for $n\in\{1024,2048,3072\}$ it is large (768, 1024, 1024). The best $T$ per size is listed in Table~\ref{tab:bestT}.
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\columnwidth]{figures/fig3_tiled_heatmap_d.png}
+\caption{Tiled GFLOPS (double, default build) by $n$ and $T$; star = best $T$; blank = $T>n$ not run.}
+\label{fig:heat}
+\end{figure}
+
+\subsection{Power-of-two penalty}
+Tiled performance at power-of-two-like sizes is lower than at nearby non-power-of-two sizes (Table~\ref{tab:pow2}): for example double $n=1000$ reaches 23.400 GFLOPS but $n=1024$ only 14.838. The plain default \emph{ikj} loop shows no such drop (16.274 versus 16.481 at the same sizes), and the \emph{ijk} loop falls from 2.523 GFLOPS at $n=2000$ to 0.987 at $n=2048$ (double, default build). We attribute the tiled penalty to set conflicts at power-of-two row strides, but we have no counter measurements, so this is a hypothesis consistent with the conflict term, not a demonstration.
+\begin{table}[t]
+\centering
+\caption{Best tiled GFLOPS at non-power-of-two $n$ versus the next larger power-of-two-like $n$.}
+\label{tab:pow2}
+\footnotesize
+\input{sections/p2f_tab_pow2}
+\end{table}
+
+\subsection{Predicted versus empirical best $T$ (headline)}
+Table~\ref{tab:bestT} lists the empirical best $T^*$ and the frozen predictions; bold marks a prediction equal to $T^*$ (no prediction fell into a tie set without equalling $T^*$). A dash marks a $W_3$ row that was infeasible: no grid $T$ satisfied the constraints. Table~\ref{tab:agg} gives the aggregates (relative error $e_T=(T_{\rm pred}-T^*)/T^*$; gap = relative GFLOPS loss at the measured $T$ nearest the prediction). Fig.~\ref{fig:pred} plots the same data.
+\begin{table}[t]
+\centering
+\caption{Empirical best $T^*$ (main sweep plus post-hoc extension) and frozen predictions $T_{W3}$, $T_{Wb}$. Bold = equals $T^*$; ``--'' = $W_3$ infeasible.}
+\label{tab:bestT}
+\footnotesize
+\input{sections/p2f_tab_bestT}
+\end{table}
+\begin{table}[t]
+\centering
+\caption{Aggregate prediction quality (complete-coverage rows). feas./infeas.: rows with/without a feasible $W_3$ prediction; exact: predicted $T=T^*$; med.$|e_T|$: median absolute relative error.}
+\label{tab:agg}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\input{sections/p2f_tab_agg}
+\end{table}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/fig5_prediction_vs_empirical.png}
+\caption{Empirical best $T$ and frozen predictions (top), and performance gap at the predicted $T$ (bottom). The $w{=}4$ sensitivity column is shown for reference.}
+\label{fig:pred}
+\end{figure*}
+The reuse-critical footprint $W_b$ is the better predictor: it matches $T^*$ in 11 of 32 rows (median $|e_T|$ 0.250, median gap 12.1\%), while $W_3$ is infeasible in 12 of 32 rows and matches in 2 of the 20 feasible ones (median $|e_T|$ 0.542, median gap 28.0\%). These aggregates are not like-for-like: $W_b$ is scored on all 32 rows, $W_3$ only on its 20 feasible rows. The $W_3$ infeasible rows are $n\in\{512,1024,1536,2048,3072,4096\}$ in both precisions, where the empirical best $T$ is 512, 768, 768, 1024, 1024, 512. The $w{=}4$ sensitivity column is no better (2 exact in 20 feasible, median gap 30.9\%). The $W_b$ failures are concentrated at large power-of-two-like $n$: at $n\in\{1024,2048,3072,4096\}$ the model returns $T=8$, the smallest grid value, in 8 rows, losing 58.59\%, 76.63\%, 63.27\% and 77.95\% in double and 71.42\%, 79.36\%, 75.16\% and 85.86\% in float; the maximum gap is 85.9\%. The frozen CSV does not store a feasibility status for $W_b$, so we cannot say whether $T=8$ is a fallback or a feasible result. The conflict term therefore over-penalizes large tiles at these sizes. For non-power-of-two $n$ where it is not binding, $W_b$ is often exact (double $n=64,96,192,384,2000$; float $n=64,96,128,192,384,1000$) and otherwise below $T^*$.
+
+\subsection{Post-hoc T-grid extension}
+In the main sweep the best $T$ sat at the upper grid edge $T=512$ for $n\in\{1024,1536,2048,3072,4096\}$, so the optimum was not bracketed. After seeing this we added $T\in\{640,768,1024\}$ ($T<n$) for 9 values of $n$ (46 configurations per \texttt{configs.csv}, although the run README says 44, plus 3 anchor re-runs). This extension was chosen \emph{after} the main result and is post-hoc. After it, the best $T$ is at the new edge $T=1024$ for $n=2048,3072$ (both precisions) and at the old edge $T=512$ for $n=512,4096$; for $n=1024$ and $1536$ it is 768. Predicted-versus-empirical results above use the combined grid. The optimum is flat for large $n$ (next subsection).
+
+\subsection{Check of the frozen L2-level bound}
+The frozen file also contains \texttt{T\_bound\_L2\_W3}, the largest grid $T$ with $W_3\le16$~MiB. This is a secondary check of an already frozen column, run after the main analysis (\texttt{analysis/l2\_bound\_check.py}). For the 14 $(n,\text{dtype})$ rows with $3n^2s>16$~MiB, the frozen column is 512 in all rows; this equals the maximum value in the frozen grid, so it is censored by the grid; the unrounded $3T^2s\le16$~MiB bound would be about 836 (double) or 1182 (float). Table~\ref{tab:l2} compares it with the empirical best $T$. The bound equals $T^*$ in 2 of 14 rows ($n=4096$), and the gap at $T=512$ is below 10\% for $n=1024,1536,2048,3072$ in both precisions (0.86\% to 9.99\%) and 30.87\% to 36.47\% at $n=1000,2000,3000$, where the best tile is small. The median gap over the 14 rows is 7.565\%.
+\begin{table}[t]
+\centering
+\caption{Gap (\%) at the frozen L2-level bound $T=512$ versus the best $T^*$, for $3n^2s>16$~MiB.}
+\label{tab:l2}
+\footnotesize
+\input{sections/p2f_tab_l2}
+\end{table}
+
+\subsection{Tiled versus plain ikj, NEON and Accelerate}
+Table~\ref{tab:kern} and Fig.~\ref{fig:kern} compare the best tiled kernel, the default-build \emph{ikj}, the NEON kernel with default blocking and single-thread Accelerate. Tiling beats the best plain loop order by at most 1.44$\times$ (double $n=1000$) and is about equal or slower at many other sizes (as low as 0.55$\times$ for float $n=64$ and 0.83$\times$ for double $n=4096$). The NEON kernel is 2.23$\times$ to 5.53$\times$ faster than the best tiled code. Accelerate reaches 359.841 to 475.844 GFLOPS in double and 967.321 to 1893.025 GFLOPS in float; NEON reaches 0.11 to 0.14 of Accelerate in double and 0.06 to 0.10 in float. Accelerate is reported to use the matrix coprocessor (AMX/SME)~\cite{p2_catalan2026,p2_bhan2026}; we did not verify its dispatch path, so it is a reference only.
+\begin{table}[t]
+\centering
+\caption{Median GFLOPS: best tiled (any $T$), default ikj, NEON (default blocking) and single-thread Accelerate.}
+\label{tab:kern}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\input{sections/p2f_tab_kern}
+\end{table}
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{figures/fig7_neon_vs_tiled_ikj_accel.png}
+\caption{Tiled (best $T$), ikj, NEON and Accelerate versus $n$ (log scale).}
+\label{fig:kern}
+\end{figure}
+
+\subsection{NEON blocking insensitivity}
+At $n=2048$ we swept $K_c\in\{128,256,384,512\}$ and $M_c\in\{64,128,256,512\}$ with $N_c=2048$. The best double setting ($M_c{=}64$, $K_c{=}128$) reaches 55.333 GFLOPS and the worst 51.451, a spread of 1.075$\times$; for float the best ($M_c{=}128$, $K_c{=}128$) is 114.113 and the spread is 1.037$\times$. Three of 16 settings lie within 1\% of the best in each precision. $N_c=1024$ and 4096 (clamped to $n$) at the best $(M_c,K_c)$ give 54.560 and 55.440 GFLOPS in double. The kernel is thus insensitive to its cache-blocking parameters at this size, in contrast to the sharp dependence of the plain tiled kernel on $T$ (Fig.~\ref{fig:heat}). Fig.~\ref{fig:neon} shows the grid.
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\columnwidth]{figures/fig8_neon_blocking_heatmap.png}
+\caption{NEON blocking sweep at $n=2048$: GFLOPS over $(M_c, K_c)$ at $N_c=2048$.}
+\label{fig:neon}
+\end{figure}
+
+\subsection{E-core subset}
+A small double-precision subset ($n\in\{512,1000,2048\}$) ran with QoS \texttt{BACKGROUND}, which steers work toward E-cores; placement was not verified. The E-core predictions were frozen first (commit \texttt{7694f12}). Results are noisy (up to 20.4\% IQR/median, 9 of 28 configurations above 5\%). Table~\ref{tab:ecore} compares predictions with the best measured $T$. The $W_3$ prediction $T=40$ at $n=1000$ equals $T^*=40$, but this tile was added to the E-core list (commit \texttt{5c762e2}) after the initial list so that the frozen $W_3$ prediction could be measured; the other measured tiles were $\{16,24,32,48,64,128,256\}$, so this single match is weak evidence. $W_3$ was infeasible at $n=512$ and 2048, and the $W_b$ prediction $T=8$ was not measured on E-cores, so the nearest measured $T=16$ was used. E-core GFLOPS relative to the best P-core configuration are 0.149, 0.116 and 0.128 for $n=512,1000,2048$ (tiled best), and the E-core \emph{ikj} and NEON kernels reach 2.610/7.688 (512), 2.389/8.056 (1000) and 2.628/8.177 (2048) GFLOPS.
+\begin{table}[t]
+\centering
+\caption{E-core (QoS \texttt{BACKGROUND}) predictions versus best measured $T^*$, double. $T_{\rm meas.}$ = measured $T$ nearest the prediction.}
+\label{tab:ecore}
+\footnotesize
+\input{sections/p2f_tab_ecore}
+\end{table}
+
+\subsection{Session consistency}
+The main sweep spans two sessions (Section~\ref{sec:threats}) and the extension a third. Three configurations from the main sweep were re-run in the extension session as anchors (Table~\ref{tab:anchor}); the differences are $-0.19\%$, $+1.46\%$ and $-1.62\%$.
+\begin{table}[t]
+\centering
+\caption{Anchor re-runs (GFLOPS) in the extension session versus the main sweep.}
+\label{tab:anchor}
+\footnotesize
+\input{sections/p2f_tab_anchor}
+\end{table}
