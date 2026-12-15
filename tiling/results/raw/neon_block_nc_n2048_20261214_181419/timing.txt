@@ -1,0 +1,1 @@
+measured run time 16 s for 4 configs
