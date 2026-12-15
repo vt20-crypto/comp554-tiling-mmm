@@ -126,8 +126,12 @@ Two-level cache-blocked GEMM with packing and an intrinsics micro-kernel, `C += 
 - Parameters `--mc --kc --nc` (0 = default). Defaults are INITIAL CHOICES derived from the cache sizes, to be tuned by
   a sweep: double MC/KC/NC = 256/256/2048, float 512/256/2048 (rationale in the `neon.c` header). MC is rounded up to a
   multiple of MR and NC to NR, then clamped to the problem size; KC is clamped to n. The CSV records the requested values.
-- `--T` is ignored (recorded as 0). `NOVEC=1` does **not** apply: the kernel uses `arm_neon.h` intrinsics, so
-  `mmm_bench_novec` still contains the NEON kernel fully vectorized. Compare NOVEC builds only for the C-loop kernels.
+- `--T` is ignored (recorded as 0). `NOVEC=1` does not devectorize the intrinsics micro-kernel (`mmm_bench_novec`
+  still contains the NEON micro-kernel vectorized), but the surrounding C code (packing, driver) is compiled with
+  `-fno-vectorize` (`neon_default.s` vs a NOVEC `-S` differ). Compare NOVEC builds only for the C-loop kernels.
+- Supported inputs: single-threaded, C not overlapping A/B, n > 0, block parameters in a normal range. Not guarded
+  (documented, not fixed; code frozen after measurement): signed overflow in `roundup()` for ~INT_MAX MC/NC and
+  unchecked `size_t` allocation arithmetic for impossible n.
 - Asm check (`make asm` -> `build/asm/neon_default.s`): the micro-kernel is inlined; its k-loop has 16 `fmla` per
   iteration, 16 accumulators in v0-v7/v16-v23, no stack access in the loop. A code-review bundle is in
   `docs/neon_review_bundle.md`.

@@ -37,6 +37,15 @@ for d in d f; do for c in $NEON_COMBOS; do
   for n in $NEON_NS; do runneon $d $n $mc $kc $nc; done
 done; done
 sect "neon (2 dtypes x 9 (mc,kc,nc) combos x 14 n)"
+# Edge cases proposed by the independent static NEON code review:
+# "n mc kc nc" (mc/kc/nc are requested values). Not covered (bench zeroes C, uses fixed inputs): nonzero initial C,
+# NaN/Inf/subnormal inputs, guard regions, ASan/UBSan, buffer-cache reuse across dtypes/sizes, extreme (INT_MAX) parameters.
+for d in d f; do
+  for c in "1 1 1 1" "2 3 3 3" "3 2 2 2" "4 4 4 4" "8 8 8 8" "9 5 5 5" "17 8 3 8" "9 0 0 0"; do
+    set -- $c; runneon $d $1 $2 $3 $4
+  done
+done
+sect "neon review edge cases (2 dtypes x 8)"
 b0=$pass; f0=$fail
 # Negative control: the broken kernel (skips last k) MUST fail the check (rc=1).
 # n=1 is excluded: skipping the last k is a no-op-free wrong kernel only when n >= 2.
