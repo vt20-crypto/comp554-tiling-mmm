@@ -141,3 +141,5 @@ Two-level cache-blocked GEMM with packing and an intrinsics micro-kernel, `C += 
 
 ## Report tables
 `python3 analysis/make_report_tables.py OUTDIR` regenerates the nine main-sweep report tables (`p2f_tab_{loop,vec,pow2,bestT,agg,l2,kern,ecore,anchor}.tex`) from `analysis/out/final_20261214/` CSVs; `--check` diffs them against `report/sections` (exit 1 on mismatch). Committed output: `analysis/out/report_tables_20261215/`.
+
+History was rewritten on 2026-12-15; map old commit hashes recorded in raw metadata via docs/commit_map_rewrite_20261215.txt.
