@@ -1,0 +1,3 @@
+# raw 35 MB uncompressed powermetrics capture kept locally; the byte-identical gzip copy is committed
+results/raw/energy_smoke_20261214_200032/powermetrics.plist
+__pycache__/

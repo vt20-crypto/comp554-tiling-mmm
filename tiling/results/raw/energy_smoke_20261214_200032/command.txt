@@ -1,0 +1,4 @@
+VECLIB_MAXIMUM_THREADS=1 scripts/energy_run.py scripts/energy_configs_final.csv --limit 1 --out-dir results/raw/energy_smoke_20261214_200032
+seed=554
+powermetrics: powermetrics -i 100 -s cpu_power,gpu_power,ane_power,thermal --format plist --handle-invalid-values -o /Users/aneeshthatiparti/Documents/GitHub/comp554/tiling/results/raw/energy_smoke_20261214_200032/powermetrics.plist
+powermetrics_launch_ns=1797300038503099000

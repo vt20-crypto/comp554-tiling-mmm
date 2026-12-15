@@ -91,7 +91,7 @@ Limits: a kernel can pass only for the inputs tested (random in [-1,1]); n = 1 i
 Files: `scripts/energy_run.py` (driver, root), `analysis/energy_analyze.py`, `scripts/energy_configs_draft.csv` (DRAFT; final T list
 chosen after the sweep analysis), `tests/test_energy_analyze.py` (parser test on a hand-written SYNTHETIC powermetrics sample).
 Per config: 20 s idle baseline, bench run (`--min-ms 10000 --reps 3 --warmup 1 --qos p|e --check 1`, `VECLIB_MAXIMUM_THREADS=1`),
-20 s cool-down, in shuffled order (seed recorded). One `powermetrics -i 100 -s cpu_power,gpu_power,ane_power,thermal --format plist`
+20 s cool-down, in shuffled order (seed recorded). One `powermetrics -i 200 -s cpu_power,gpu_power --format plist | gzip -c > powermetrics.plist.gz`
 process covers the whole session; every phase start/end is logged to `markers.csv` in CLOCK_REALTIME ns (`time.time_ns()`).
 powermetrics power is Apple's modelled estimate: use for relative comparison on this machine only.
 
@@ -100,11 +100,16 @@ Real run -- in your own Terminal, plugged in, other apps closed, after `make` an
 full sweep has finished (it must not overlap any other benchmark):
 ```
 cd ~/Documents/GitHub/comp554/tiling
-sudo scripts/energy_run.py scripts/energy_configs_draft.csv --out-dir results/raw/energy_$(date +%Y%m%d_%H%M%S)
+sudo scripts/energy_run.py scripts/energy_configs_final.csv --out-dir results/raw/energy_$(date +%Y%m%d_%H%M%S)
 python3 analysis/energy_analyze.py results/raw/energy_<stamp>      # writes energy_summary.csv with metric definitions in its header
 ```
 Expected duration for the 52-config draft: see the dry-run ESTIMATED line (about 85 min); it is a lower bound if a single call of
-a slow kernel exceeds 10 s (e.g. ikj n=3000). Output files are chowned back to the invoking user. `--limit 2` gives a quick smoke test.
+a slow kernel exceeds 10 s (e.g. ikj n=3000). Every output dir is chowned to the invoking user right after creation and a pre-flight check aborts (exit 5) before powermetrics
+starts if that user cannot write in `bench/` (the first smoke test failed with `Permission denied` because `bench/` was root-owned).
+Smoke test (1 config, ~2 min): `sudo scripts/energy_run.py scripts/energy_configs_final.csv --limit 1 --out-dir results/raw/energy_smoke_$(date +%Y%m%d_%H%M%S)`
+then `python3 analysis/energy_analyze.py <dir>` (and `--idle-only` to print idle-window stats and how many samples carry gpu/ane power).
+powermetrics plist layout (verified on the real smoke capture), size and time-alignment notes are in the `energy_analyze.py` docstring:
+47 KB/sample raw (dominated by `processor.clusters`), so the stream is gzip-compressed (~24x) at 200 ms.
 
 ## NEON Goto/BLIS kernel (`src/neon.c`, `--kernel neon`)
 Two-level cache-blocked GEMM with packing and an intrinsics micro-kernel, `C += A*B`, double and float.

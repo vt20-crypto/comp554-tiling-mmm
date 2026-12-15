@@ -1,0 +1,3 @@
+config_id,build,kernel,dtype,n,T,mc,kc,nc,qos,phase,t_start_ns,t_end_ns,rc,bench_csv
+c000_default_ikj_f_n1000_T0_qp,default,ikj,f,1000,0,,,,p,idle,1797300041517865000,1797300061518940000,0,
+c000_default_ikj_f_n1000_T0_qp,default,ikj,f,1000,0,,,,p,run,1797300061519352000,1797300128064946000,2,bench/c000_default_ikj_f_n1000_T0_qp.csv

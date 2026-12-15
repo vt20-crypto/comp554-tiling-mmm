@@ -13,11 +13,14 @@ Bench run = bin/mmm_bench --min-ms 10000 --reps 3 --warmup 1 --qos <p|e> --check
 
 DESIGN CHOICE: ONE powermetrics process for the whole session (not one per config).  Reasons: (1) each launch has an
 unmeasured start-up/first-sample latency and a cold sampler; (2) a single continuous stream has no gaps between phases,
-so every marker window is covered by samples; (3) alignment does not depend on process start time because each plist
-sample carries its own wall-clock 'timestamp' and 'elapsed_ns'.  Cost: one big file (about 5-10 KB/sample is typical, so
-roughly 0.3-0.6 GB per 100 min at 100 ms -- check free disk) and one point of failure; if powermetrics dies the run aborts.
+so every marker window is covered by samples; (3) alignment does not depend on process start time: samples are contiguous, and
+each carries 'elapsed_ns' plus a whole-second UTC 'timestamp' (the analyzer pins the sub-second offset from all of them).
+Cost: one point of failure; if powermetrics dies the run aborts.  SIZE (measured on the real smoke capture, cpu_power+gpu_power+
+ane_power+thermal at -i 100): 47 KB/sample raw, ~0.40 MB/s, gzip -6 ratio ~24x.  So the session is stdout-piped through gzip
+(powermetrics.plist.gz, --no-compress for raw) at -i 200 ms with samplers cpu_power,gpu_power.
 
-Output (all chowned to $SUDO_USER at the end): powermetrics.plist (NUL-separated plists), powermetrics.stderr,
+Output (all owned by $SUDO_USER: each dir is chowned right after mkdir, a pre-flight check aborts if the user cannot write in
+bench/, and everything is chowned again at the end): powermetrics.plist.gz (NUL-separated plists, gzip stream), powermetrics.stderr,
 markers.csv (CLOCK_REALTIME ns before/after every phase; time.time_ns() == `date +%s.%N` equivalent), bench/<id>.csv(+_summary),
 env.txt (env_capture.sh + powermetrics version/flags), command.txt, thermal.txt.
 Analyse with analysis/energy_analyze.py OUT_DIR.
@@ -27,7 +30,11 @@ import argparse, csv, datetime, os, random, re, shlex, signal, subprocess, sys, 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TILING = os.path.dirname(HERE)
 KERNELS = {"tiled", "accel", "ijk", "ikj", "jik", "jki", "kij", "kji", "neon"}
-PM_SAMPLERS = "cpu_power,gpu_power,ane_power,thermal"
+# Smoke capture (47 KB/sample, ~0.4 MB/s raw) showed the size is dominated by processor.clusters (per-cpu DVFM tables) and the
+# top-level 'gpu' dict; the analyzer only needs processor.{cpu,gpu,ane}_power.  Dropped: ane_power, thermal samplers (thermal
+# state is logged by pmset into thermal.txt).  Whether gpu/ane power keys survive without their samplers is checked by
+# `energy_analyze.py DIR --idle-only` (prints how many samples carry them); the analyzer leaves those columns blank if absent.
+PM_SAMPLERS = "cpu_power,gpu_power"
 MARK_FIELDS = ["config_id", "build", "kernel", "dtype", "n", "T", "mc", "kc", "nc", "qos", "phase",
                "t_start_ns", "t_end_ns", "rc", "bench_csv"]
 
@@ -91,11 +98,12 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("configs"); ap.add_argument("--out-dir")
     ap.add_argument("--dry-run", action="store_true", help="print plan + estimated duration; no sudo, no powermetrics, no benchmarks")
-    ap.add_argument("--interval-ms", type=int, default=100); ap.add_argument("--idle-s", type=float, default=20)
+    ap.add_argument("--interval-ms", type=int, default=200); ap.add_argument("--idle-s", type=float, default=20)
     ap.add_argument("--cooldown-s", type=float, default=20); ap.add_argument("--min-ms", type=float, default=10000)
     ap.add_argument("--reps", type=int, default=3); ap.add_argument("--warmup", type=int, default=1)
     ap.add_argument("--seed", type=int, default=554); ap.add_argument("--no-shuffle", action="store_true")
     ap.add_argument("--limit", type=int, help="run only the first N configs after shuffling (smoke test)")
+    ap.add_argument("--no-compress", action="store_true", help="write raw powermetrics.plist instead of gzip-streaming to powermetrics.plist.gz")
     ap.add_argument("--assume-overhead-s", type=float, default=3.0,
                     help="ASSUMED per-config start-up + --check cost used ONLY in the dry-run estimate (not measured)")
     a = ap.parse_args()
@@ -109,14 +117,16 @@ def main():
     est = [est_config_s(r, a) for r in rows]; tot = sum(e[0] for e in est)
     stamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
     outdir = os.path.abspath(a.out_dir or os.path.join(TILING, "results", "raw", f"energy_{stamp}"))
-    pm_cmd = ["powermetrics", "-i", str(a.interval_ms), "-s", PM_SAMPLERS, "--format", "plist",
-              "--handle-invalid-values", "-o", os.path.join(outdir, "powermetrics.plist")]
+    pm_file = os.path.join(outdir, "powermetrics.plist" + ("" if a.no_compress else ".gz"))
+    pm_cmd = ["powermetrics", "-i", str(a.interval_ms), "-s", PM_SAMPLERS, "--format", "plist", "--handle-invalid-values"]
+    if a.no_compress: pm_cmd += ["-o", pm_file]
+    pm_desc = " ".join(shlex.quote(x) for x in pm_cmd) + ("" if a.no_compress else f" | gzip -c > {pm_file}")
 
     print(f"{'DRY RUN: ' if a.dry_run else ''}energy_run plan")
     print(f"  configs file : {a.configs} ({len(rows)} configs, order {'as listed' if a.no_shuffle else f'shuffled seed={a.seed}'})")
     print(f"  out dir      : {outdir}")
     print(f"  power        : {acline!r}  AC={ac}")
-    print(f"  powermetrics : {' '.join(shlex.quote(x) for x in pm_cmd)}   (one process for the whole session)")
+    print(f"  powermetrics : {pm_desc}   (one process for the whole session)")
     print(f"  per config   : idle {a.idle_s:g}s + bench[{os.path.basename(binary('default'))} --reps {a.reps} --warmup {a.warmup} "
           f"--min-ms {a.min_ms:g} --check 1] + cool-down {a.cooldown_s:g}s")
     for i, (r, e) in enumerate(zip(rows, est)):
@@ -137,22 +147,47 @@ def main():
     uid = int(os.environ.get("SUDO_UID", "-1")); gid = int(os.environ.get("SUDO_GID", "-1"))
     drop = {"user": uid, "group": gid} if uid >= 0 and gid >= 0 else {}
     env = dict(os.environ, VECLIB_MAXIMUM_THREADS="1")
-    os.makedirs(os.path.join(outdir, "bench"), exist_ok=True)
-    pm = None; rc_main = 0
+    def own(path):
+        if uid >= 0:
+            try: os.chown(path, uid, gid)
+            except OSError: pass
+    # Create the out dir, its missing parents under results/ and bench/ AS ROOT, then hand each created dir to $SUDO_USER
+    # immediately (bug found in the smoke test: root-owned bench/ made mmm_bench, running as $SUDO_USER, fail with Permission denied).
+    created = []; d = outdir
+    while d and not os.path.isdir(d): created.append(d); d = os.path.dirname(d)
+    for d in reversed(created): os.mkdir(d); own(d)
+    benchdir = os.path.join(outdir, "bench")
+    os.makedirs(benchdir, exist_ok=True); own(benchdir)
+    # Pre-flight: the unprivileged user must be able to create a file in bench/ (and outdir) -- abort BEFORE starting powermetrics.
+    for dd in (benchdir, outdir):
+        t = os.path.join(dd, ".preflight_write_test")
+        pr = subprocess.run(["sh", "-c", 'touch "$1" && rm -f "$1"', "sh", t], capture_output=True, text=True, **drop)
+        if pr.returncode != 0:
+            print(f"ABORT (pre-flight): user uid={uid if uid >= 0 else os.geteuid()} cannot write in {dd}: {pr.stderr.strip() or 'rc=' + str(pr.returncode)}")
+            return 5
+    pm = None; rc_main = 0; caf = None; gz = None
     try:
         with open(os.path.join(outdir, "command.txt"), "w") as f:
             f.write("VECLIB_MAXIMUM_THREADS=1 " + " ".join(shlex.quote(x) for x in sys.argv) + f"\nseed={a.seed}\n"
-                    f"powermetrics: {' '.join(shlex.quote(x) for x in pm_cmd)}\n")
+                    f"powermetrics: {pm_desc}\n")
         r = sh(["sh", os.path.join(HERE, "env_capture.sh"), os.path.join(outdir, "env.txt")], **drop)
         with open(os.path.join(outdir, "env.txt"), "a") as f:
             f.write("--- powermetrics ---\n")
-            f.write(f"flags: {' '.join(pm_cmd[1:])}\n")
+            f.write(f"flags: {pm_desc}\n")
             f.write(f"binary: {sh(['which', 'powermetrics']).stdout.strip()}\n")
             f.write(f"help_head: {(sh(['powermetrics', '--help']).stdout.splitlines() or ['?'])[0]}\n")
             f.write(f"mmm_bench sha: {sh(['shasum', binary('default')]).stdout.strip()}\n")
         pm_err = open(os.path.join(outdir, "powermetrics.stderr"), "w")
         launch_ns = time.time_ns()
-        pm = subprocess.Popen(pm_cmd, stderr=pm_err, stdout=subprocess.DEVNULL)
+        if a.no_compress:
+            pm = subprocess.Popen(pm_cmd, stderr=pm_err, stdout=subprocess.DEVNULL)
+        else:
+            # gzip in its own session so a terminal Ctrl-C reaches powermetrics (same process group as us) but not gzip, which then
+            # sees EOF and finalises the .gz cleanly.
+            gzf = open(pm_file, "wb")
+            pm = subprocess.Popen(pm_cmd, stderr=pm_err, stdout=subprocess.PIPE)
+            gz = subprocess.Popen(["gzip", "-c"], stdin=pm.stdout, stdout=gzf, start_new_session=True)
+            pm.stdout.close(); gzf.close()
         with open(os.path.join(outdir, "command.txt"), "a") as f: f.write(f"powermetrics_launch_ns={launch_ns}\n")
         caf = subprocess.Popen(["caffeinate", "-i", "-w", str(os.getpid())])
         time.sleep(3)
@@ -172,7 +207,9 @@ def main():
             cmd = bench_cmd(r, a, out_csv)
             def run():
                 p = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=1800, **drop)
-                with open(os.path.join(outdir, "bench", cid + ".stdout"), "w") as f: f.write(p.stdout + p.stderr)
+                sp = os.path.join(outdir, "bench", cid + ".stdout")
+                with open(sp, "w") as f: f.write(p.stdout + p.stderr)
+                own(sp)
                 return p.returncode
             rc = phase("run", run)
             with open(os.path.join(outdir, "thermal.txt"), "a") as f: f.write(f"== {cid} after run\n{sh(['pmset', '-g', 'therm']).stdout}\n")
@@ -188,14 +225,16 @@ def main():
             pm.send_signal(signal.SIGINT)
             try: pm.wait(timeout=20)
             except subprocess.TimeoutExpired: pm.kill()
+        if gz is not None:
+            try: gz.wait(timeout=60)
+            except subprocess.TimeoutExpired: gz.kill()
         if pm is not None: pm_err.close()
         try: caf.terminate()
         except Exception: pass
         if uid >= 0 and os.path.isdir(outdir):
             for root, dirs, files in os.walk(outdir):
                 for nme in dirs + files + [""]:
-                    try: os.chown(os.path.join(root, nme), uid, gid)
-                    except OSError: pass
+                    own(os.path.join(root, nme))
     print(f"DONE rc={rc_main}: {outdir}\nanalyse: python3 {os.path.join(TILING,'analysis','energy_analyze.py')} {outdir}")
     return rc_main
 
