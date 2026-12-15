@@ -2,7 +2,7 @@
 
 Hard deadline: code, runs and final report done in 3 days (Dec 10-13, 2026).
 Team: Aneesh (vt20), Shashank T N (st160), Dhyana Suresh (ds237). The work is shared; the benchmark runs happen on Aneesh's M4 Pro Mac because it is the target machine.
-Reference and prose support was done by Dhyana Suresh and Shashank T N together.
+Dhyana Suresh and Shashank T N together did five pieces of work: plan audit, literature/GEMM recheck, intro/background/related-work/limitations drafts, footprint-derivation cross-check and NEON code review.
 
 ## Final scope
 
@@ -27,7 +27,7 @@ The team (Aneesh, Shashank T N, Dhyana Suresh) shares the work. Tasks are groupe
 | Workstream | Tasks | Constraint |
 |---|---|---|
 | Implementation and runs (on the M4 Pro Mac) | Kernels, harness, all runs and CSVs, CSV-to-figure/table scripts in `tiling/analysis/`, model implementation, frozen-prediction file | Prose claims stay within what the CSVs show |
-| Reference and prose support (done by Dhyana Suresh and Shashank T N together) | Reference verification, literature recheck, drafting non-results prose (Intro, Background, Related Work, Limitations). | No result number is produced, estimated or "sanity-checked" this way |
+| Reference and prose support (plan audit, literature recheck, drafts, footprint cross-check, NEON code review; done by Dhyana Suresh and Shashank T N together) | Reference verification, literature recheck, drafting non-results prose (Intro, Background, Related Work, Limitations). | No result number is produced, estimated or "sanity-checked" this way |
 | Independent review (any team member who did not produce the item) | Reproduce one run from `tiling/README.md`, check every report number against `tiling/results/raw/` CSVs, proofread | Review notes only; results are not edited during review |
 | Coordination | Mac checklist below, `sudo` password entry for `powermetrics`, scope and report-file approval, final submission | |
 
@@ -87,8 +87,8 @@ Team (afternoon):
 | Implementation -> everyone | `tiling/results/raw/*.csv` (+ command/metadata files) | continuously, after each run |
 | Implementation -> everyone | `tiling/model/predictions_frozen.csv` + commit hash | end of Day 1 |
 | Implementation -> reference/prose support (Dhyana Suresh and Shashank T N) | model description (md/tex), NEON source `tiling/src/neon.c` | Day 1 eve / Day 2 |
-| Dhyana Suresh and Shashank T N -> team | verified BibTeX (p2_ keys), lit list: send as text notes | Day 1-2 |
-| Dhyana Suresh and Shashank T N -> team | LaTeX fragments for non-results sections | Day 2 |
+| Reference/prose support (Dhyana Suresh and Shashank T N) -> team | verified BibTeX (p2_ keys), lit list: send as text notes | Day 1-2 |
+| Reference/prose support (Dhyana Suresh and Shashank T N) -> team | LaTeX fragments for non-results sections | Day 2 |
 | Implementation -> report | figures/tables: `tiling/analysis/out/*.pdf`, `*.tex` | Day 3 AM |
 | Review -> team | review notes `tiling/docs/review_notes.md` | Day 2 PM and Day 3 |
 

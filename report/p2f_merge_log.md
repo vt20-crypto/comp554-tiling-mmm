@@ -23,7 +23,7 @@ Verified not done (cuts stay): grep of tiling/ (excluding build dirs) found recu
 - p2f_related.tex: Catalán sentence corrected (CPU BLIS n=20,000; n=8,000 on 8 GB M2; custom blocking mentioned only as a possible direction). Gap sentence narrowed to "to our reading, we found no M4 Pro study that compares bounds frozen before the sweep ... and also reports energy across the same tiles; search not exhaustive". New paragraph "Analytical tile models and energy" citing Fraguela, Shirako, Wu (autoGEMM), Deng (page/TLB constraint Eq. 2), Sylvester (non-peer-reviewed), Lang (energy vs ATLAS block size, Intel RAPL).
 - p2f_intro.tex: closest-prior-work sentence extended with Fraguela, Shirako, Deng.
 - refs.bib: added p2_wu2024autogemm, p2_lang2015atlas, p2_shirako2012bounds, p2_fraguela2005tile (venue unconfirmed, noted), p2_avemur2026sylvester; updated p2_deng2025mpgemm (IPDPS 2026), p2_hubner2025 (IPDPSW 2025), p2_remke2024sme (SC24-W) to published venues via Crossref DOI records. Non-p2_ entries untouched.
-- Not adopted: recheck's claims on Hübner tiled-OpenMP GEMM and 16 KB (unverified); Deng 16 KB (paper gives no numeric page size).
+- Not adopted: the recheck's claims on Hübner tiled-OpenMP GEMM and 16 KB (unverified); Deng 16 KB (paper gives no numeric page size).
 - Build: 11 pages, no BibTeX/LaTeX warnings, no undefined cites, no overfull boxes.
 
 ## Unverified-claims list check (2026-12-15)

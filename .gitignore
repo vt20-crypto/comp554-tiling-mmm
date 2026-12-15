@@ -8,3 +8,6 @@ build/
 .DS_Store
 __pycache__/
 *.pyc
+
+# local-only material (never tracked)
+local_private/
