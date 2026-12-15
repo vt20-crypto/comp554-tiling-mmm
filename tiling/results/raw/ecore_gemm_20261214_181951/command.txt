@@ -1,0 +1,2 @@
+VECLIB_MAXIMUM_THREADS=1 scripts/run_list.py scripts/ecore_configs.csv --out-dir results/raw/ecore_gemm_20261214_181951 --ref-sweep results/raw/sweep_20261210_221724
+seed=554

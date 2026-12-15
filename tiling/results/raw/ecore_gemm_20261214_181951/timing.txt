@@ -1,0 +1,1 @@
+measured run time 800 s for 28 configs
