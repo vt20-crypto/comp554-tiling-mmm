@@ -1,0 +1,5 @@
+build,kernel,dtype,n,T,mc,kc,nc,qos
+default,neon,d,2048,0,64,128,1024,p
+default,neon,d,2048,0,64,128,4096,p
+default,neon,f,2048,0,128,128,1024,p
+default,neon,f,2048,0,128,128,4096,p
