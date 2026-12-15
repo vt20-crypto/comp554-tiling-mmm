@@ -1,0 +1,5 @@
+dtype,sample,T_time_opt,T_energy_opt_net,T_energy_opt_gross,coincide_net,coincide_gross,time_vs_energy_net_indistinguishable_on_Jnet,reason_Jnet,time_vs_energy_gross_indistinguishable_on_Jgross,reason_Jgross,time_vs_energy_net_indistinguishable_on_gflops,reason_gflops,gflops_median_time_opt,Jnet_median_energy_opt,Jnet_median_at_time_opt,Jnet_excess_time_opt_over_energy_opt_pct
+d,rep,112,112,112,True,True,True,ranges overlap,True,ranges overlap,True,ranges overlap,21.3871,0.34609,0.34609,0.0
+d,rep+orig,112,112,112,True,True,True,ranges overlap,True,ranges overlap,True,ranges overlap,21.358150000000002,0.34718000000000004,0.34718000000000004,0.0
+f,rep,128,256,256,False,False,True,ranges overlap,True,ranges overlap,False,ranges disjoint; median diff 16.53% >= max CV 0.15%,32.5026,0.23401,0.23576,0.7478312892611472
+f,rep+orig,128,512,256,False,False,True,ranges overlap,True,ranges overlap,False,ranges disjoint; median diff 16.52% >= max CV 0.81%,32.516149999999996,0.23492000000000002,0.2367,0.7577047505533674

@@ -1,0 +1,4 @@
+kernel,dtype,n,T,rep,ns,gflops,qos,build,inner,mc,kc,nc
+tiled,d,1000,512,0,134041090,14.920798,p,default,78,0,0,0
+tiled,d,1000,512,1,134505054,14.869330,p,default,78,0,0,0
+tiled,d,1000,512,2,134686294,14.849321,p,default,78,0,0,0

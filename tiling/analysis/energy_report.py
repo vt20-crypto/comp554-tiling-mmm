@@ -47,6 +47,8 @@ def g(x, p=3):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("edir", nargs="?", default=os.path.join(TILING, "results/raw/energy_20261214_201616"))
+    ap.add_argument("--repeat-dir", default=os.path.join(TILING, "results/raw/energy_pcore_repeat_20261215_041425"),
+                    help="P-core repeat run (3 repeats of tiled n=1000); drawn as median and min-max bars on the n=1000 panels; '' disables")
     ap.add_argument("--out", default=os.path.join(HERE, "out", "energy_20261214"))
     ap.add_argument("--fig-dir", default=os.path.join(os.path.dirname(TILING), "report", "figures"))
     ap.add_argument("--tex-dir", default=os.path.join(os.path.dirname(TILING), "report", "sections"))
@@ -113,6 +115,7 @@ def main():
                  f"| sweep best T={r.sweep_best_T} ({r.sweep_best_gflops:.3f} GFLOPS) in energy set={r.sweep_best_T_in_energy_set} "
                  f"time-opt==sweep best: {r.time_opt_equals_sweep_best}")
 
+    rep = rd(os.path.join(a.repeat_dir, "energy_summary.csv"), comment="#") if a.repeat_dir else None
     fig, ax = plt.subplots(2, 3, figsize=(10.5, 5.6), sharex=False)
     for i, d in enumerate(["d", "f"]):
         for j, n in enumerate(NS):
@@ -131,14 +134,21 @@ def main():
             to = s[s["T"] == r.T_time_opt]
             B.plot(to["T"], to.gflops, marker="D", ms=10, color=S.CAT[1], mfc="none", mew=1.5, ls="none", label="time-opt")
             B.set_ylim(bottom=0)
+            if rep is not None and n == 1000:   # repeat run: median and [min, max] of 3 repeats per T (original single run stays as the line)
+                rs = rep[(rep.kernel == "tiled") & (rep.qos == "p") & (rep.dtype == d) & (rep.n == n)].groupby("T")
+                for col, ax_, c, lab, off in [("J_per_GFLOP_net", A, S.CAT[0], "3 repeats: median, min-max", 0.97),
+                                              ("gflops", B, S.CAT[1], "_nolegend_", 1.03)]:
+                    md, lo, hi = rs[col].median(), rs[col].min(), rs[col].max()
+                    ax_.errorbar(md.index * off, md.values, yerr=[(md - lo).values, (hi - md).values], fmt="none", ecolor=c, elinewidth=1.4,
+                                 capsize=2.5, alpha=0.9, label=lab)
             if j == 2: B.set_ylabel("GFLOPS", color=S.CAT[1])
             A.set_title(f"{DTN[d]}, n={n}  (time-opt T={r.T_time_opt}, energy-opt T={r.T_energy_opt_net})", fontsize=7.5)
             if i == 0 and j == 0:
                 h1, l1 = A.get_legend_handles_labels(); h2, l2 = B.get_legend_handles_labels()
-                A.legend(h1 + h2, l1 + l2, loc="upper right", fontsize=6)
+                A.legend(h1 + h2, l1 + l2, loc="lower right", fontsize=5.5, framealpha=0.85)
     fig.tight_layout(rect=(0, 0.02, 1, 1))
     short = f"energy_summary.csv:{sources[os.path.relpath(os.path.join(a.edir, 'energy_summary.csv'), TILING)][:10]}"
-    S.stamp(fig, f"fig10_energy_vs_T.png | src {short} | tiled, P-cores, one run per point", None)
+    S.stamp(fig, f"fig10_energy_vs_T.png | src {short} | tiled, P-cores, line = one run per point; n=1000 bars = 3 repeats (+" + os.path.basename(a.repeat_dir) + ")", None)
     for dd in (a.out, a.fig_dir):
         os.makedirs(dd, exist_ok=True)
         fig.savefig(os.path.join(dd, "fig10_energy_vs_T.png"), dpi=130)

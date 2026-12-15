@@ -1,0 +1,151 @@
+dtype,sample,metric,T_a,T_b,indistinguishable,reason
+d,rep,gflops,16,40,False,ranges disjoint; median diff 53.30% >= max CV 1.15%
+d,rep,J_net,16,40,False,ranges disjoint; median diff 35.93% >= max CV 4.89%
+d,rep,J_gross,16,40,False,ranges disjoint; median diff 39.14% >= max CV 7.73%
+d,rep,gflops,16,80,False,ranges disjoint; median diff 111.60% >= max CV 0.50%
+d,rep,J_net,16,80,False,ranges disjoint; median diff 79.52% >= max CV 4.89%
+d,rep,J_gross,16,80,False,ranges disjoint; median diff 84.22% >= max CV 1.77%
+d,rep,gflops,16,112,False,ranges disjoint; median diff 114.34% >= max CV 0.50%
+d,rep,J_net,16,112,False,ranges disjoint; median diff 92.74% >= max CV 4.89%
+d,rep,J_gross,16,112,False,ranges disjoint; median diff 96.14% >= max CV 1.76%
+d,rep,gflops,16,256,False,ranges disjoint; median diff 39.76% >= max CV 0.61%
+d,rep,J_net,16,256,False,ranges disjoint; median diff 41.98% >= max CV 7.18%
+d,rep,J_gross,16,256,False,ranges disjoint; median diff 44.81% >= max CV 1.76%
+d,rep,gflops,16,512,False,ranges disjoint; median diff 49.02% >= max CV 0.50%
+d,rep,J_net,16,512,False,ranges disjoint; median diff 47.35% >= max CV 4.89%
+d,rep,J_gross,16,512,False,ranges disjoint; median diff 51.06% >= max CV 1.76%
+d,rep,gflops,40,80,False,ranges disjoint; median diff 38.03% >= max CV 1.15%
+d,rep,J_net,40,80,False,ranges disjoint; median diff 32.07% >= max CV 3.99%
+d,rep,J_gross,40,80,False,ranges disjoint; median diff 32.40% >= max CV 7.73%
+d,rep,gflops,40,112,False,ranges disjoint; median diff 39.81% >= max CV 1.15%
+d,rep,J_net,40,112,False,ranges disjoint; median diff 41.79% >= max CV 3.99%
+d,rep,J_gross,40,112,False,ranges disjoint; median diff 40.96% >= max CV 7.73%
+d,rep,gflops,40,256,False,ranges disjoint; median diff 9.69% >= max CV 1.15%
+d,rep,J_net,40,256,True,median diff 4.45% < max CV 7.18%
+d,rep,J_gross,40,256,True,median diff 4.08% < max CV 7.73%
+d,rep,gflops,40,512,False,ranges disjoint; median diff 2.88% >= max CV 1.15%
+d,rep,J_net,40,512,False,ranges disjoint; median diff 8.40% >= max CV 3.99%
+d,rep,J_gross,40,512,False,ranges disjoint; median diff 8.57% >= max CV 7.73%
+d,rep,gflops,80,112,False,ranges disjoint; median diff 1.30% >= max CV 0.22%
+d,rep,J_net,80,112,False,ranges disjoint; median diff 7.36% >= max CV 0.92%
+d,rep,J_gross,80,112,False,ranges disjoint; median diff 6.47% >= max CV 1.77%
+d,rep,gflops,80,256,False,ranges disjoint; median diff 51.40% >= max CV 0.61%
+d,rep,J_net,80,256,False,ranges disjoint; median diff 26.45% >= max CV 7.18%
+d,rep,J_gross,80,256,False,ranges disjoint; median diff 27.21% >= max CV 1.77%
+d,rep,gflops,80,512,False,ranges disjoint; median diff 41.99% >= max CV 0.35%
+d,rep,J_net,80,512,False,ranges disjoint; median diff 21.83% >= max CV 1.16%
+d,rep,J_gross,80,512,False,ranges disjoint; median diff 21.95% >= max CV 1.77%
+d,rep,gflops,112,256,False,ranges disjoint; median diff 53.36% >= max CV 0.61%
+d,rep,J_net,112,256,False,ranges disjoint; median diff 35.75% >= max CV 7.18%
+d,rep,J_gross,112,256,False,ranges disjoint; median diff 35.44% >= max CV 0.70%
+d,rep,gflops,112,512,False,ranges disjoint; median diff 43.83% >= max CV 0.35%
+d,rep,J_net,112,512,False,ranges disjoint; median diff 30.80% >= max CV 1.16%
+d,rep,J_gross,112,512,False,ranges disjoint; median diff 29.84% >= max CV 1.15%
+d,rep,gflops,256,512,False,ranges disjoint; median diff 6.62% >= max CV 0.61%
+d,rep,J_net,256,512,True,ranges overlap
+d,rep,J_gross,256,512,False,ranges disjoint; median diff 4.32% >= max CV 1.15%
+d,rep+orig,gflops,16,40,False,ranges disjoint; median diff 53.71% >= max CV 0.97%
+d,rep+orig,J_net,16,40,False,ranges disjoint; median diff 34.05% >= max CV 4.58%
+d,rep+orig,J_gross,16,40,False,ranges disjoint; median diff 36.76% >= max CV 6.31%
+d,rep+orig,gflops,16,80,False,ranges disjoint; median diff 112.01% >= max CV 0.57%
+d,rep+orig,J_net,16,80,False,ranges disjoint; median diff 81.47% >= max CV 4.58%
+d,rep+orig,J_gross,16,80,False,ranges disjoint; median diff 83.08% >= max CV 3.13%
+d,rep+orig,gflops,16,112,False,ranges disjoint; median diff 114.52% >= max CV 0.57%
+d,rep+orig,J_net,16,112,False,ranges disjoint; median diff 94.61% >= max CV 4.58%
+d,rep+orig,J_gross,16,112,False,ranges disjoint; median diff 96.74% >= max CV 3.13%
+d,rep+orig,gflops,16,256,False,ranges disjoint; median diff 39.72% >= max CV 0.57%
+d,rep+orig,J_net,16,256,False,ranges disjoint; median diff 43.21% >= max CV 6.86%
+d,rep+orig,J_gross,16,256,False,ranges disjoint; median diff 45.82% >= max CV 3.13%
+d,rep+orig,gflops,16,512,False,ranges disjoint; median diff 49.50% >= max CV 0.57%
+d,rep+orig,J_net,16,512,False,ranges disjoint; median diff 48.80% >= max CV 4.58%
+d,rep+orig,J_gross,16,512,False,ranges disjoint; median diff 51.87% >= max CV 3.13%
+d,rep+orig,gflops,40,80,False,ranges disjoint; median diff 37.93% >= max CV 0.97%
+d,rep+orig,J_net,40,80,False,ranges disjoint; median diff 35.37% >= max CV 3.72%
+d,rep+orig,J_gross,40,80,False,ranges disjoint; median diff 33.87% >= max CV 6.31%
+d,rep+orig,gflops,40,112,False,ranges disjoint; median diff 39.56% >= max CV 0.97%
+d,rep+orig,J_net,40,112,False,ranges disjoint; median diff 45.17% >= max CV 3.72%
+d,rep+orig,J_gross,40,112,False,ranges disjoint; median diff 43.86% >= max CV 6.31%
+d,rep+orig,gflops,40,256,False,ranges disjoint; median diff 10.01% >= max CV 0.97%
+d,rep+orig,J_net,40,256,True,ranges overlap
+d,rep+orig,J_gross,40,256,False,ranges disjoint; median diff 6.62% >= max CV 6.31%
+d,rep+orig,gflops,40,512,False,ranges disjoint; median diff 2.81% >= max CV 0.97%
+d,rep+orig,J_net,40,512,False,ranges disjoint; median diff 11.00% >= max CV 3.72%
+d,rep+orig,J_gross,40,512,False,ranges disjoint; median diff 11.05% >= max CV 6.31%
+d,rep+orig,gflops,80,112,False,ranges disjoint; median diff 1.19% >= max CV 0.51%
+d,rep+orig,J_net,80,112,False,ranges disjoint; median diff 7.24% >= max CV 2.74%
+d,rep+orig,J_gross,80,112,False,ranges disjoint; median diff 7.46% >= max CV 3.08%
+d,rep+orig,gflops,80,256,False,ranges disjoint; median diff 51.74% >= max CV 0.52%
+d,rep+orig,J_net,80,256,False,ranges disjoint; median diff 26.72% >= max CV 6.86%
+d,rep+orig,J_gross,80,256,False,ranges disjoint; median diff 25.55% >= max CV 3.08%
+d,rep+orig,gflops,80,512,False,ranges disjoint; median diff 41.81% >= max CV 0.36%
+d,rep+orig,J_net,80,512,False,ranges disjoint; median diff 21.95% >= max CV 1.34%
+d,rep+orig,J_gross,80,512,False,ranges disjoint; median diff 20.55% >= max CV 3.08%
+d,rep+orig,gflops,112,256,False,ranges disjoint; median diff 53.54% >= max CV 0.52%
+d,rep+orig,J_net,112,256,False,ranges disjoint; median diff 35.89% >= max CV 6.86%
+d,rep+orig,J_gross,112,256,False,ranges disjoint; median diff 34.92% >= max CV 2.09%
+d,rep+orig,gflops,112,512,False,ranges disjoint; median diff 43.49% >= max CV 0.51%
+d,rep+orig,J_net,112,512,False,ranges disjoint; median diff 30.78% >= max CV 2.74%
+d,rep+orig,J_gross,112,512,False,ranges disjoint; median diff 29.54% >= max CV 2.09%
+d,rep+orig,gflops,256,512,False,ranges disjoint; median diff 7.00% >= max CV 0.52%
+d,rep+orig,J_net,256,512,True,ranges overlap
+d,rep+orig,J_gross,256,512,False,ranges disjoint; median diff 4.15% >= max CV 1.74%
+f,rep,gflops,16,72,False,ranges disjoint; median diff 58.40% >= max CV 1.67%
+f,rep,J_net,16,72,False,ranges disjoint; median diff 35.18% >= max CV 4.63%
+f,rep,J_gross,16,72,False,ranges disjoint; median diff 29.34% >= max CV 4.73%
+f,rep,gflops,16,128,False,ranges disjoint; median diff 90.56% >= max CV 0.21%
+f,rep,J_net,16,128,False,ranges disjoint; median diff 58.31% >= max CV 5.00%
+f,rep,J_gross,16,128,False,ranges disjoint; median diff 58.59% >= max CV 3.86%
+f,rep,gflops,16,256,False,ranges disjoint; median diff 63.53% >= max CV 0.21%
+f,rep,J_net,16,256,False,ranges disjoint; median diff 59.50% >= max CV 1.96%
+f,rep,J_gross,16,256,False,ranges disjoint; median diff 59.62% >= max CV 1.10%
+f,rep,gflops,16,512,False,ranges disjoint; median diff 63.06% >= max CV 0.94%
+f,rep,J_net,16,512,False,ranges disjoint; median diff 59.00% >= max CV 8.27%
+f,rep,J_gross,16,512,False,ranges disjoint; median diff 58.67% >= max CV 8.26%
+f,rep,gflops,72,128,False,ranges disjoint; median diff 20.31% >= max CV 1.67%
+f,rep,J_net,72,128,False,ranges disjoint; median diff 17.11% >= max CV 5.00%
+f,rep,J_gross,72,128,False,ranges disjoint; median diff 22.61% >= max CV 4.73%
+f,rep,gflops,72,256,False,ranges disjoint; median diff 3.24% >= max CV 1.67%
+f,rep,J_net,72,256,False,ranges disjoint; median diff 17.99% >= max CV 4.63%
+f,rep,J_gross,72,256,False,ranges disjoint; median diff 23.41% >= max CV 4.73%
+f,rep,gflops,72,512,True,ranges overlap
+f,rep,J_net,72,512,True,ranges overlap
+f,rep,J_gross,72,512,True,ranges overlap
+f,rep,gflops,128,256,False,ranges disjoint; median diff 16.53% >= max CV 0.15%
+f,rep,J_net,128,256,True,ranges overlap
+f,rep,J_gross,128,256,True,ranges overlap
+f,rep,gflops,128,512,False,ranges disjoint; median diff 16.87% >= max CV 0.94%
+f,rep,J_net,128,512,True,ranges overlap
+f,rep,J_gross,128,512,True,ranges overlap
+f,rep,gflops,256,512,True,ranges overlap
+f,rep,J_net,256,512,True,ranges overlap
+f,rep,J_gross,256,512,True,ranges overlap
+f,rep+orig,gflops,16,72,False,ranges disjoint; median diff 59.84% >= max CV 1.48%
+f,rep+orig,J_net,16,72,False,ranges disjoint; median diff 38.89% >= max CV 4.23%
+f,rep+orig,J_gross,16,72,False,ranges disjoint; median diff 31.99% >= max CV 5.22%
+f,rep+orig,gflops,16,128,False,ranges disjoint; median diff 90.31% >= max CV 0.37%
+f,rep+orig,J_net,16,128,False,ranges disjoint; median diff 59.05% >= max CV 4.08%
+f,rep+orig,J_gross,16,128,False,ranges disjoint; median diff 55.37% >= max CV 5.22%
+f,rep+orig,gflops,16,256,False,ranges disjoint; median diff 63.20% >= max CV 1.08%
+f,rep+orig,J_net,16,256,False,ranges disjoint; median diff 60.24% >= max CV 3.18%
+f,rep+orig,J_gross,16,256,False,ranges disjoint; median diff 60.34% >= max CV 15.37%
+f,rep+orig,gflops,16,512,False,ranges disjoint; median diff 63.33% >= max CV 0.81%
+f,rep+orig,J_net,16,512,False,ranges disjoint; median diff 60.25% >= max CV 7.15%
+f,rep+orig,J_gross,16,512,False,ranges disjoint; median diff 58.95% >= max CV 6.95%
+f,rep+orig,gflops,72,128,False,ranges disjoint; median diff 19.06% >= max CV 1.48%
+f,rep+orig,J_net,72,128,False,ranges disjoint; median diff 14.51% >= max CV 4.23%
+f,rep+orig,J_gross,72,128,False,ranges disjoint; median diff 17.72% >= max CV 4.22%
+f,rep+orig,gflops,72,256,True,ranges overlap
+f,rep+orig,J_net,72,256,False,ranges disjoint; median diff 15.37% >= max CV 4.23%
+f,rep+orig,J_gross,72,256,True,ranges overlap
+f,rep+orig,gflops,72,512,True,ranges overlap
+f,rep+orig,J_net,72,512,True,ranges overlap
+f,rep+orig,J_gross,72,512,True,ranges overlap
+f,rep+orig,gflops,128,256,False,ranges disjoint; median diff 16.61% >= max CV 1.08%
+f,rep+orig,J_net,128,256,True,ranges overlap
+f,rep+orig,J_gross,128,256,True,ranges overlap
+f,rep+orig,gflops,128,512,False,ranges disjoint; median diff 16.52% >= max CV 0.81%
+f,rep+orig,J_net,128,512,True,ranges overlap
+f,rep+orig,J_gross,128,512,True,ranges overlap
+f,rep+orig,gflops,256,512,True,ranges overlap
+f,rep+orig,J_net,256,512,True,ranges overlap
+f,rep+orig,J_gross,256,512,True,ranges overlap

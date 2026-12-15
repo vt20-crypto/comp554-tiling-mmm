@@ -1,6 +1,6 @@
 {
  "output": "table_reliability.csv",
- "generated": "2026-12-15T02:22:02",
+ "generated": "2026-12-15T05:17:33",
  "sources": {
   "results/raw/energy_ecore_rerun_20261215_001636/energy_summary.csv": "76ec64ba8e6327cb69db3f44ca8242583a05a223b3f4cdbe6ee24cdfab987f3e",
   "results/raw/energy_20261214_201616/energy_summary.csv": "1365e442e81eb427c367101e6d71247f464ed33eea52b4e401f72932b9484393",

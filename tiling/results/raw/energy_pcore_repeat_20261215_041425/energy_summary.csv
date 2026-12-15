@@ -1,0 +1,50 @@
+# energy_analyze output.  powermetrics power is an ESTIMATE from Apple's power model, not a wall-socket measurement; Apple states such values
+# should not be used for comparison between devices.  Treat results as valid for RELATIVE comparison on this one machine only.
+# Metric definitions (per config; window = the config's marker interval minus --trim s at each end; only samples fully inside count):
+#   P_idle_W        time-weighted (by elapsed_ns) mean CPU power (processor.cpu_power) in the idle window of the same config
+#   P_run_W         same, in the run window (whole bench process: calibration + warm-up + timed reps + correctness check)
+#   P_net_W         P_run_W - P_idle_W
+#   gflops          median_gflops from the bench summary CSV (timed reps only)
+#   t_rep_s         median_ns * inner / 1e9 = wall time of one timed rep (inner back-to-back kernel calls)
+#   E_rep_gross_J   P_run_W * t_rep_s            E_rep_net_J = P_net_W * t_rep_s
+#   J_per_GFLOP_*   E_rep / (inner * 2 n^3 / 1e9)  (= P / gflops)
+#   GFLOPS_per_W_*  gflops / P   (gross uses P_run_W, net uses P_net_W; blank if P_net_W <= 0)
+#   timed_frac      reps * t_rep_s / run-window length: share of the run window that is timed reps.  P_run_W is averaged over the whole
+#                   window, so if timed_frac is well below 1 (calibration/warm-up/check portions) gross and net include those phases.
+#   n_idle / n_run  number of samples in each window; low_samples=1 if either < --min-samples
+#   gpu_run_W, ane_run_W : mean GPU / ANE power in the run window (sanity: should be near idle for CPU kernels; accel may touch AMX, counted under CPU)
+# parsed 14678 powermetrics samples; trim=0.5s; min_samples=50; ts_semantics=end
+config_id,build,kernel,dtype,n,T,qos,gflops,check_pass,t_rep_s,inner,reps,run_window_s,timed_frac,n_idle,n_run,low_samples,P_idle_W,P_run_W,P_net_W,gpu_run_W,ane_run_W,E_rep_gross_J,E_rep_net_J,J_per_GFLOP_gross,J_per_GFLOP_net,GFLOPS_per_W_gross,GFLOPS_per_W_net,run_rc
+c000_default_tiled_d_n1000_T40_qp,default,tiled,d,1000,40,p,15.5895,PASS,11.4180,89,3,66.71,0.513,84,303,0,0.6737,8.8017,8.1280,0.0006,0.0000,100.4973,92.8055,0.56459,0.52138,1.7712,1.9180,0
+c001_default_tiled_f_n1000_T512_qp,default,tiled,f,1000,512,p,28.1385,PASS,10.8748,153,3,63.54,0.513,84,283,0,0.0781,7.6419,7.5637,0.0000,0.0002,83.1037,82.2542,0.27158,0.26880,3.6821,3.7202,0
+c002_default_tiled_f_n1000_T72_qp,default,tiled,f,1000,72,p,27.0167,PASS,11.1783,151,3,65.42,0.513,79,293,0,0.5554,8.0147,7.4593,0.0001,0.0000,89.5902,83.3820,0.29666,0.27610,3.3709,3.6219,0
+c003_default_tiled_d_n1000_T16_qp,default,tiled,d,1000,16,p,10.0333,PASS,10.3655,52,3,52.11,0.597,84,233,0,0.8038,7.0439,6.2401,0.0003,0.0005,73.0135,64.6816,0.70205,0.62194,1.4244,1.6079,0
+c004_default_tiled_f_n1000_T72_qp,default,tiled,f,1000,72,p,27.0164,PASS,10.2160,138,3,50.99,0.601,84,229,0,0.0710,7.8712,7.8002,0.0003,0.0000,80.4118,79.6868,0.29135,0.28872,3.4323,3.4636,0
+c005_default_tiled_d_n1000_T80_qp,default,tiled,d,1000,80,p,21.1323,PASS,11.1678,118,3,65.50,0.512,83,292,0,0.1914,8.1530,7.9616,0.0000,0.0042,91.0508,88.9137,0.38581,0.37675,2.5920,2.6543,0
+c006_default_tiled_d_n1000_T112_qp,default,tiled,d,1000,112,p,21.4215,PASS,10.1767,109,3,51.00,0.599,79,224,0,0.2871,7.6211,7.3341,0.0001,0.0000,77.5581,74.6366,0.35577,0.34237,2.8108,2.9208,0
+c007_default_tiled_d_n1000_T256_qp,default,tiled,d,1000,256,p,13.9946,PASS,10.8614,76,3,54.39,0.599,84,243,0,0.0615,6.6916,6.6301,0.0002,0.0000,72.6802,72.0119,0.47816,0.47376,2.0914,2.1108,0
+c008_default_tiled_f_n1000_T128_qp,default,tiled,f,1000,128,p,32.4672,PASS,11.1497,181,3,65.55,0.510,84,294,0,0.0618,8.1689,8.1072,0.1292,0.0000,91.0814,90.3927,0.25161,0.24970,3.9745,4.0047,0
+c009_default_tiled_d_n1000_T112_qp,default,tiled,d,1000,112,p,21.3292,PASS,10.2207,109,3,51.32,0.597,84,230,0,0.0642,7.4926,7.4283,0.0120,0.0000,76.5797,75.9231,0.35128,0.34827,2.8467,2.8713,0
+c010_default_tiled_d_n1000_T80_qp,default,tiled,d,1000,80,p,21.1136,PASS,11.0829,117,3,65.04,0.511,84,293,0,0.0762,7.8947,7.8185,0.0002,0.0000,87.4960,86.6514,0.37391,0.37031,2.6744,2.7005,0
+c011_default_tiled_d_n1000_T256_qp,default,tiled,d,1000,256,p,13.9458,PASS,10.3257,72,3,51.81,0.598,84,233,0,0.0626,6.6145,6.5520,0.0000,0.0000,68.2997,67.6535,0.47430,0.46982,2.1084,2.1285,0
+c012_default_tiled_f_n1000_T72_qp,default,tiled,f,1000,72,p,27.8049,PASS,11.1491,155,3,65.09,0.514,84,293,0,0.2177,7.5349,7.3172,0.0000,0.0000,84.0079,81.5803,0.27099,0.26316,3.6901,3.7999,0
+c013_default_tiled_d_n1000_T512_qp,default,tiled,d,1000,512,p,14.7984,PASS,11.2175,83,3,66.22,0.508,84,298,0,0.0644,6.6538,6.5894,0.0000,0.0000,74.6383,73.9164,0.44963,0.44528,2.2241,2.2458,0
+c014_default_tiled_d_n1000_T112_qp,default,tiled,d,1000,112,p,21.3871,PASS,10.5671,113,3,52.99,0.598,84,238,0,0.1217,7.5235,7.4018,0.0000,0.0000,79.5020,78.2157,0.35178,0.34609,2.8427,2.8894,0
+c015_default_tiled_f_n1000_T16_qp,default,tiled,f,1000,16,p,17.0501,PASS,11.2609,96,3,66.25,0.510,84,298,0,0.1779,6.4033,6.2254,0.0001,0.0000,72.1072,70.1041,0.37556,0.36513,2.6627,2.7388,0
+c016_default_tiled_f_n1000_T256_qp,default,tiled,f,1000,256,p,27.8927,PASS,11.2574,157,3,65.24,0.518,83,293,0,0.0580,6.5853,6.5273,0.0001,0.0000,74.1337,73.4804,0.23609,0.23401,4.2356,4.2733,0
+c017_default_tiled_d_n1000_T40_qp,default,tiled,d,1000,40,p,15.2969,PASS,10.3289,79,3,51.81,0.598,83,233,0,0.0589,7.5651,7.5063,0.0001,0.0000,78.1395,77.5316,0.49455,0.49071,2.0220,2.0379,0
+c018_default_tiled_f_n1000_T128_qp,default,tiled,f,1000,128,p,32.5375,PASS,11.1256,181,3,64.55,0.517,83,288,0,0.2552,7.6124,7.3572,0.0001,0.0000,84.6930,81.8535,0.23396,0.22611,4.2743,4.4225,0
+c019_default_tiled_d_n1000_T80_qp,default,tiled,d,1000,80,p,21.1024,PASS,11.0888,117,3,65.15,0.511,83,292,0,0.0625,7.9035,7.8409,0.0001,0.0000,87.6397,86.9461,0.37453,0.37156,2.6700,2.6913,0
+c020_default_tiled_f_n1000_T16_qp,default,tiled,f,1000,16,p,17.0562,PASS,11.2569,96,3,66.33,0.509,79,298,0,0.0614,6.4275,6.3661,0.0000,0.0000,72.3538,71.6630,0.37684,0.37324,2.6536,2.6792,0
+c021_default_tiled_f_n1000_T256_qp,default,tiled,f,1000,256,p,27.9578,PASS,10.1582,142,3,50.73,0.601,84,229,0,0.0593,6.6538,6.5944,0.0000,0.0000,67.5901,66.9872,0.23799,0.23587,4.2018,4.2396,0
+c022_default_tiled_f_n1000_T128_qp,default,tiled,f,1000,128,p,32.5026,PASS,11.1376,181,3,64.59,0.517,84,289,0,0.0604,7.7234,7.6629,0.0034,0.0000,86.0195,85.3464,0.23762,0.23576,4.2083,4.2415,0
+c023_default_tiled_d_n1000_T16_qp,default,tiled,d,1000,16,p,9.9344,PASS,10.4687,52,3,52.63,0.597,84,238,0,0.1064,6.7330,6.6266,0.0056,0.0000,70.4862,69.3720,0.67775,0.66704,1.4755,1.4992,0
+c024_default_tiled_d_n1000_T256_qp,default,tiled,d,1000,256,p,13.8302,PASS,10.4120,72,3,52.11,0.599,84,234,0,0.8421,6.5894,5.7473,0.0074,0.0000,68.6091,59.8415,0.47645,0.41557,2.0988,2.4064,0
+c025_default_tiled_f_n1000_T256_qp,default,tiled,f,1000,256,p,27.8777,PASS,10.4026,145,3,51.97,0.600,84,233,0,0.0705,6.5791,6.5086,0.0000,0.0000,68.4395,67.7061,0.23600,0.23347,4.2373,4.2832,0
+c026_default_tiled_d_n1000_T40_qp,default,tiled,d,1000,40,p,15.2695,PASS,10.7404,82,3,53.84,0.598,83,242,0,0.1807,7.5719,7.3912,0.0001,0.0000,81.3248,79.3840,0.49588,0.48405,2.0166,2.0659,0
+c027_default_tiled_f_n1000_T16_qp,default,tiled,f,1000,16,p,17.1163,PASS,10.1658,87,3,50.88,0.599,83,228,0,0.0616,6.5607,6.4991,0.0001,0.0000,66.6949,66.0686,0.38330,0.37970,2.6089,2.6336,0
+c028_default_tiled_d_n1000_T16_qp,default,tiled,d,1000,16,p,9.9782,PASS,10.8236,54,3,54.30,0.598,83,242,0,0.0573,6.8846,6.8273,0.0001,0.0000,74.5164,73.8960,0.68997,0.68422,1.4493,1.4615,0
+c029_default_tiled_d_n1000_T512_qp,default,tiled,d,1000,512,p,14.9004,PASS,10.6037,79,3,53.07,0.599,83,238,0,0.0661,6.8519,6.7858,0.0001,0.0000,72.6556,71.9544,0.45985,0.45541,2.1746,2.1958,0
+c030_default_tiled_d_n1000_T512_qp,default,tiled,d,1000,512,p,14.8693,PASS,10.4914,78,3,52.52,0.599,83,238,0,0.0602,6.7914,6.7312,0.0000,0.0000,71.2513,70.6193,0.45674,0.45269,2.1894,2.2090,0
+c031_default_tiled_f_n1000_T512_qp,default,tiled,f,1000,512,p,27.8114,PASS,11.2184,156,3,65.34,0.515,83,293,0,0.0620,6.5321,6.4701,0.0001,0.0000,73.2796,72.5838,0.23487,0.23264,4.2577,4.2985,0
+c032_default_tiled_f_n1000_T512_qp,default,tiled,f,1000,512,p,27.6205,PASS,11.2236,155,3,65.52,0.514,84,298,0,0.0761,6.5597,6.4836,0.0001,0.0213,73.6237,72.7690,0.23750,0.23474,4.2106,4.2601,0

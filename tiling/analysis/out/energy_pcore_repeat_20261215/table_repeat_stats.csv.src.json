@@ -1,0 +1,8 @@
+{
+ "output": "table_repeat_stats.csv",
+ "generated": "2026-12-15T05:11:44",
+ "sources": {
+  "results/raw/energy_pcore_repeat_20261215_041425/energy_summary.csv": "e7a591ed244a3e16b4ce9a53a02481b338f6ebab312791f25ba5a437af6d7af9",
+  "results/raw/energy_20261214_201616/energy_summary.csv": "1365e442e81eb427c367101e6d71247f464ed33eea52b4e401f72932b9484393"
+ }
+}

@@ -1,0 +1,138 @@
+repeat runs: 33; check_pass PASS: 33; run_rc != 0: 0; low_samples flagged: 0; timed_frac 0.508 .. 0.601; n_idle 79..84; n_run 224..303; P_idle_W 0.0573 .. 0.8421
+
+PER-(dtype,T) STATISTICS (tiled, P-core QoS, n=1000).  CV in %.  samples: rep = 3 repeats; rep+orig = 3 repeats + original run (n=4).
+  d T=16 rep: gflops n=3 med 9.9782 [9.9344, 10.033] CV 0.50% | J_gross n=3 med 0.68997 [0.67775, 0.70205] CV 1.76% | J_net n=3 med 0.66704 [0.62194, 0.68422] CV 4.89% | P_run_W n=3 med 6.8846 [6.733, 7.0439] CV 2.26% | P_net_W n=3 med 6.6266 [6.2401, 6.8273] CV 4.55%
+  d T=16 rep+orig: gflops n=4 med 9.9563 [9.9025, 10.033] CV 0.57% | J_gross n=4 med 0.69601 [0.67775, 0.72903] CV 3.13% | J_net n=4 med 0.67563 [0.62194, 0.68853] CV 4.58% | P_run_W n=4 med 6.9642 [6.733, 7.2192] CV 3.00% | P_net_W n=4 med 6.7224 [6.2401, 6.8273] CV 4.14%
+  d T=40 rep: gflops n=3 med 15.297 [15.27, 15.589] CV 1.15% | J_gross n=3 med 0.49588 [0.49455, 0.56459] CV 7.73% | J_net n=3 med 0.49071 [0.48405, 0.52138] CV 3.99% | P_run_W n=3 med 7.5719 [7.5651, 8.8017] CV 8.92% | P_net_W n=3 med 7.5063 [7.3912, 8.128] CV 5.16%
+  d T=40 rep+orig: gflops n=4 med 15.303 [15.27, 15.589] CV 0.97% | J_gross n=4 med 0.50893 [0.49455, 0.56459] CV 6.31% | J_net n=4 med 0.50401 [0.48405, 0.52138] CV 3.72% | P_run_W n=4 med 7.7816 [7.5651, 8.8017] CV 7.28% | P_net_W n=4 med 7.7132 [7.3912, 8.128] CV 4.47%
+  d T=80 rep: gflops n=3 med 21.114 [21.102, 21.132] CV 0.07% | J_gross n=3 med 0.37453 [0.37391, 0.38581] CV 1.77% | J_net n=3 med 0.37156 [0.37031, 0.37675] CV 0.92% | P_run_W n=3 med 7.9035 [7.8947, 8.153] CV 1.84% | P_net_W n=3 med 7.8409 [7.8185, 7.9616] CV 0.98%
+  d T=80 rep+orig: gflops n=4 med 21.108 [21.088, 21.132] CV 0.09% | J_gross n=4 med 0.38017 [0.37391, 0.39903] CV 3.08% | J_net n=4 med 0.37232 [0.37031, 0.37675] CV 0.75% | P_run_W n=4 med 8.0282 [7.8947, 8.415] CV 3.05% | P_net_W n=4 med 7.8542 [7.8185, 7.9616] CV 0.80%
+  d T=112 rep: gflops n=3 med 21.387 [21.329, 21.422] CV 0.22% | J_gross n=3 med 0.35178 [0.35128, 0.35577] CV 0.70% | J_net n=3 med 0.34609 [0.34237, 0.34827] CV 0.86% | P_run_W n=3 med 7.5235 [7.4926, 7.6211] CV 0.89% | P_net_W n=3 med 7.4018 [7.3341, 7.4283] CV 0.66%
+  d T=112 rep+orig: gflops n=4 med 21.358 [21.175, 21.422] CV 0.51% | J_gross n=4 med 0.35377 [0.35128, 0.3673] CV 2.09% | J_net n=4 med 0.34718 [0.34237, 0.36411] CV 2.74% | P_run_W n=4 med 7.5723 [7.4926, 7.7774] CV 1.69% | P_net_W n=4 med 7.415 [7.3341, 7.7099] CV 2.22%
+  d T=256 rep: gflops n=3 med 13.946 [13.83, 13.995] CV 0.61% | J_gross n=3 med 0.47645 [0.4743, 0.47816] CV 0.41% | J_net n=3 med 0.46982 [0.41557, 0.47376] CV 7.18% | P_run_W n=3 med 6.6145 [6.5894, 6.6916] CV 0.80% | P_net_W n=3 med 6.552 [5.7473, 6.6301] CV 7.75%
+  d T=256 rep+orig: gflops n=4 med 13.911 [13.83, 13.995] CV 0.52% | J_gross n=4 med 0.4773 [0.4743, 0.49272] CV 1.74% | J_net n=4 med 0.47179 [0.41557, 0.48764] CV 6.86% | P_run_W n=4 med 6.6531 [6.5894, 6.8368] CV 1.67% | P_net_W n=4 med 6.591 [5.7473, 6.7663] CV 7.16%
+  d T=512 rep: gflops n=3 med 14.869 [14.798, 14.9] CV 0.35% | J_gross n=3 med 0.45674 [0.44963, 0.45985] CV 1.15% | J_net n=3 med 0.45269 [0.44528, 0.45541] CV 1.16% | P_run_W n=3 med 6.7914 [6.6538, 6.8519] CV 1.50% | P_net_W n=3 med 6.7312 [6.5894, 6.7858] CV 1.51%
+  d T=512 rep+orig: gflops n=4 med 14.885 [14.798, 14.922] CV 0.36% | J_gross n=4 med 0.4583 [0.44963, 0.46548] CV 1.44% | J_net n=4 med 0.45405 [0.44528, 0.45971] CV 1.34% | P_run_W n=4 med 6.8216 [6.6538, 6.9459] CV 1.80% | P_net_W n=4 med 6.7585 [6.5894, 6.8597] CV 1.70%
+  f T=16 rep: gflops n=3 med 17.056 [17.05, 17.116] CV 0.21% | J_gross n=3 med 0.37684 [0.37556, 0.3833] CV 1.10% | J_net n=3 med 0.37324 [0.36513, 0.3797] CV 1.96% | P_run_W n=3 med 6.4275 [6.4033, 6.5607] CV 1.31% | P_net_W n=3 med 6.3661 [6.2254, 6.4991] CV 2.15%
+  f T=16 rep+orig: gflops n=4 med 17.086 [17.05, 17.184] CV 0.37% | J_gross n=4 med 0.38007 [0.37556, 0.41856] CV 5.22% | J_net n=4 med 0.37647 [0.36513, 0.39356] CV 3.18% | P_run_W n=4 med 6.4941 [6.4033, 7.1927] CV 5.58% | P_net_W n=4 med 6.4326 [6.2254, 6.763] CV 3.54%
+  f T=72 rep: gflops n=3 med 27.017 [27.016, 27.805] CV 1.67% | J_gross n=3 med 0.29135 [0.27099, 0.29666] CV 4.73% | J_net n=3 med 0.2761 [0.26316, 0.28872] CV 4.63% | P_run_W n=3 med 7.8712 [7.5349, 8.0147] CV 3.15% | P_net_W n=3 med 7.4593 [7.3172, 7.8002] CV 3.30%
+  f T=72 rep+orig: gflops n=4 med 27.311 [27.016, 27.805] CV 1.48% | J_gross n=4 med 0.28795 [0.27099, 0.29666] CV 3.88% | J_net n=4 med 0.27105 [0.26316, 0.28872] CV 4.23% | P_run_W n=4 med 7.8634 [7.5349, 8.0147] CV 2.59% | P_net_W n=4 med 7.4011 [7.3172, 7.8002] CV 2.97%
+  f T=128 rep: gflops n=3 med 32.503 [32.467, 32.538] CV 0.11% | J_gross n=3 med 0.23762 [0.23396, 0.25161] CV 3.86% | J_net n=3 med 0.23576 [0.22611, 0.2497] CV 5.00% | P_run_W n=3 med 7.7234 [7.6124, 8.1689] CV 3.76% | P_net_W n=3 med 7.6629 [7.3572, 8.1072] CV 4.89%
+  f T=128 rep+orig: gflops n=4 med 32.516 [32.467, 32.538] CV 0.10% | J_gross n=4 med 0.24461 [0.23396, 0.25502] CV 4.22% | J_net n=4 med 0.2367 [0.22611, 0.2497] CV 4.08% | P_run_W n=4 med 7.9462 [7.6124, 8.2958] CV 4.19% | P_net_W n=4 med 7.6966 [7.3572, 8.1072] CV 3.99%
+  f T=256 rep: gflops n=3 med 27.893 [27.878, 27.958] CV 0.15% | J_gross n=3 med 0.23609 [0.236, 0.23799] CV 0.47% | J_net n=3 med 0.23401 [0.23347, 0.23587] CV 0.54% | P_run_W n=3 med 6.5853 [6.5791, 6.6538] CV 0.63% | P_net_W n=3 med 6.5273 [6.5086, 6.5944] CV 0.69%
+  f T=256 rep+orig: gflops n=4 med 27.885 [27.312, 27.958] CV 1.08% | J_gross n=4 med 0.23704 [0.236, 0.31549] CV 15.37% | J_net n=4 med 0.23494 [0.23347, 0.2385] CV 0.96% | P_run_W n=4 med 6.6196 [6.5791, 8.6165] CV 14.15% | P_net_W n=4 med 6.5206 [6.5086, 6.5944] CV 0.61%
+  f T=512 rep: gflops n=3 med 27.811 [27.62, 28.139] CV 0.94% | J_gross n=3 med 0.2375 [0.23487, 0.27158] CV 8.26% | J_net n=3 med 0.23474 [0.23264, 0.2688] CV 8.27% | P_run_W n=3 med 6.5597 [6.5321, 7.6419] CV 9.16% | P_net_W n=3 med 6.4836 [6.4701, 7.5637] CV 9.18%
+  f T=512 rep+orig: gflops n=4 med 27.906 [27.62, 28.139] CV 0.81% | J_gross n=4 med 0.23911 [0.23487, 0.27158] CV 6.95% | J_net n=4 med 0.23492 [0.23264, 0.2688] CV 7.15% | P_run_W n=4 med 6.6502 [6.5321, 7.6419] CV 7.63% | P_net_W n=4 med 6.5333 [6.4701, 7.5637] CV 7.80%
+
+(a) OPTIMAL T AND DISTINGUISHABILITY
+Rule: A,B indistinguishable iff [min,max] overlap OR relative median difference < max(CV_A, CV_B).
+  d [rep]: time-opt T=112 (21.3871 GFLOPS median); energy-opt net T=112 (J_net median 0.34609), gross T=112; coincide net=True gross=True; J_net at time-opt 0.34609 (+0.00% over min).
+      time-opt vs energy-opt(net): on J_net indistinguishable=True (ranges overlap); on J_gross(gross-opt) indistinguishable=True (ranges overlap); on GFLOPS indistinguishable=True (ranges overlap)
+  d [rep+orig]: time-opt T=112 (21.3582 GFLOPS median); energy-opt net T=112 (J_net median 0.34718), gross T=112; coincide net=True gross=True; J_net at time-opt 0.34718 (+0.00% over min).
+      time-opt vs energy-opt(net): on J_net indistinguishable=True (ranges overlap); on J_gross(gross-opt) indistinguishable=True (ranges overlap); on GFLOPS indistinguishable=True (ranges overlap)
+  f [rep]: time-opt T=128 (32.5026 GFLOPS median); energy-opt net T=256 (J_net median 0.23401), gross T=256; coincide net=False gross=False; J_net at time-opt 0.23576 (+0.75% over min).
+      time-opt vs energy-opt(net): on J_net indistinguishable=True (ranges overlap); on J_gross(gross-opt) indistinguishable=True (ranges overlap); on GFLOPS indistinguishable=False (ranges disjoint; median diff 16.53% >= max CV 0.15%)
+  f [rep+orig]: time-opt T=128 (32.5161 GFLOPS median); energy-opt net T=512 (J_net median 0.23492), gross T=256; coincide net=False gross=False; J_net at time-opt 0.23670 (+0.76% over min).
+      time-opt vs energy-opt(net): on J_net indistinguishable=True (ranges overlap); on J_gross(gross-opt) indistinguishable=True (ranges overlap); on GFLOPS indistinguishable=False (ranges disjoint; median diff 16.52% >= max CV 0.81%)
+
+  Specific pairs asked for:
+  [rep] f T=128 vs T=512 on gflops: 128: med 32.503 [32.467,32.538] CV 0.11% ; 512: med 27.811 [27.62,28.139] CV 0.94% -> DISTINGUISHABLE (ranges disjoint; median diff 16.87% >= max CV 0.94%)
+  [rep] f T=128 vs T=512 on J_net: 128: med 0.23576 [0.22611,0.2497] CV 5.00% ; 512: med 0.23474 [0.23264,0.2688] CV 8.27% -> INDISTINGUISHABLE (ranges overlap)
+  [rep] f T=128 vs T=512 on J_gross: 128: med 0.23762 [0.23396,0.25161] CV 3.86% ; 512: med 0.2375 [0.23487,0.27158] CV 8.26% -> INDISTINGUISHABLE (ranges overlap)
+  [rep] d T=112 vs T=80 on gflops: 112: med 21.387 [21.329,21.422] CV 0.22% ; 80: med 21.114 [21.102,21.132] CV 0.07% -> DISTINGUISHABLE (ranges disjoint; median diff 1.30% >= max CV 0.22%)
+  [rep] d T=112 vs T=80 on J_net: 112: med 0.34609 [0.34237,0.34827] CV 0.86% ; 80: med 0.37156 [0.37031,0.37675] CV 0.92% -> DISTINGUISHABLE (ranges disjoint; median diff 7.36% >= max CV 0.92%)
+  [rep] d T=112 vs T=80 on J_gross: 112: med 0.35178 [0.35128,0.35577] CV 0.70% ; 80: med 0.37453 [0.37391,0.38581] CV 1.77% -> DISTINGUISHABLE (ranges disjoint; median diff 6.47% >= max CV 1.77%)
+  [rep] d T=112 vs T=256 on gflops: 112: med 21.387 [21.329,21.422] CV 0.22% ; 256: med 13.946 [13.83,13.995] CV 0.61% -> DISTINGUISHABLE (ranges disjoint; median diff 53.36% >= max CV 0.61%)
+  [rep] d T=112 vs T=256 on J_net: 112: med 0.34609 [0.34237,0.34827] CV 0.86% ; 256: med 0.46982 [0.41557,0.47376] CV 7.18% -> DISTINGUISHABLE (ranges disjoint; median diff 35.75% >= max CV 7.18%)
+  [rep] d T=112 vs T=256 on J_gross: 112: med 0.35178 [0.35128,0.35577] CV 0.70% ; 256: med 0.47645 [0.4743,0.47816] CV 0.41% -> DISTINGUISHABLE (ranges disjoint; median diff 35.44% >= max CV 0.70%)
+  [rep] d T=112 vs T=40 on gflops: 112: med 21.387 [21.329,21.422] CV 0.22% ; 40: med 15.297 [15.27,15.589] CV 1.15% -> DISTINGUISHABLE (ranges disjoint; median diff 39.81% >= max CV 1.15%)
+  [rep] d T=112 vs T=40 on J_net: 112: med 0.34609 [0.34237,0.34827] CV 0.86% ; 40: med 0.49071 [0.48405,0.52138] CV 3.99% -> DISTINGUISHABLE (ranges disjoint; median diff 41.79% >= max CV 3.99%)
+  [rep] d T=112 vs T=40 on J_gross: 112: med 0.35178 [0.35128,0.35577] CV 0.70% ; 40: med 0.49588 [0.49455,0.56459] CV 7.73% -> DISTINGUISHABLE (ranges disjoint; median diff 40.96% >= max CV 7.73%)
+  [rep] d T=112 vs T=512 on gflops: 112: med 21.387 [21.329,21.422] CV 0.22% ; 512: med 14.869 [14.798,14.9] CV 0.35% -> DISTINGUISHABLE (ranges disjoint; median diff 43.83% >= max CV 0.35%)
+  [rep] d T=112 vs T=512 on J_net: 112: med 0.34609 [0.34237,0.34827] CV 0.86% ; 512: med 0.45269 [0.44528,0.45541] CV 1.16% -> DISTINGUISHABLE (ranges disjoint; median diff 30.80% >= max CV 1.16%)
+  [rep] d T=112 vs T=512 on J_gross: 112: med 0.35178 [0.35128,0.35577] CV 0.70% ; 512: med 0.45674 [0.44963,0.45985] CV 1.15% -> DISTINGUISHABLE (ranges disjoint; median diff 29.84% >= max CV 1.15%)
+  [rep] d T=112 vs T=16 on gflops: 112: med 21.387 [21.329,21.422] CV 0.22% ; 16: med 9.9782 [9.9344,10.033] CV 0.50% -> DISTINGUISHABLE (ranges disjoint; median diff 114.34% >= max CV 0.50%)
+  [rep] d T=112 vs T=16 on J_net: 112: med 0.34609 [0.34237,0.34827] CV 0.86% ; 16: med 0.66704 [0.62194,0.68422] CV 4.89% -> DISTINGUISHABLE (ranges disjoint; median diff 92.74% >= max CV 4.89%)
+  [rep] d T=112 vs T=16 on J_gross: 112: med 0.35178 [0.35128,0.35577] CV 0.70% ; 16: med 0.68997 [0.67775,0.70205] CV 1.76% -> DISTINGUISHABLE (ranges disjoint; median diff 96.14% >= max CV 1.76%)
+  [rep+orig] f T=128 vs T=512 on gflops: 128: med 32.516 [32.467,32.538] CV 0.10% ; 512: med 27.906 [27.62,28.139] CV 0.81% -> DISTINGUISHABLE (ranges disjoint; median diff 16.52% >= max CV 0.81%)
+  [rep+orig] f T=128 vs T=512 on J_net: 128: med 0.2367 [0.22611,0.2497] CV 4.08% ; 512: med 0.23492 [0.23264,0.2688] CV 7.15% -> INDISTINGUISHABLE (ranges overlap)
+  [rep+orig] f T=128 vs T=512 on J_gross: 128: med 0.24461 [0.23396,0.25502] CV 4.22% ; 512: med 0.23911 [0.23487,0.27158] CV 6.95% -> INDISTINGUISHABLE (ranges overlap)
+  [rep+orig] d T=112 vs T=80 on gflops: 112: med 21.358 [21.175,21.422] CV 0.51% ; 80: med 21.108 [21.088,21.132] CV 0.09% -> DISTINGUISHABLE (ranges disjoint; median diff 1.19% >= max CV 0.51%)
+  [rep+orig] d T=112 vs T=80 on J_net: 112: med 0.34718 [0.34237,0.36411] CV 2.74% ; 80: med 0.37232 [0.37031,0.37675] CV 0.75% -> DISTINGUISHABLE (ranges disjoint; median diff 7.24% >= max CV 2.74%)
+  [rep+orig] d T=112 vs T=80 on J_gross: 112: med 0.35377 [0.35128,0.3673] CV 2.09% ; 80: med 0.38017 [0.37391,0.39903] CV 3.08% -> DISTINGUISHABLE (ranges disjoint; median diff 7.46% >= max CV 3.08%)
+  [rep+orig] d T=112 vs T=256 on gflops: 112: med 21.358 [21.175,21.422] CV 0.51% ; 256: med 13.911 [13.83,13.995] CV 0.52% -> DISTINGUISHABLE (ranges disjoint; median diff 53.54% >= max CV 0.52%)
+  [rep+orig] d T=112 vs T=256 on J_net: 112: med 0.34718 [0.34237,0.36411] CV 2.74% ; 256: med 0.47179 [0.41557,0.48764] CV 6.86% -> DISTINGUISHABLE (ranges disjoint; median diff 35.89% >= max CV 6.86%)
+  [rep+orig] d T=112 vs T=256 on J_gross: 112: med 0.35377 [0.35128,0.3673] CV 2.09% ; 256: med 0.4773 [0.4743,0.49272] CV 1.74% -> DISTINGUISHABLE (ranges disjoint; median diff 34.92% >= max CV 2.09%)
+  [rep+orig] d T=112 vs T=40 on gflops: 112: med 21.358 [21.175,21.422] CV 0.51% ; 40: med 15.303 [15.27,15.589] CV 0.97% -> DISTINGUISHABLE (ranges disjoint; median diff 39.56% >= max CV 0.97%)
+  [rep+orig] d T=112 vs T=40 on J_net: 112: med 0.34718 [0.34237,0.36411] CV 2.74% ; 40: med 0.50401 [0.48405,0.52138] CV 3.72% -> DISTINGUISHABLE (ranges disjoint; median diff 45.17% >= max CV 3.72%)
+  [rep+orig] d T=112 vs T=40 on J_gross: 112: med 0.35377 [0.35128,0.3673] CV 2.09% ; 40: med 0.50893 [0.49455,0.56459] CV 6.31% -> DISTINGUISHABLE (ranges disjoint; median diff 43.86% >= max CV 6.31%)
+  [rep+orig] d T=112 vs T=512 on gflops: 112: med 21.358 [21.175,21.422] CV 0.51% ; 512: med 14.885 [14.798,14.922] CV 0.36% -> DISTINGUISHABLE (ranges disjoint; median diff 43.49% >= max CV 0.51%)
+  [rep+orig] d T=112 vs T=512 on J_net: 112: med 0.34718 [0.34237,0.36411] CV 2.74% ; 512: med 0.45405 [0.44528,0.45971] CV 1.34% -> DISTINGUISHABLE (ranges disjoint; median diff 30.78% >= max CV 2.74%)
+  [rep+orig] d T=112 vs T=512 on J_gross: 112: med 0.35377 [0.35128,0.3673] CV 2.09% ; 512: med 0.4583 [0.44963,0.46548] CV 1.44% -> DISTINGUISHABLE (ranges disjoint; median diff 29.54% >= max CV 2.09%)
+  [rep+orig] d T=112 vs T=16 on gflops: 112: med 21.358 [21.175,21.422] CV 0.51% ; 16: med 9.9563 [9.9025,10.033] CV 0.57% -> DISTINGUISHABLE (ranges disjoint; median diff 114.52% >= max CV 0.57%)
+  [rep+orig] d T=112 vs T=16 on J_net: 112: med 0.34718 [0.34237,0.36411] CV 2.74% ; 16: med 0.67563 [0.62194,0.68853] CV 4.58% -> DISTINGUISHABLE (ranges disjoint; median diff 94.61% >= max CV 4.58%)
+  [rep+orig] d T=112 vs T=16 on J_gross: 112: med 0.35377 [0.35128,0.3673] CV 2.09% ; 16: med 0.69601 [0.67775,0.72903] CV 3.13% -> DISTINGUISHABLE (ranges disjoint; median diff 96.74% >= max CV 3.13%)
+
+  Count of indistinguishable T pairs (all pairs within dtype):
+  [rep] d gflops: 0 of 15 pairs indistinguishable
+  [rep] d J_net: 2 of 15 pairs indistinguishable
+  [rep] d J_gross: 1 of 15 pairs indistinguishable
+  [rep] f gflops: 2 of 10 pairs indistinguishable
+  [rep] f J_net: 4 of 10 pairs indistinguishable
+  [rep] f J_gross: 4 of 10 pairs indistinguishable
+  [rep+orig] d gflops: 0 of 15 pairs indistinguishable
+  [rep+orig] d J_net: 2 of 15 pairs indistinguishable
+  [rep+orig] d J_gross: 0 of 15 pairs indistinguishable
+  [rep+orig] f gflops: 3 of 10 pairs indistinguishable
+  [rep+orig] f J_net: 4 of 10 pairs indistinguishable
+  [rep+orig] f J_gross: 5 of 10 pairs indistinguishable
+
+(b) ORIGINAL SINGLE RUN vs REPEAT RANGE [min, max of the 3 repeats]
+  gflops: orig inside repeat [min,max] in 5 of 11 (dtype,T); orig vs repeat median: min -2.08% max +2.18%
+      OUTSIDE: d T=16: orig 9.9025 vs repeats [9.9344, 10.033] (median 9.9782; orig -0.76%)
+      OUTSIDE: d T=80: orig 21.088 vs repeats [21.102, 21.132] (median 21.114; orig -0.12%)
+      OUTSIDE: d T=112: orig 21.175 vs repeats [21.329, 21.422] (median 21.387; orig -0.99%)
+      OUTSIDE: d T=512: orig 14.922 vs repeats [14.798, 14.9] (median 14.869; orig +0.35%)
+      OUTSIDE: f T=16: orig 17.184 vs repeats [17.05, 17.116] (median 17.056; orig +0.75%)
+      OUTSIDE: f T=256: orig 27.312 vs repeats [27.878, 27.958] (median 27.893; orig -2.08%)
+  J_gross: orig inside repeat [min,max] in 3 of 11 (dtype,T); orig vs repeat median: min -2.33% max +33.63%
+      OUTSIDE: d T=16: orig 0.72903 vs repeats [0.67775, 0.70205] (median 0.68997; orig +5.66%)
+      OUTSIDE: d T=80: orig 0.39903 vs repeats [0.37391, 0.38581] (median 0.37453; orig +6.54%)
+      OUTSIDE: d T=112: orig 0.3673 vs repeats [0.35128, 0.35577] (median 0.35178; orig +4.41%)
+      OUTSIDE: d T=256: orig 0.49272 vs repeats [0.4743, 0.47816] (median 0.47645; orig +3.41%)
+      OUTSIDE: d T=512: orig 0.46548 vs repeats [0.44963, 0.45985] (median 0.45674; orig +1.91%)
+      OUTSIDE: f T=16: orig 0.41856 vs repeats [0.37556, 0.3833] (median 0.37684; orig +11.07%)
+      OUTSIDE: f T=128: orig 0.25502 vs repeats [0.23396, 0.25161] (median 0.23762; orig +7.32%)
+      OUTSIDE: f T=256: orig 0.31549 vs repeats [0.236, 0.23799] (median 0.23609; orig +33.63%)
+  J_net: orig inside repeat [min,max] in 5 of 11 (dtype,T); orig vs repeat median: min -3.66% max +5.44%
+      OUTSIDE: d T=16: orig 0.68853 vs repeats [0.62194, 0.68422] (median 0.66704; orig +3.22%)
+      OUTSIDE: d T=112: orig 0.36411 vs repeats [0.34237, 0.34827] (median 0.34609; orig +5.21%)
+      OUTSIDE: d T=256: orig 0.48764 vs repeats [0.41557, 0.47376] (median 0.46982; orig +3.79%)
+      OUTSIDE: d T=512: orig 0.45971 vs repeats [0.44528, 0.45541] (median 0.45269; orig +1.55%)
+      OUTSIDE: f T=16: orig 0.39356 vs repeats [0.36513, 0.3797] (median 0.37324; orig +5.44%)
+      OUTSIDE: f T=256: orig 0.2385 vs repeats [0.23347, 0.23587] (median 0.23401; orig +1.92%)
+  P_run_W: orig inside repeat [min,max] in 3 of 11 (dtype,T); orig vs repeat median: min -0.20% max +30.84%
+      OUTSIDE: d T=16: orig 7.2192 vs repeats [6.733, 7.0439] (median 6.8846; orig +4.86%)
+      OUTSIDE: d T=80: orig 8.415 vs repeats [7.8947, 8.153] (median 7.9035; orig +6.47%)
+      OUTSIDE: d T=112: orig 7.7774 vs repeats [7.4926, 7.6211] (median 7.5235; orig +3.37%)
+      OUTSIDE: d T=256: orig 6.8368 vs repeats [6.5894, 6.6916] (median 6.6145; orig +3.36%)
+      OUTSIDE: d T=512: orig 6.9459 vs repeats [6.6538, 6.8519] (median 6.7914; orig +2.27%)
+      OUTSIDE: f T=16: orig 7.1927 vs repeats [6.4033, 6.5607] (median 6.4275; orig +11.91%)
+      OUTSIDE: f T=128: orig 8.2958 vs repeats [7.6124, 8.1689] (median 7.7234; orig +7.41%)
+      OUTSIDE: f T=256: orig 8.6165 vs repeats [6.5791, 6.6538] (median 6.5853; orig +30.84%)
+  P_net_W: orig inside repeat [min,max] in 7 of 11 (dtype,T); orig vs repeat median: min -1.56% max +6.23%
+      OUTSIDE: d T=112: orig 7.7099 vs repeats [7.3341, 7.4283] (median 7.4018; orig +4.16%)
+      OUTSIDE: d T=256: orig 6.7663 vs repeats [5.7473, 6.6301] (median 6.552; orig +3.27%)
+      OUTSIDE: d T=512: orig 6.8597 vs repeats [6.5894, 6.7858] (median 6.7312; orig +1.91%)
+      OUTSIDE: f T=16: orig 6.763 vs repeats [6.2254, 6.4991] (median 6.3661; orig +6.23%)
+
+(c) SPEARMAN rho( J/GFLOP , 1/GFLOPS )
+  medians [rep] d: n=6 rho(J_net,1/GFLOPS)=0.829; rho(J_gross,1/GFLOPS)=0.829
+  medians [rep] f: n=5 rho(J_net,1/GFLOPS)=0.700; rho(J_gross,1/GFLOPS)=0.700
+  medians [rep] both: n=11 rho(J_net,1/GFLOPS)=0.945; rho(J_gross,1/GFLOPS)=0.945
+  medians [rep+orig] d: n=6 rho(J_net,1/GFLOPS)=0.829; rho(J_gross,1/GFLOPS)=0.829
+  medians [rep+orig] f: n=5 rho(J_net,1/GFLOPS)=0.700; rho(J_gross,1/GFLOPS)=0.600
+  medians [rep+orig] both: n=11 rho(J_net,1/GFLOPS)=0.945; rho(J_gross,1/GFLOPS)=0.927
+  33 individual repeat runs: n=33 rho(J_net,1/GFLOPS)=0.930; rho(J_gross,1/GFLOPS)=0.933; rho(P_run_W,GFLOPS)=0.224
+  11 original runs: n=11 rho(J_net,1/GFLOPS)=0.955; rho(J_gross,1/GFLOPS)=0.964; rho(P_run_W,GFLOPS)=0.327
+  33 repeats + 11 original: n=44 rho(J_net,1/GFLOPS)=0.934; rho(J_gross,1/GFLOPS)=0.940; rho(P_run_W,GFLOPS)=0.259
