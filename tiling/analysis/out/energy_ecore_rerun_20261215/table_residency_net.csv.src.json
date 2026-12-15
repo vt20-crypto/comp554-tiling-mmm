@@ -1,0 +1,13 @@
+{
+ "output": "table_residency_net.csv",
+ "generated": "2026-12-15T02:22:02",
+ "sources": {
+  "results/raw/energy_ecore_rerun_20261215_001636/energy_summary.csv": "76ec64ba8e6327cb69db3f44ca8242583a05a223b3f4cdbe6ee24cdfab987f3e",
+  "results/raw/energy_20261214_201616/energy_summary.csv": "1365e442e81eb427c367101e6d71247f464ed33eea52b4e401f72932b9484393",
+  "results/raw/ecore_gemm_20261214_181951/sweep_summary.csv": "08a9992658fca20c1a4fbd876320361c9f400ea768ea40aa63ac9a878e87f094",
+  "results/raw/energy_ecore_rerun_20261215_001636/powermetrics.plist.gz": "45d5c8278cb7bee238461df9f950f8359f773f4d137cfa5dc6efe9e12703cfcc",
+  "results/raw/energy_ecore_rerun_20261215_001636/markers.csv": "ec799b25488a8e1c59a8cccf416df7ba890bd782d354bd5dc7f4f9f5093bc4a1",
+  "results/raw/energy_20261214_201616/powermetrics.plist.gz": "a86d54e4ef5e723c2c91eca36fc4807447d684c58f6bc8c8284abe39a2eae0a5",
+  "results/raw/energy_20261214_201616/markers.csv": "2bf6767942e1a46b2f4b284931f5bc06c1acde1e709d6fed83a4a39d2c8dac94"
+ }
+}

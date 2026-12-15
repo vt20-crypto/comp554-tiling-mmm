@@ -1,0 +1,75 @@
+re-run: 15 configs; check_pass PASS: 15; run_rc != 0: 0; low_samples flagged: 0; timed_frac 0.545 .. 0.619; n_idle 80..84, n_run 206..479
+original qe rows: 5
+
+Per-config stats (3 re-runs; value lists in table_reliability.csv).  CV = sample std / mean.
+  tiled T=40: GFLOPS [2.6111 3.3760 2.6486] med 2.6486 min 2.6111 max 3.3760 CV 14.98% | sweep 2.7213 ratio 0.973 (orig 3.1283, ratio 1.150)
+      P_idle [0.1809 0.5192 0.0620] CV 93% | P_run [0.5056 0.3381 0.1809] CV 48% | P_net [0.3247 -0.1810 0.1189]
+      gross GFLOPS/W [5.1644 9.9852 14.6412] med 9.985 CV 47.7% | J/GFLOP gross med 0.1002 CV 54.0% | orig gross GFLOPS/W 4.751
+      with original (n=4): GFLOPS CV 12.70%, GFLOPS/W CV 53.9%, median ratio 1.061, verdict UNRELIABLE fail[ab]
+      VERDICT (3 re-runs) UNRELIABLE fail[ab]; FINAL (both variants) UNRELIABLE fail[ab]
+  tiled T=64: GFLOPS [2.6728 2.5842 2.6473] med 2.6473 min 2.5842 max 2.6728 CV 1.73% | sweep 2.5514 ratio 1.038 (orig 2.5944, ratio 1.017)
+      P_idle [0.1283 0.5595 0.3691] CV 61% | P_run [0.4509 0.5917 0.1534] CV 56% | P_net [0.3226 0.0322 -0.2157]
+      gross GFLOPS/W [5.9277 4.3674 17.2575] med 5.928 CV 76.6% | J/GFLOP gross med 0.1687 CV 57.1% | orig gross GFLOPS/W 13.298
+      with original (n=4): GFLOPS CV 1.61%, GFLOPS/W CV 59.7%, median ratio 1.027, verdict UNRELIABLE fail[b]
+      VERDICT (3 re-runs) UNRELIABLE fail[b]; FINAL (both variants) UNRELIABLE fail[b]
+  tiled T=256: GFLOPS [2.6304 2.0731 2.0920] med 2.0920 min 2.0731 max 2.6304 CV 13.97% | sweep 2.0544 ratio 1.018 (orig 2.5071, ratio 1.220)
+      P_idle [0.0717 0.1630 0.0615] CV 57% | P_run [0.2974 0.1483 0.2077] CV 34% | P_net [0.2257 -0.0147 0.1462]
+      gross GFLOPS/W [8.8447 13.9791 10.0722] med 10.072 CV 24.5% | J/GFLOP gross med 0.0993 CV 22.3% | orig gross GFLOPS/W 7.017
+      with original (n=4): GFLOPS CV 12.27%, GFLOPS/W CV 29.5%, median ratio 1.119, verdict UNRELIABLE fail[abc]
+      VERDICT (3 re-runs) UNRELIABLE fail[ab]; FINAL (both variants) UNRELIABLE fail[abc]
+  ikj T=0: GFLOPS [2.4846 2.4392 2.4595] med 2.4595 min 2.4392 max 2.4846 CV 0.92% | sweep 2.3885 ratio 1.030 (orig 0.7081, ratio 0.296)
+      P_idle [0.1159 0.0574 0.0623] CV 41% | P_run [0.2020 0.1382 0.1554] CV 20% | P_net [0.0861 0.0808 0.0931]
+      gross GFLOPS/W [12.3000 17.6498 15.8269] med 15.827 CV 17.8% | J/GFLOP gross med 0.0632 CV 19.1% | orig gross GFLOPS/W 1.147
+      with original (n=4): GFLOPS CV 43.34%, GFLOPS/W CV 63.1%, median ratio 1.025, verdict UNRELIABLE fail[ab]
+      VERDICT (3 re-runs) UNRELIABLE fail[b]; FINAL (both variants) UNRELIABLE fail[ab]
+  neon T=0: GFLOPS [7.6263 9.6158 7.7824] med 7.7824 min 7.6263 max 9.6158 CV 13.26% | sweep 8.0559 ratio 0.966 (orig 7.6833, ratio 0.954)
+      P_idle [0.2393 0.1224 0.0693] CV 61% | P_run [0.3557 0.5498 0.1918] CV 49% | P_net [0.1164 0.4274 0.1225]
+      gross GFLOPS/W [21.4403 17.4896 40.5756] med 21.440 CV 46.6% | J/GFLOP gross med 0.0466 CV 38.8% | orig gross GFLOPS/W 39.241
+      with original (n=4): GFLOPS CV 11.76%, GFLOPS/W CV 40.2%, median ratio 0.960, verdict UNRELIABLE fail[ab]
+      VERDICT (3 re-runs) UNRELIABLE fail[ab]; FINAL (both variants) UNRELIABLE fail[ab]
+
+FINAL: 0 RELIABLE, 5 UNRELIABLE of 5
+
+RESIDENCY: re-run 6713 samples, original 26183 samples.
+plist top-level keys: ['elapsed_ns', 'gpu', 'hw_model', 'is_delta', 'kern_bootargs', 'kern_boottime', 'kern_osversion', 'processor', 'timestamp']
+processor keys: ['ane_energy', 'ane_power', 'clusters', 'combined_power', 'cpu_energy', 'cpu_power', 'gpu_energy', 'gpu_power']
+cluster keys: ['cpus', 'down_ns', 'down_ratio', 'dvfm_states', 'freq_hz', 'hw_resid_counters', 'idle_ns', 'idle_ratio', 'name', 'online_ratio']
+cpu keys: ['cpu', 'down_ns', 'down_ratio', 'dvfm_states', 'freq_hz', 'idle_ns', 'idle_ratio']; dvfm_states keys: ['freq', 'used_ns', 'used_ratio']
+clusters -> cpu ids: [('E-Cluster', [0, 1, 2, 3]), ('P0-Cluster', [4, 5, 6, 7, 8]), ('P1-Cluster', [9, 10, 11, 12, 13])]
+per-cluster power field present: False
+max |active(sum used_ratio) - (1 - idle_ratio - down_ratio)| over all windows used: 1.67e-06
+Active core-equivalents (sum over cluster cpus of mean active fraction), run window; net = run - idle of same config;
+freq = active-weighted mean freq (MHz) in the run window; top = share of busy samples (some cpu >=50% active) whose busiest cpu is in that cluster.
+  [rerun] c000_default_tiled_d_n1000_T64_qe (e) 2.673 GFLOPS: run coreeq E 1.549 P0 0.012 P1 0.295 | net E +1.078 P0 +0.010 P1 +0.106 | idle E 0.471 P0 0.002 P1 0.189 | freq E 1339 P0 3026 P1 2418 MHz | top E 0.99 P0 0.00 P1 0.01 | busiest cpu mode 0, changes 109
+  [rerun] c001_default_tiled_d_n1000_T40_qe (e) 2.611 GFLOPS: run coreeq E 1.658 P0 0.017 P1 0.178 | net E +1.331 P0 +0.012 P1 +0.013 | idle E 0.327 P0 0.004 P1 0.165 | freq E 1412 P0 4143 P1 2738 MHz | top E 1.00 P0 0.00 P1 0.00 | busiest cpu mode 0, changes 105
+  [rerun] c002_default_tiled_d_n1000_T256_qe (e) 2.630 GFLOPS: run coreeq E 1.534 P0 0.001 P1 0.124 | net E +1.222 P0 +0.001 P1 +0.019 | idle E 0.312 P0 0.000 P1 0.105 | freq E 1668 P0 1524 P1 2132 MHz | top E 1.00 P0 0.00 P1 0.00 | busiest cpu mode 0, changes 101
+  [rerun] c003_default_neon_d_n1000_T0_qe (e) 7.626 GFLOPS: run coreeq E 2.323 P0 0.004 P1 0.123 | net E +1.565 P0 +0.004 P1 +0.016 | idle E 0.758 P0 0.000 P1 0.107 | freq E 1452 P0 3431 P1 2256 MHz | top E 1.00 P0 0.00 P1 0.00 | busiest cpu mode 0, changes 321
+  [rerun] c004_default_neon_d_n1000_T0_qe (e) 9.616 GFLOPS: run coreeq E 3.131 P0 0.000 P1 0.167 | net E +1.925 P0 +0.000 P1 +0.060 | idle E 1.206 P0 0.000 P1 0.107 | freq E 1630 P0 1699 P1 2327 MHz | top E 1.00 P0 0.00 P1 0.00 | busiest cpu mode 0, changes 146
+  [rerun] c005_default_tiled_d_n1000_T64_qe (e) 2.584 GFLOPS: run coreeq E 2.384 P0 0.055 P1 0.219 | net E +0.586 P0 +0.047 P1 -0.107 | idle E 1.798 P0 0.008 P1 0.326 | freq E 1226 P0 4326 P1 3003 MHz | top E 0.99 P0 0.00 P1 0.01 | busiest cpu mode 0, changes 183
+  [rerun] c006_default_neon_d_n1000_T0_qe (e) 7.782 GFLOPS: run coreeq E 1.348 P0 0.001 P1 0.150 | net E +1.012 P0 +0.001 P1 +0.027 | idle E 0.336 P0 0.000 P1 0.123 | freq E 1206 P0 1591 P1 2311 MHz | top E 0.99 P0 0.00 P1 0.01 | busiest cpu mode 0, changes 122
+  [rerun] c007_default_tiled_d_n1000_T40_qe (e) 3.376 GFLOPS: run coreeq E 1.609 P0 0.001 P1 0.109 | net E +0.697 P0 -0.013 P1 -0.174 | idle E 0.912 P0 0.013 P1 0.283 | freq E 1720 P0 1315 P1 2103 MHz | top E 1.00 P0 0.00 P1 0.00 | busiest cpu mode 0, changes 99
+  [rerun] c008_default_tiled_d_n1000_T256_qe (e) 2.073 GFLOPS: run coreeq E 1.258 P0 0.001 P1 0.115 | net E +0.914 P0 +0.001 P1 -0.026 | idle E 0.344 P0 0.000 P1 0.141 | freq E 1174 P0 1988 P1 2168 MHz | top E 1.00 P0 0.00 P1 0.00 | busiest cpu mode 2, changes 114
+  [rerun] c009_default_tiled_d_n1000_T64_qe (e) 2.647 GFLOPS: run coreeq E 1.243 P0 0.000 P1 0.112 | net E +0.653 P0 -0.015 P1 -0.041 | idle E 0.591 P0 0.016 P1 0.152 | freq E 1153 P0 1450 P1 2135 MHz | top E 1.00 P0 0.00 P1 0.00 | busiest cpu mode 1, changes 107
+  [rerun] c010_default_ikj_d_n1000_T0_qe (e) 2.485 GFLOPS: run coreeq E 1.354 P0 0.001 P1 0.135 | net E +1.101 P0 -0.002 P1 -0.007 | idle E 0.253 P0 0.004 P1 0.142 | freq E 1264 P0 1633 P1 2207 MHz | top E 1.00 P0 0.00 P1 0.00 | busiest cpu mode 0, changes 108
+  [rerun] c011_default_ikj_d_n1000_T0_qe (e) 2.439 GFLOPS: run coreeq E 1.269 P0 0.000 P1 0.111 | net E +1.072 P0 -0.000 P1 +0.004 | idle E 0.197 P0 0.001 P1 0.107 | freq E 1150 P0 1326 P1 2090 MHz | top E 1.00 P0 0.00 P1 0.00 | busiest cpu mode 0, changes 112
+  [rerun] c012_default_tiled_d_n1000_T256_qe (e) 2.092 GFLOPS: run coreeq E 1.323 P0 0.000 P1 0.113 | net E +1.113 P0 -0.001 P1 +0.003 | idle E 0.210 P0 0.002 P1 0.110 | freq E 1344 P0 1750 P1 2195 MHz | top E 1.00 P0 0.00 P1 0.00 | busiest cpu mode 0, changes 146
+  [rerun] c013_default_tiled_d_n1000_T40_qe (e) 2.649 GFLOPS: run coreeq E 1.303 P0 0.001 P1 0.108 | net E +1.080 P0 +0.001 P1 -0.000 | idle E 0.223 P0 0.000 P1 0.109 | freq E 1279 P0 1379 P1 2107 MHz | top E 1.00 P0 0.00 P1 0.00 | busiest cpu mode 0, changes 115
+  [rerun] c014_default_ikj_d_n1000_T0_qe (e) 2.459 GFLOPS: run coreeq E 1.327 P0 0.000 P1 0.117 | net E +1.092 P0 -0.000 P1 +0.010 | idle E 0.235 P0 0.001 P1 0.107 | freq E 1205 P0 1471 P1 2086 MHz | top E 1.00 P0 0.00 P1 0.00 | busiest cpu mode 1, changes 104
+  [orig] c009_default_tiled_d_n1000_T256_qe (e) 2.507 GFLOPS: run coreeq E 1.900 P0 0.007 P1 0.249 | net E +0.105 P0 +0.003 P1 -0.026 | idle E 1.795 P0 0.004 P1 0.275 | freq E 1526 P0 1724 P1 2063 MHz | top E 1.00 P0 0.00 P1 0.00 | busiest cpu mode 1, changes 99
+  [orig] c020_default_ikj_d_n1000_T0_qe (e) 0.708 GFLOPS: run coreeq E 4.000 P0 0.001 P1 0.134 | net E +0.020 P0 +0.000 P1 +0.022 | idle E 3.980 P0 0.001 P1 0.112 | freq E 2591 P0 1729 P1 2131 MHz | top E 1.00 P0 0.00 P1 0.00 | busiest cpu mode 0, changes 2
+  [orig] c024_default_tiled_d_n1000_T40_qe (e) 3.128 GFLOPS: run coreeq E 3.616 P0 0.001 P1 0.105 | net E +0.221 P0 +0.000 P1 -0.030 | idle E 3.395 P0 0.000 P1 0.136 | freq E 2590 P0 1345 P1 1970 MHz | top E 1.00 P0 0.00 P1 0.00 | busiest cpu mode 0, changes 212
+  [orig] c032_default_neon_d_n1000_T0_qe (e) 7.683 GFLOPS: run coreeq E 1.497 P0 0.003 P1 0.128 | net E +1.248 P0 +0.003 P1 +0.021 | idle E 0.249 P0 0.000 P1 0.107 | freq E 1242 P0 2420 P1 2151 MHz | top E 1.00 P0 0.00 P1 0.00 | busiest cpu mode 0, changes 138
+  [orig] c043_default_tiled_d_n1000_T64_qe (e) 2.594 GFLOPS: run coreeq E 1.426 P0 0.001 P1 0.136 | net E +1.037 P0 -0.004 P1 -0.032 | idle E 0.389 P0 0.004 P1 0.168 | freq E 1196 P0 1515 P1 2339 MHz | top E 0.99 P0 0.00 P1 0.01 | busiest cpu mode 0, changes 107
+  [orig] c004_default_tiled_d_n1000_T40_qp (p) 15.310 GFLOPS: run coreeq E 0.674 P0 0.574 P1 0.533 | net E +0.283 P0 +0.572 P1 +0.416 | idle E 0.391 P0 0.002 P1 0.117 | freq E 2086 P0 4509 P1 4505 MHz | top E 0.16 P0 0.45 P1 0.39 | busiest cpu mode 8, changes 273
+  [orig] c007_default_ikj_d_n1000_T0_qp (p) 16.270 GFLOPS: run coreeq E 1.319 P0 0.532 P1 0.566 | net E +0.512 P0 +0.527 P1 +0.386 | idle E 0.807 P0 0.005 P1 0.180 | freq E 2368 P0 4509 P1 4511 MHz | top E 0.41 P0 0.28 P1 0.31 | busiest cpu mode 0, changes 241
+  [orig] c019_default_neon_d_n1000_T0_qp (p) 54.770 GFLOPS: run coreeq E 1.822 P0 0.547 P1 0.593 | net E +1.404 P0 +0.547 P1 +0.465 | idle E 0.418 P0 0.000 P1 0.128 | freq E 2448 P0 4505 P1 4507 MHz | top E 0.40 P0 0.27 P1 0.33 | busiest cpu mode 0, changes 215
+
+qe windows: 20; largest net cluster = E in 19, P0/P1 in 1
+qe net E coreeq +0.020 .. +1.925; net P (P0+P1) coreeq -0.186 .. +0.116
+qp control windows: 3; net E coreeq +0.283 .. +1.404; net P coreeq +0.913 .. +1.012
+  re-run ('tiled', np.int64(64)): GFLOPS 2.673, 2.584, 2.647 | E run freq MHz 1339, 1226, 1153 | E net coreeq +1.078, +0.586, +0.653 | P net coreeq +0.116, -0.060, -0.056
+  re-run ('tiled', np.int64(40)): GFLOPS 2.611, 3.376, 2.649 | E run freq MHz 1412, 1720, 1279 | E net coreeq +1.331, +0.697, +1.080 | P net coreeq +0.025, -0.186, +0.000
+  re-run ('tiled', np.int64(256)): GFLOPS 2.630, 2.073, 2.092 | E run freq MHz 1668, 1174, 1344 | E net coreeq +1.222, +0.914, +1.113 | P net coreeq +0.019, -0.025, +0.002
+  re-run ('neon', np.int64(0)): GFLOPS 7.626, 9.616, 7.782 | E run freq MHz 1452, 1630, 1206 | E net coreeq +1.565, +1.925, +1.012 | P net coreeq +0.020, +0.060, +0.028
+  re-run ('ikj', np.int64(0)): GFLOPS 2.485, 2.439, 2.459 | E run freq MHz 1264, 1150, 1205 | E net coreeq +1.101, +1.072, +1.092 | P net coreeq -0.009, +0.004, +0.010
+Re-run windows (n=15): Spearman rho of GFLOPS/(config median GFLOPS) with: E run freq 0.455; E idle-window coreeq -0.015; E run coreeq 0.055; E net coreeq 0.142 (descriptive only, n=15, no significance claimed)
