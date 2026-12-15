@@ -1,0 +1,93 @@
+# FINAL energy config. Tiled T chosen from analysis/out/final_20261214/table4_best_T.csv (empirical best) and model/predictions_frozen_v1.csv (frozen W3/Wb), plus 3 grid T spanning small..large.
+# NEON mc,kc,nc = harness defaults resolved (d 256/256/2048, f 512/256/2048). E-core (qos e) subset: double n=1000 (E-core best T=40 = frozen E W3 pred; 64 = frozen E Wb; 256 large).
+# Wb frozen T=8 at n=2048 is the grid-minimum fallback of the model (see predictions CSV), included as the frozen prediction.
+# d n=1000 T=16: grid_span
+# d n=1000 T=40: frozen_W3
+# d n=1000 T=80: frozen_Wb(status not stored; at grid min if 8)
+# d n=1000 T=112: empirical_best
+# d n=1000 T=256: grid_span
+# d n=1000 T=512: grid_span
+# d n=2048 T=8: frozen_Wb(status not stored; at grid min if 8)
+# d n=2048 T=32: grid_span
+# d n=2048 T=128: grid_span
+# d n=2048 T=512: grid_span
+# d n=2048 T=1024: empirical_best
+# d n=3000 T=16: grid_span
+# d n=3000 T=40: frozen_W3
+# d n=3000 T=96: frozen_Wb(status not stored; at grid min if 8)
+# d n=3000 T=112: empirical_best
+# d n=3000 T=256: grid_span
+# d n=3000 T=512: grid_span
+# f n=1000 T=16: grid_span
+# f n=1000 T=72: frozen_W3
+# f n=1000 T=128: empirical_best+frozen_Wb(status not stored; at grid min if 8)
+# f n=1000 T=256: grid_span
+# f n=1000 T=512: grid_span
+# f n=2048 T=8: frozen_Wb(status not stored; at grid min if 8)
+# f n=2048 T=32: grid_span
+# f n=2048 T=128: grid_span
+# f n=2048 T=512: grid_span
+# f n=2048 T=1024: empirical_best
+# f n=3000 T=16: grid_span
+# f n=3000 T=56: frozen_W3
+# f n=3000 T=128: frozen_Wb(status not stored; at grid min if 8)
+# f n=3000 T=160: empirical_best
+# f n=3000 T=256: grid_span
+# f n=3000 T=512: grid_span
+build,kernel,dtype,n,T,mc,kc,nc,qos
+default,tiled,d,1000,16,,,,p
+default,tiled,d,1000,40,,,,p
+default,tiled,d,1000,80,,,,p
+default,tiled,d,1000,112,,,,p
+default,tiled,d,1000,256,,,,p
+default,tiled,d,1000,512,,,,p
+default,ikj,d,1000,0,,,,p
+default,neon,d,1000,0,256,256,2048,p
+default,accel,d,1000,0,,,,p
+default,tiled,d,2048,8,,,,p
+default,tiled,d,2048,32,,,,p
+default,tiled,d,2048,128,,,,p
+default,tiled,d,2048,512,,,,p
+default,tiled,d,2048,1024,,,,p
+default,ikj,d,2048,0,,,,p
+default,neon,d,2048,0,256,256,2048,p
+default,accel,d,2048,0,,,,p
+default,tiled,d,3000,16,,,,p
+default,tiled,d,3000,40,,,,p
+default,tiled,d,3000,96,,,,p
+default,tiled,d,3000,112,,,,p
+default,tiled,d,3000,256,,,,p
+default,tiled,d,3000,512,,,,p
+default,ikj,d,3000,0,,,,p
+default,neon,d,3000,0,256,256,2048,p
+default,accel,d,3000,0,,,,p
+default,tiled,f,1000,16,,,,p
+default,tiled,f,1000,72,,,,p
+default,tiled,f,1000,128,,,,p
+default,tiled,f,1000,256,,,,p
+default,tiled,f,1000,512,,,,p
+default,ikj,f,1000,0,,,,p
+default,neon,f,1000,0,512,256,2048,p
+default,accel,f,1000,0,,,,p
+default,tiled,f,2048,8,,,,p
+default,tiled,f,2048,32,,,,p
+default,tiled,f,2048,128,,,,p
+default,tiled,f,2048,512,,,,p
+default,tiled,f,2048,1024,,,,p
+default,ikj,f,2048,0,,,,p
+default,neon,f,2048,0,512,256,2048,p
+default,accel,f,2048,0,,,,p
+default,tiled,f,3000,16,,,,p
+default,tiled,f,3000,56,,,,p
+default,tiled,f,3000,128,,,,p
+default,tiled,f,3000,160,,,,p
+default,tiled,f,3000,256,,,,p
+default,tiled,f,3000,512,,,,p
+default,ikj,f,3000,0,,,,p
+default,neon,f,3000,0,512,256,2048,p
+default,accel,f,3000,0,,,,p
+default,tiled,d,1000,40,,,,e
+default,tiled,d,1000,64,,,,e
+default,tiled,d,1000,256,,,,e
+default,ikj,d,1000,0,,,,e
+default,neon,d,1000,0,256,256,2048,e
