@@ -277,9 +277,10 @@ def main():
             o.append(f"{r.kernel} & {r['T'] if r['T'] else '--'} & {r.e_gflops:.2f} & {r.p_gflops:.2f} & {r.e_P_run_W:.2f} & {r.p_P_run_W:.2f} & "
                      f"{r.e_GFLOPS_per_W_gross:.2f} & {r.p_GFLOPS_per_W_gross:.2f} \\\\")
         o += [r"\bottomrule", r"\end{tabular}"]
-        with open(os.path.join(a.tex_dir, "p2f_tab_energy_pe.tex"), "w") as f:
+        # Superseded P-vs-E table: NOT written into the report. The report's p2f_tab_energy_pe.tex is
+        # produced by energy_ecore_rerun.py; this old version goes to the analysis output dir only.
+        with open(os.path.join(a.out, "p2f_tab_energy_pe_superseded.tex"), "w") as f:
             f.write("\n".join(o) + "\n")
-        tex.append("p2f_tab_energy_pe.tex")
         sources.update({})
     for nme in outs:
         sidecar(a.out, nme)

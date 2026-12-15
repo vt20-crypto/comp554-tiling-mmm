@@ -1,6 +1,6 @@
 {
  "output": "fig10_energy_vs_T.png",
- "generated": "2026-12-15T05:15:52",
+ "generated": "2026-12-15T05:35:20",
  "sources": {
   "results/raw/energy_20261214_201616/energy_summary.csv": "1365e442e81eb427c367101e6d71247f464ed33eea52b4e401f72932b9484393",
   "analysis/out/final_20261214/table4_best_T.csv": "c0eb171e9af11bf2153cbee4c884d517f46ffb3400d5bdb4cba8bc3fc0f84fe6",

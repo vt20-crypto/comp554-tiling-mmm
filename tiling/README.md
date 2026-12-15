@@ -93,7 +93,7 @@ Limits: a kernel can pass only for the inputs tested (random in [-1,1]); n = 1 i
 
 ## Energy measurement (objective O2: energy per GFLOP vs T)
 Results (three runs, all via `analysis/energy_analyze.py` -> `energy_summary.csv`):
-- original run: `results/raw/energy_20261214_201616/` (56/56 configs, one run each), `analysis/energy_report.py` -> `analysis/out/energy_20261214/` (also draws `fig10_energy_vs_T.png`, with the P-core repeat as bars on the n=1000 panels; note it also rewrites `report/sections/p2f_tab_energy_pe.tex` with the old P-vs-E table, so re-run `energy_ecore_rerun.py` afterwards);
+- original run: `results/raw/energy_20261214_201616/` (56/56 configs, one run each), `analysis/energy_report.py` -> `analysis/out/energy_20261214/` (also draws `fig10_energy_vs_T.png`, with the P-core repeat as bars on the n=1000 panels; it no longer writes `report/sections/p2f_tab_energy_pe.tex`, which comes from `energy_ecore_rerun.py`; the old P-vs-E table goes to `analysis/out/energy_20261214/p2f_tab_energy_pe_superseded.tex`);
 - E-core re-run: `results/raw/energy_ecore_rerun_20261215_001636/` (5 configs x 3), `analysis/energy_ecore_rerun.py` -> `analysis/out/energy_ecore_rerun_20261215/` (reliability rule; all five UNRELIABLE, so no E-vs-P energy conclusion);
 - P-core repeat: `results/raw/energy_pcore_repeat_20261215_041425/` (tiled, n=1000, 11 configs x 3, config `scripts/energy_configs_pcore_repeat.csv`), `analysis/energy_pcore_repeat.py` -> `analysis/out/energy_pcore_repeat_20261215/` (spread, distinguishability rule, original-vs-repeat, Spearman).
 The text below describes the tooling.
