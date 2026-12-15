@@ -1,3 +1,4 @@
+% NOTE: Interpretations are labelled as hypotheses where no counter data exist.
 \section{Discussion}
 \label{sec:discussion}
 \emph{Why $W_b$ beats $W_3$.} In the i-k-j order inside a tile, the element of $A$ is held in a register, a row of $C$ is streamed, and only the $B$ tile is reused $T$ times. The reuse-critical set is therefore about one $B$ tile, not three tiles, so $W_3$ is too conservative: it is infeasible in 12 of 32 rows and its feasible predictions are small. $W_b$ is a smaller set, and it is exact in 11 of 32 rows, mostly where the conflict term does not bind.

@@ -1,8 +1,8 @@
 # TEAM_PLAN: COMP 554 Project 2 (Tiling MMM on Apple M4 Pro)
 
 Hard deadline: code, runs and final report done in 3 days (Dec 10-13, 2026).
-Team: Aneesh (vt20, owns the M4 Pro Mac), Shashank (st160), Dhyana (ds237).
-Reference and prose support was done by Dhyana Suresh (ds237) and Shashank T N (st160) together.
+Team: Aneesh (vt20), Shashank T N (st160), Dhyana Suresh (ds237). The work is shared; the benchmark runs happen on Aneesh's M4 Pro Mac because it is the target machine.
+Reference and prose support was done by Dhyana Suresh and Shashank T N together.
 
 ## Final scope
 
@@ -20,14 +20,16 @@ CUT (must appear in the report's Limitations / Threats-to-Validity as explicit c
 - Instruments / `xctrace` PMU counters
 - E-core runs: only if time allows; if skipped, say so too.
 
-## Roles
+## Workstreams
 
-| Who | Does | Does NOT do |
+The team (Aneesh, Shashank T N, Dhyana Suresh) shares the work. Tasks are grouped by workstream, not by person.
+
+| Workstream | Tasks | Constraint |
 |---|---|---|
-| Implementation on Aneesh's Mac | All code, all runs, all CSVs, CSV-to-figure/table generation (scripts in `tiling/analysis/`), model implementation, frozen-prediction file | Prose claims beyond what CSVs show |
-| Dhyana Suresh and Shashank T N | Reference verification, literature recheck, drafting non-results prose (Intro, Background, Related Work, Limitations). | Producing, estimating or "sanity-checking" any result number |
-| Review role (unassigned in this plan) | Independent review: reproduce one run from `tiling/README.md`, check every report number against `tiling/results/raw/` CSVs, proofread | Editing results |
-| Aneesh | Mac checklist below, sudo password, approves scope/report file, final submit | |
+| Implementation and runs (on the M4 Pro Mac) | Kernels, harness, all runs and CSVs, CSV-to-figure/table scripts in `tiling/analysis/`, model implementation, frozen-prediction file | Prose claims stay within what the CSVs show |
+| Reference and prose support (done by Dhyana Suresh and Shashank T N together) | Reference verification, literature recheck, drafting non-results prose (Intro, Background, Related Work, Limitations). | No result number is produced, estimated or "sanity-checked" this way |
+| Independent review (any team member who did not produce the item) | Reproduce one run from `tiling/README.md`, check every report number against `tiling/results/raw/` CSVs, proofread | Review notes only; results are not edited during review |
+| Coordination | Mac checklist below, `sudo` password entry for `powermetrics`, scope and report-file approval, final submission | |
 
 ## Rules for all contributors
 
@@ -55,7 +57,7 @@ Implementation and runs (Mac):
 - [ ] Pilot sweeps (small n grid) to check harness/noise only.
 
 Dhyana Suresh and Shashank T N: reference check and literature recheck. Start the Intro/Background/Related Work drafts.
-Reviewer: clone repo, try README build steps as soon as the harness lands; report friction.
+Review: clone repo, try README build steps as soon as the harness lands; report friction.
 
 ### Day 2 (Dec 11): main data
 Implementation and runs (Mac):
@@ -66,7 +68,7 @@ Implementation and runs (Mac):
 - [ ] E-core runs (QoS background) only if everything above is done.
 
 Dhyana Suresh and Shashank T N: footprint-derivation check as soon as model description is final; NEON code review once the NEON code is shared; finish the drafts.
-Reviewer: check the refs/bib diff against sources; start checklist of "report claims to verify".
+Review: check the refs/bib diff against sources; start checklist of "report claims to verify".
 
 ### Day 3 (Dec 12-13): analysis, writing, ship
 Implementation and runs (Mac, morning):
@@ -74,7 +76,7 @@ Implementation and runs (Mac, morning):
 - [ ] Prediction error table using the FROZEN file only.
 Team (afternoon):
 - [ ] Write Results/Discussion/Limitations in `report/project2_final.tex` (numbers via `\RESULT{}` placeholders filled from CSVs by the analysis scripts).
-- [ ] Reviewer: number-vs-CSV audit, proofread, reproduce one run.
+- [ ] Review: number-vs-CSV audit, proofread, reproduce one run.
 - [ ] Build PDF (`pdflatex; bibtex; pdflatex x2`), no undefined refs/citations; confirm limitations list the cuts.
 - [ ] Submit (confirm format and deadline with the course; team roles/deadline were never recorded in the repo).
 
@@ -85,14 +87,14 @@ Team (afternoon):
 | Implementation -> everyone | `tiling/results/raw/*.csv` (+ command/metadata files) | continuously, after each run |
 | Implementation -> everyone | `tiling/model/predictions_frozen.csv` + commit hash | end of Day 1 |
 | Implementation -> reference/prose support (Dhyana Suresh and Shashank T N) | model description (md/tex), NEON source `tiling/src/neon.c` | Day 1 eve / Day 2 |
-| Dhyana Suresh and Shashank T N -> Aneesh | verified BibTeX (p2_ keys), lit list: send as text notes | Day 1-2 |
-| Dhyana Suresh and Shashank T N -> Aneesh | LaTeX fragments for non-results sections | Day 2 |
+| Dhyana Suresh and Shashank T N -> team | verified BibTeX (p2_ keys), lit list: send as text notes | Day 1-2 |
+| Dhyana Suresh and Shashank T N -> team | LaTeX fragments for non-results sections | Day 2 |
 | Implementation -> report | figures/tables: `tiling/analysis/out/*.pdf`, `*.tex` | Day 3 AM |
-| Reviewer -> Aneesh | review notes `tiling/docs/review_notes.md` | Day 2 PM and Day 3 |
+| Review -> team | review notes `tiling/docs/review_notes.md` | Day 2 PM and Day 3 |
 
 Report file: the final report is LaTeX IEEEtran in `report/`; the preliminary one is `report/project2_tiling.tex`. **Proposal: create a new `report/project2_final.tex`** (and `refs` additions under `p2_` keys) only after the team approves; leave the submitted preliminary files untouched.
 
-## Mac-owner checklist (Aneesh), before any timed or energy run
+## Mac checklist (run on Aneesh's M4 Pro), before any timed or energy run
 - [ ] Charger plugged in; Low Power Mode OFF; note battery/power state in run metadata.
 - [ ] Close all other apps (browsers, Slack, IDEs, Spotlight indexing idle); disable notifications; no Time Machine / updates running.
 - [ ] Note thermal state; let the machine cool between long runs.

@@ -1,4 +1,4 @@
-% keep the \label{sec:intro} and keep every numeric claim traceable (see p2f_number_audit.md). No result numbers appear here except in the contribution list.
+% NOTE: keep the \label{sec:intro} and keep every numeric claim traceable (see p2f_number_audit.md). No result numbers appear here except in the contribution list.
 \section{Introduction}
 \label{sec:intro}
 Cache tiling (blocking) of matrix multiplication is a standard topic in our course. The lecture slides, following Bryant and O'Hallaron~\cite{p2_bryant2016csapp}, compare the six loop orders by misses per inner iteration and then introduce tiling. That analysis assumes small caches and short cache lines. Apple's M-series CPUs differ: on our M4~Pro, \texttt{sysctl} reports a 128~B cache line, a 16~KB page, a 128~KB L1 data cache per P-core and a 16~MB L2 shared per P-core cluster. Whether textbook tile-size rules transfer to this memory system is a testable question.
