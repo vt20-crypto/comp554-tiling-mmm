@@ -1,0 +1,132 @@
+{
+ "size": {
+  "plateaus": [
+   {
+    "x_first": 4096,
+    "x_last": 4096,
+    "median_ns": 1.1939
+   },
+   {
+    "x_first": 6144,
+    "x_last": 65536,
+    "median_ns": 2.8888
+   },
+   {
+    "x_first": 98304,
+    "x_last": 393216,
+    "median_ns": 12.2266
+   },
+   {
+    "x_first": 524288,
+    "x_last": 2097152,
+    "median_ns": 19.9357
+   },
+   {
+    "x_first": 3145728,
+    "x_last": 3145728,
+    "median_ns": 51.5908
+   },
+   {
+    "x_first": 4194304,
+    "x_last": 8388608,
+    "median_ns": 136.2302
+   },
+   {
+    "x_first": 12582912,
+    "x_last": 16777216,
+    "median_ns": 241.0778
+   },
+   {
+    "x_first": 25165824,
+    "x_last": 67108864,
+    "median_ns": 326.8899
+   }
+  ],
+  "knees": [
+   {
+    "last_lower_bytes": 4096,
+    "first_higher_bytes": 6144
+   },
+   {
+    "last_lower_bytes": 65536,
+    "first_higher_bytes": 98304
+   },
+   {
+    "last_lower_bytes": 393216,
+    "first_higher_bytes": 524288
+   },
+   {
+    "last_lower_bytes": 2097152,
+    "first_higher_bytes": 3145728
+   },
+   {
+    "last_lower_bytes": 3145728,
+    "first_higher_bytes": 4194304
+   },
+   {
+    "last_lower_bytes": 8388608,
+    "first_higher_bytes": 12582912
+   },
+   {
+    "last_lower_bytes": 16777216,
+    "first_higher_bytes": 25165824
+   }
+  ]
+ },
+ "assoc": {
+  "first_knee_K_per_stride": {
+   "4096": 2,
+   "8192": 8,
+   "16384": 9,
+   "32768": 7,
+   "65536": 8
+  },
+  "l1_ways_est": 8,
+  "l1_ways_agree": "1/3 strides >= 16 KiB",
+  "l1_ways_rule": "ways = (first K on higher plateau) - 1, modal over strides >= 16 KiB",
+  "l1_ways_est_maxstep": 8,
+  "l1_ways_maxstep_agree": "2/3 strides >= 16 KiB",
+  "l1_ways_maxstep_rule": "ways = (K with largest latency step) - 1, modal over strides >= 16 KiB"
+ },
+ "tlb": {
+  "knees": [
+   {
+    "last_lower_pages": 192,
+    "first_higher_pages": 256
+   },
+   {
+    "last_lower_pages": 384,
+    "first_higher_pages": 512
+   },
+   {
+    "last_lower_pages": 512,
+    "first_higher_pages": 768
+   },
+   {
+    "last_lower_pages": 768,
+    "first_higher_pages": 1024
+   },
+   {
+    "last_lower_pages": 2048,
+    "first_higher_pages": 3072
+   },
+   {
+    "last_lower_pages": 3072,
+    "first_higher_pages": 4096
+   },
+   {
+    "last_lower_pages": 4096,
+    "first_higher_pages": 6144
+   }
+  ],
+  "l1_dtlb_entries_est_lo": 192,
+  "l1_dtlb_entries_est_hi": 256,
+  "l2_tlb_entries_est_lo": 384,
+  "l2_tlb_entries_est_hi": 512
+ },
+ "inputs": [
+  "results/raw/memlat_ecore_20261214_181951/size.csv",
+  "results/raw/memlat_ecore_20261214_181951/assoc_l1.csv",
+  "results/raw/memlat_ecore_20261214_181951/tlb.csv"
+ ]
+}

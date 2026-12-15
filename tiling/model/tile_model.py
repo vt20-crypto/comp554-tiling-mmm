@@ -18,15 +18,15 @@ SENS_WAYS = (4, 8, 16)          # ASSUMPTION sweep values for unknown L1D associ
 SENS_TLB = (64, 256)            # ASSUMPTION sweep values for unknown L1 dTLB entries (not measurements)
 USABLE_FRACTION = 1.0           # theoretical bound: 100% of capacity usable (v0; not tuned on any sweep data)
 
-def parse_env(path):
+def parse_env(path, level=0):
     kv = {}
     for line in open(path):
         m = re.match(r"^([\w.]+): (\S+)\s*$", line)
         if m: kv[m.group(1)] = m.group(2)
-    need = ["hw.perflevel0.l1dcachesize", "hw.perflevel0.l2cachesize", "hw.cachelinesize", "hw.pagesize"]
+    need = [f"hw.perflevel{level}.l1dcachesize", f"hw.perflevel{level}.l2cachesize", "hw.cachelinesize", "hw.pagesize"]
     miss = [k for k in need if k not in kv]
     if miss: sys.exit(f"env file {path} lacks {miss}")
-    return dict(L1=int(kv["hw.perflevel0.l1dcachesize"]), L2=int(kv["hw.perflevel0.l2cachesize"]),
+    return dict(L1=int(kv[f"hw.perflevel{level}.l1dcachesize"]), L2=int(kv[f"hw.perflevel{level}.l2cachesize"]),
                 line=int(kv["hw.cachelinesize"]), page=int(kv["hw.pagesize"]))
 
 def exp_lines_row(T, s, L):
@@ -115,8 +115,9 @@ def main():
     ap.add_argument("--ways-key", default="l1_ways_est", help="knees.json key for L1 associativity (default: primary rule)")
     ap.add_argument("--alloc", default="unknown", choices=["unknown", "page_aligned"], help="A/B/C base alignment assumption (recorded)")
     ap.add_argument("--version", default="v0")
+    ap.add_argument("--perflevel", type=int, default=0, help="sysctl perflevel to read L1/L2 from (0 = P-cores, 1 = E-cores)")
     a = ap.parse_args()
-    P = parse_env(a.env); grid_path = os.path.join(HERE, "sweep_grid.json"); G = json.load(open(grid_path))
+    P = parse_env(a.env, a.perflevel); grid_path = os.path.join(HERE, "sweep_grid.json"); G = json.load(open(grid_path))
     ways = tlb = None; knees_note = "none (associativity and dTLB entries UNKNOWN)"
     if a.knees:
         kj = json.load(open(a.knees)); knees_note = a.knees
@@ -156,6 +157,7 @@ def main():
     if a.meta:
         with open(a.meta, "w") as f:
             f.write(f"model: tile_model.py {a.version}\n")
+            f.write(f"perflevel: {a.perflevel}\n")
             f.write(f"alloc_assumption: {a.alloc}\nways_key: {a.ways_key}\n")
             if ways: f.write(f"L1_bytes_per_way={P['L1']//ways} page={P['page']} VIPT_alias_free(L1/ways<=page)={P['L1']//ways <= P['page']}\n")
             f.write(f"params_env: {a.env} sha256={sha(a.env)}\n")

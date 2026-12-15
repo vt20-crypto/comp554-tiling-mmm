@@ -1,0 +1,14 @@
+model: tile_model.py ecore_v1
+perflevel: 1
+alloc_assumption: page_aligned
+ways_key: l1_ways_est_maxstep
+L1_bytes_per_way=8192 page=16384 VIPT_alias_free(L1/ways<=page)=True
+params_env: results/raw/memlat_ecore_20261214_181951/env.txt sha256=874a0f75eaedcaf323bcf49956caeb9276d1d380c16eea248f3b1d37a72e5846
+parsed: L1D=65536 L2=4194304 line=128 page=16384
+knees: results/raw/memlat_ecore_20261214_181951/knees.json sha256=6ae598bf72921ebe39ef9200f22bb3ea98c3b93bdd90ac5409468394ddb15aff
+assoc_ways_used: 8
+dtlb_entries_used: 192
+usable_fraction: 1.0
+sensitivity_assumptions: ways=(4, 8, 16) dtlb_entries=(64, 256) (assumed, not measured)
+grid: /Users/aneeshthatiparti/Documents/GitHub/comp554/tiling/model/sweep_grid.json sha256=0325816ee95c2e870674769f4d828c3057df78d4408e0ca32a418735dc919bb7
+predictions_sha256: 50d205a236a7145c72cca3457b90f56f9e3615cabd466021cd7c2652d5cbdabf

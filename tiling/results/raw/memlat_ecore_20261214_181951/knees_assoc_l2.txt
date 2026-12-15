@@ -1,0 +1,22 @@
+== ASSOC: latency vs K lines at stride S (median ns/load)
+  S \ K        1     2     3     4     5     6     7     8     9    10    11    12    13    14    15    16    17    18    19    20    21    22    23    24    25    26    27    28    29    30    31    32
+  128 KiB    1.9   2.1   2.2   2.1   2.7   1.9   2.4   1.9  10.1  10.7  11.2  12.5  10.9   9.4   9.9  12.0  10.5   9.8   9.6   9.3  10.6  12.4  12.3  11.2  13.5  12.8  14.9  17.3  16.9  15.9  14.7  16.4
+  256 KiB    1.7   2.0   2.2   2.3   2.3   2.1   2.4   1.9  10.0  10.9  11.8  11.2  14.7  17.1  19.8  23.8 116.0 105.9 104.3 102.0 101.5  98.9 100.5 102.7  99.0  97.2 100.8 102.7 102.1 103.4 102.8 102.7
+  512 KiB    2.6   2.6   2.5   2.2   3.0   2.8   6.4   6.1  15.3  17.3  17.3  16.4  17.3  18.2  19.6  29.0  28.9  30.2  24.1  23.0  29.4  28.8  29.7  22.8  29.2  27.6  27.3  29.7  25.2  29.8  26.8  30.4
+  1 MiB      2.6   2.8   3.0   2.8   2.8   2.1   7.4   8.5  17.9  16.5  16.8  17.8  16.4  18.5  21.8  27.4 110.0 102.7 102.4 102.9  98.5  96.0  92.0  90.3  84.6  83.5  82.4  78.9  76.5  76.0  73.5  68.1
+  2 MiB      2.9   2.3   2.3   2.6   2.5   2.9   7.7   7.7  16.9  16.5  15.8  13.2  14.5  17.4  17.2  16.6  23.6  28.9  27.7  31.1  30.1  31.2  29.7  29.3  30.0  28.9  28.8  27.7  26.3  25.3  26.1  26.6
+  knees per stride (K = number of lines; 'first K on higher plateau' means K lines no longer fit in one set group):
+    S=128 KiB   K 8->9 (lat 2.09->10.84 ns); K 26->27 (lat 10.84->16.14 ns)
+    S=256 KiB   K 8->9 (lat 2.15->11.04 ns); K 12->13 (lat 11.04->15.87 ns); K 14->15 (lat 15.87->21.79 ns); K 16->17 (lat 21.79->102.41 ns)
+    S=512 KiB   K 6->7 (lat 2.60->6.24 ns); K 8->9 (lat 6.24->17.30 ns); K 15->16 (lat 17.30->28.88 ns)
+    S=1 MiB     K 6->7 (lat 2.82->7.96 ns); K 8->9 (lat 7.96->17.84 ns); K 15->16 (lat 17.84->27.36 ns); K 16->17 (lat 27.36->87.46 ns)
+    S=2 MiB     K 6->7 (lat 2.54->7.74 ns); K 8->9 (lat 7.74->16.52 ns); K 16->17 (lat 16.52->28.85 ns)
+  knee #1: first-higher-K per stride = {'128 KiB': 9, '256 KiB': 9, '512 KiB': 7, '1 MiB': 7, '2 MiB': 7}; most common = 7 (in 3/5 strides)
+  knee #2: first-higher-K per stride = {'128 KiB': 27, '256 KiB': 13, '512 KiB': 9, '1 MiB': 9, '2 MiB': 9}; most common = 9 (in 3/5 strides)
+  knee #3: first-higher-K per stride = {'256 KiB': 15, '512 KiB': 16, '1 MiB': 16, '2 MiB': 17}; most common = 16 (in 2/4 strides)
+  knee #4: first-higher-K per stride = {'256 KiB': 17, '1 MiB': 17}; most common = 17 (in 2/2 strides)
+  Interpretation: if the knee K is the same for all S >= (cache bytes / ways) [all lines then share one set],
+  ways ~= that K - 1 (knee K is the first K that does NOT fit => ways = K-1). For smaller S the knee K scales
+  with the number of sets the stride can reach. Replacement is pseudo-random, so the rise is gradual: treat as +-1.
+  thresholds: step > 30% and > 0.3 ns, 2 consecutive K values.
+  SECONDARY rule (largest latency step per stride >= 16 KiB): K = [9, 17, 16, 17, 9] -> ways = 8 (2/5 agree)

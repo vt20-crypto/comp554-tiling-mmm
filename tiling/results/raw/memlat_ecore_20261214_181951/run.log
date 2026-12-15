@@ -1,0 +1,135 @@
+SELFTEST OK: all chains are single full cycles (page=16384)
+== SIZE: latency vs working set (one node per 128 B line)
+  ws            median_ns  min_ns   max_ns  reps
+  4 KiB            1.194    1.160    1.438  7
+  6 KiB            2.963    2.629    3.248  7
+  8 KiB            2.825    1.325    3.352  7
+  12 KiB           2.953    1.363    3.615  7
+  16 KiB           2.254    1.707    2.957  7
+  24 KiB           1.679    1.305    2.701  7
+  32 KiB           2.288    1.462    2.971  7
+  48 KiB           2.994    2.173    3.087  7
+  64 KiB           2.955    2.066    3.032  7
+  96 KiB           9.892    7.148   12.817  7
+  128 KiB         12.269    7.101   13.637  7
+  192 KiB         11.733    8.157   13.683  7
+  256 KiB         12.298   10.095   14.096  7
+  384 KiB         12.227   10.112   13.762  7
+  512 KiB         17.756   12.992   22.372  7
+  768 KiB         19.936   18.887   23.808  7
+  1 MiB           22.176   17.073   27.521  7
+  1.5 MiB         29.536   22.500   41.022  7
+  2 MiB           14.823   13.536   27.708  7
+  3 MiB           51.591   28.875   56.808  7
+  4 MiB          118.192  104.955  123.700  7
+  6 MiB          136.230  125.438  147.434  7
+  8 MiB          143.846  137.505  158.753  7
+  12 MiB         214.437  190.410  243.475  7
+  16 MiB         267.718  249.245  286.500  7
+  24 MiB         321.112  301.128  332.099  7
+  32 MiB         297.743  270.614  305.523  7
+  48 MiB         332.668  298.735  347.638  7
+  64 MiB         338.610  312.272  341.374  7
+  size plateaus: 8 plateau(s)
+    plateau 0: x = 4 KiB .. 4 KiB  median 1.194 ns
+    plateau 1: x = 6 KiB .. 64 KiB  median 2.889 ns
+    plateau 2: x = 96 KiB .. 384 KiB  median 12.227 ns
+    plateau 3: x = 512 KiB .. 2 MiB  median 19.936 ns
+    plateau 4: x = 3 MiB .. 3 MiB  median 51.591 ns
+    plateau 5: x = 4 MiB .. 8 MiB  median 136.230 ns
+    plateau 6: x = 12 MiB .. 16 MiB  median 241.078 ns
+    plateau 7: x = 24 MiB .. 64 MiB  median 326.890 ns
+    KNEE 1: between x = 4 KiB (last on lower plateau) and 6 KiB (first on higher)
+    KNEE 2: between x = 64 KiB (last on lower plateau) and 96 KiB (first on higher)
+    KNEE 3: between x = 384 KiB (last on lower plateau) and 512 KiB (first on higher)
+    KNEE 4: between x = 2 MiB (last on lower plateau) and 3 MiB (first on higher)
+    KNEE 5: between x = 3 MiB (last on lower plateau) and 4 MiB (first on higher)
+    KNEE 6: between x = 8 MiB (last on lower plateau) and 12 MiB (first on higher)
+    KNEE 7: between x = 16 MiB (last on lower plateau) and 24 MiB (first on higher)
+  thresholds: step > 30% and > 0.3 ns, 2 consecutive points. Knee brackets are on the sweep grid (2^k and 1.5*2^k).
+== ASSOC: latency vs K lines at stride S (median ns/load)
+  S \ K        1     2     3     4     5     6     7     8     9    10    11    12    13    14    15    16    17    18    19    20    21    22    23    24    25    26    27    28    29    30    31    32
+  4 KiB      2.0   3.0   3.0   3.0   3.0   2.4   3.0   3.0   3.0   3.0   2.3   1.8   3.0   5.8   4.2   9.4   8.3  10.4  11.8  12.4  11.1  10.6  12.1  10.0  12.2  12.7  12.1  11.5  11.8  10.3  11.3  11.2
+  8 KiB      3.0   3.0   2.9   3.0   2.9   2.5   2.2   7.4   7.1  12.3  13.2  11.9  12.8  11.8  12.1  12.0  13.2  13.5  12.3  12.0  12.7  11.9  12.4  13.0  12.7  12.9  13.2  11.4  11.9  10.6  12.3  11.0
+  16 KiB     3.0   3.0   3.0   3.0   3.0   2.8   4.2   2.7  11.5  15.1  15.1   8.2   5.3   5.3  11.8  12.1   8.6   7.4   7.6   8.2   6.5   8.1   8.6   8.4   9.6   9.7   9.7  10.0   9.3  10.4  10.2   9.2
+  32 KiB     2.2   2.2   2.4   2.4   2.2   2.1   4.4  10.6  12.8  13.2  13.0  11.2  12.6  12.4  11.5  11.9  12.1  10.8   8.0  11.8   9.6  11.2  10.9  14.9  10.3  11.3  11.7  10.1  10.8  11.1  10.9  11.2
+  64 KiB     2.4   2.5   3.0   2.1   2.4   2.5   2.4   4.1  12.1  11.7  11.3  12.3  10.8  11.7  11.1  12.2  11.8  13.8  14.7  14.5  10.9   5.4  10.6  12.3  13.6  11.4  11.2  12.8  12.7   9.4  10.6  11.6
+  knees per stride (K = number of lines; 'first K on higher plateau' means K lines no longer fit in one set group):
+    S=4 KiB     K 1->2 (lat 2.00->2.95 ns); K 13->14 (lat 2.95->5.00 ns); K 15->16 (lat 5.00->11.34 ns)
+    S=8 KiB     K 7->8 (lat 2.95->7.23 ns); K 9->10 (lat 7.23->12.29 ns)
+    S=16 KiB    K 8->9 (lat 2.96->9.26 ns)
+    S=32 KiB    K 6->7 (lat 2.23->4.39 ns); K 7->8 (lat 4.39->11.25 ns)
+    S=64 KiB    K 7->8 (lat 2.42->4.08 ns); K 8->9 (lat 4.08->11.69 ns)
+  knee #1: first-higher-K per stride = {'4 KiB': 2, '8 KiB': 8, '16 KiB': 9, '32 KiB': 7, '64 KiB': 8}; most common = 8 (in 2/5 strides)
+  knee #2: first-higher-K per stride = {'4 KiB': 14, '8 KiB': 10, '32 KiB': 8, '64 KiB': 9}; most common = 14 (in 1/4 strides)
+  knee #3: first-higher-K per stride = {'4 KiB': 16}; most common = 16 (in 1/1 strides)
+  Interpretation: if the knee K is the same for all S >= (cache bytes / ways) [all lines then share one set],
+  ways ~= that K - 1 (knee K is the first K that does NOT fit => ways = K-1). For smaller S the knee K scales
+  with the number of sets the stride can reach. Replacement is pseudo-random, so the rise is gradual: treat as +-1.
+  thresholds: step > 30% and > 0.3 ns, 2 consecutive K values.
+  SECONDARY rule (largest latency step per stride >= 16 KiB): K = [9, 8, 9] -> ways = 8 (2/3 agree)
+  NOTE: control stride S=4 KiB shows a first knee at K=2 although no set conflict is possible there; the primary rule's value is contaminated by that effect.
+== TLB: one line per page; paged vs packed (same line count) and delta
+  pages   paged_ns  packed_ns  delta_ns
+  8          2.409      2.211     0.198
+  12         2.059      1.691     0.368
+  16         2.339      1.903     0.435
+  24         1.635      1.585     0.050
+  32         1.706      1.658     0.048
+  48         1.791      1.445     0.345
+  64         1.982      1.904     0.077
+  96         1.984      1.868     0.115
+  128        1.926      1.968    -0.041
+  192        1.918      1.838     0.080
+  256        6.189      2.362     3.827
+  384        6.495      2.525     3.970
+  512        7.234      2.550     4.684
+  768       17.392     11.002     6.391
+  1024      18.354     10.723     7.631
+  1536      18.549     10.757     7.792
+  2048      13.648     10.504     3.143
+  3072      32.569     12.197    20.372
+  4096      33.796     12.291    21.505
+  6144      44.795     12.928    31.867
+  8192      44.659     12.540    32.120
+  delta plateaus (paged - packed): 8 plateau(s)
+    plateau 0: x = 8 pages (128 KiB reach) .. 192 pages (3 MiB reach)  median 0.098 ns
+    plateau 1: x = 256 pages (4 MiB reach) .. 384 pages (6 MiB reach)  median 3.899 ns
+    plateau 2: x = 512 pages (8 MiB reach) .. 512 pages (8 MiB reach)  median 4.684 ns
+    plateau 3: x = 768 pages (12 MiB reach) .. 768 pages (12 MiB reach)  median 6.391 ns
+    plateau 4: x = 1024 pages (16 MiB reach) .. 2048 pages (32 MiB reach)  median 7.631 ns
+    plateau 5: x = 3072 pages (48 MiB reach) .. 3072 pages (48 MiB reach)  median 20.372 ns
+    plateau 6: x = 4096 pages (64 MiB reach) .. 4096 pages (64 MiB reach)  median 21.505 ns
+    plateau 7: x = 6144 pages (96 MiB reach) .. 8192 pages (128 MiB reach)  median 31.993 ns
+    KNEE 1: between x = 192 pages (3 MiB reach) (last on lower plateau) and 256 pages (4 MiB reach) (first on higher)
+    KNEE 2: between x = 384 pages (6 MiB reach) (last on lower plateau) and 512 pages (8 MiB reach) (first on higher)
+    KNEE 3: between x = 512 pages (8 MiB reach) (last on lower plateau) and 768 pages (12 MiB reach) (first on higher)
+    KNEE 4: between x = 768 pages (12 MiB reach) (last on lower plateau) and 1024 pages (16 MiB reach) (first on higher)
+    KNEE 5: between x = 2048 pages (32 MiB reach) (last on lower plateau) and 3072 pages (48 MiB reach) (first on higher)
+    KNEE 6: between x = 3072 pages (48 MiB reach) (last on lower plateau) and 4096 pages (64 MiB reach) (first on higher)
+    KNEE 7: between x = 4096 pages (64 MiB reach) (last on lower plateau) and 6144 pages (96 MiB reach) (first on higher)
+  thresholds: delta step > 0.6 ns, 2 consecutive points. Page size assumed 16 KiB (sysconf recorded by memlat selftest).
+  Caveat: delta also contains page-table-walk cache effects (walk entries compete with data in L1/L2), so the 2nd knee is blurrier.
+wrote results/raw/memlat_ecore_20261214_181951/knees.json
+== ASSOC: latency vs K lines at stride S (median ns/load)
+  S \ K        1     2     3     4     5     6     7     8     9    10    11    12    13    14    15    16    17    18    19    20    21    22    23    24    25    26    27    28    29    30    31    32
+  128 KiB    1.9   2.1   2.2   2.1   2.7   1.9   2.4   1.9  10.1  10.7  11.2  12.5  10.9   9.4   9.9  12.0  10.5   9.8   9.6   9.3  10.6  12.4  12.3  11.2  13.5  12.8  14.9  17.3  16.9  15.9  14.7  16.4
+  256 KiB    1.7   2.0   2.2   2.3   2.3   2.1   2.4   1.9  10.0  10.9  11.8  11.2  14.7  17.1  19.8  23.8 116.0 105.9 104.3 102.0 101.5  98.9 100.5 102.7  99.0  97.2 100.8 102.7 102.1 103.4 102.8 102.7
+  512 KiB    2.6   2.6   2.5   2.2   3.0   2.8   6.4   6.1  15.3  17.3  17.3  16.4  17.3  18.2  19.6  29.0  28.9  30.2  24.1  23.0  29.4  28.8  29.7  22.8  29.2  27.6  27.3  29.7  25.2  29.8  26.8  30.4
+  1 MiB      2.6   2.8   3.0   2.8   2.8   2.1   7.4   8.5  17.9  16.5  16.8  17.8  16.4  18.5  21.8  27.4 110.0 102.7 102.4 102.9  98.5  96.0  92.0  90.3  84.6  83.5  82.4  78.9  76.5  76.0  73.5  68.1
+  2 MiB      2.9   2.3   2.3   2.6   2.5   2.9   7.7   7.7  16.9  16.5  15.8  13.2  14.5  17.4  17.2  16.6  23.6  28.9  27.7  31.1  30.1  31.2  29.7  29.3  30.0  28.9  28.8  27.7  26.3  25.3  26.1  26.6
+  knees per stride (K = number of lines; 'first K on higher plateau' means K lines no longer fit in one set group):
+    S=128 KiB   K 8->9 (lat 2.09->10.84 ns); K 26->27 (lat 10.84->16.14 ns)
+    S=256 KiB   K 8->9 (lat 2.15->11.04 ns); K 12->13 (lat 11.04->15.87 ns); K 14->15 (lat 15.87->21.79 ns); K 16->17 (lat 21.79->102.41 ns)
+    S=512 KiB   K 6->7 (lat 2.60->6.24 ns); K 8->9 (lat 6.24->17.30 ns); K 15->16 (lat 17.30->28.88 ns)
+    S=1 MiB     K 6->7 (lat 2.82->7.96 ns); K 8->9 (lat 7.96->17.84 ns); K 15->16 (lat 17.84->27.36 ns); K 16->17 (lat 27.36->87.46 ns)
+    S=2 MiB     K 6->7 (lat 2.54->7.74 ns); K 8->9 (lat 7.74->16.52 ns); K 16->17 (lat 16.52->28.85 ns)
+  knee #1: first-higher-K per stride = {'128 KiB': 9, '256 KiB': 9, '512 KiB': 7, '1 MiB': 7, '2 MiB': 7}; most common = 7 (in 3/5 strides)
+  knee #2: first-higher-K per stride = {'128 KiB': 27, '256 KiB': 13, '512 KiB': 9, '1 MiB': 9, '2 MiB': 9}; most common = 9 (in 3/5 strides)
+  knee #3: first-higher-K per stride = {'256 KiB': 15, '512 KiB': 16, '1 MiB': 16, '2 MiB': 17}; most common = 16 (in 2/4 strides)
+  knee #4: first-higher-K per stride = {'256 KiB': 17, '1 MiB': 17}; most common = 17 (in 2/2 strides)
+  Interpretation: if the knee K is the same for all S >= (cache bytes / ways) [all lines then share one set],
+  ways ~= that K - 1 (knee K is the first K that does NOT fit => ways = K-1). For smaller S the knee K scales
+  with the number of sets the stride can reach. Replacement is pseudo-random, so the rise is gradual: treat as +-1.
+  thresholds: step > 30% and > 0.3 ns, 2 consecutive K values.
+  SECONDARY rule (largest latency step per stride >= 16 KiB): K = [9, 17, 16, 17, 9] -> ways = 8 (2/5 agree)

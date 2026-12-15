@@ -133,7 +133,7 @@ int main(int argc, char **argv) {
     else if (!strcmp(argv[i], "--out") && i + 1 < argc) out = argv[++i];
     else if (!strcmp(argv[i], "--l2")) l2 = 1;
     else if (!strcmp(argv[i], "--kmax") && i + 1 < argc) kmax = atoi(argv[++i]);
-    else if (!strcmp(argv[i], "--qos") && i + 1 < argc) qos = strcmp(argv[++i], "none") != 0;
+    else if (!strcmp(argv[i], "--qos") && i + 1 < argc) { const char *q = argv[++i]; qos = !strcmp(q, "none") ? 0 : !strcmp(q, "e") ? 2 : 1; }
     else if (!strcmp(argv[i], "--selftest")) selftest_mode = 1;
     else { fprintf(stderr, "bad arg %s\n", argv[i]); return 2; }
   }
@@ -141,7 +141,8 @@ int main(int argc, char **argv) {
   if (selftest_mode) { hi = 1 << 20; pmax = 64; kmax = 8; }
   outf = out ? fopen(out, "a") : stdout;
   if (!outf) { perror("open out"); return 2; }
-  if (qos) pthread_set_qos_class_self_np(QOS_CLASS_USER_INTERACTIVE, 0);
+  if (qos == 1) pthread_set_qos_class_self_np(QOS_CLASS_USER_INTERACTIVE, 0);
+  else if (qos == 2) pthread_set_qos_class_self_np(QOS_CLASS_BACKGROUND, 0);   /* steers to E-cores; no pinning */
   if (!selftest_mode && ftell(outf) <= 0)
     fprintf(outf, "mode,ws_bytes,stride_bytes,k,pages,variant,rep,loads,ns_per_load\n");
   if (selftest_mode) {
