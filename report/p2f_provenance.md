@@ -43,7 +43,7 @@ Update 2026-12-15: the nine main-sweep tables (loop, vec, pow2, bestT, agg, l2, 
 
 Counts over the 6 `\includegraphics` figures and 12 `\input` tables (18 items) plus inline tab:hw: as of the update above: 18 SCRIPT/MATCH (5 final-sweep figures, fig10, 3 energy tables, 9 main-sweep tables), 1 HAND-WRITTEN (tab:hw), 0 DIFF. (Original audit: 9 MATCH, 10 HAND-WRITTEN.)
 
-Note A (sidecar mismatch, not a data mismatch). Every `final_20261214/*.src.json` lists `RAW/sweep_ext_T_20261214_175823/README.txt` with sha256 `85f175dd...`; the file now hashes to `82ae7080...` because a CORRECTION line (46 configs, not 44) was appended in commit 5fd256e after the analysis ran. The sweep CSVs are unchanged and the regenerated outputs are byte-identical, so no number is affected. The regenerated `summary.txt` differs from the committed one only in its timestamp and this README hash line.
+Note A (sidecar mismatch, not a data mismatch). Every `final_20261214/*.src.json` lists `RAW/sweep_ext_T_20261214_175823/README.txt` with sha256 `85f175dd...`; the file now hashes to `82ae7080...` because a CORRECTION line (46 configs, not 44) was appended in commit cca9c7f after the analysis ran. The sweep CSVs are unchanged and the regenerated outputs are byte-identical, so no number is affected. The regenerated `summary.txt` differs from the committed one only in its timestamp and this README hash line.
 
 Other sidecar findings: all sidecars of `energy_20261214`, `energy_ecore_rerun_20261215`, `energy_pcore_repeat_20261215`, `footprint_exact_check` match. The 22 mismatches in untracked `analysis/out/sweep_20261210_221724/` are expected (it analysed the sweep while it was only 640/800 done, STATUS: PARTIAL; the raw files were later resumed). Not used by the report.
 
