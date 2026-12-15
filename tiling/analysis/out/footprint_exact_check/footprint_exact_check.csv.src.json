@@ -1,0 +1,14 @@
+{
+ "output": "footprint_exact_check.csv",
+ "generated": "2026-12-15T02:54:56",
+ "script": "analysis/footprint_exact_check.py",
+ "script_sha256": "c433b6fb535aa9ce644e6ab0192c4541f41ad1f377e76f3331688867fbb06c2e",
+ "status": "POST-HOC, changes no frozen prediction",
+ "sources": {
+  "model/predictions_frozen_v1.csv": "ef8868e04c2e849a22f2cbb4fb8682a84f96cb4d7b162702dfbfee9269f70a09",
+  "model/tile_detail_v1.csv": "261121c9bcde534b34e7294a3d2e4d504b04927784a4d8684459ab4d60e03a83",
+  "model/sweep_grid.json": "0325816ee95c2e870674769f4d828c3057df78d4408e0ca32a418735dc919bb7",
+  "results/raw/sweep_20261210_221724/sweep_summary.csv": "5433570a2fd7474b264c1ebe727a7d411ae92ce2d6c27211f51e327ad1d6a597",
+  "results/raw/sweep_ext_T_20261214_175823/sweep_summary.csv": "ab7d38c5a224ad24808d2e057b859fb29bcdf8682e20d1286b58a40938720845"
+ }
+}

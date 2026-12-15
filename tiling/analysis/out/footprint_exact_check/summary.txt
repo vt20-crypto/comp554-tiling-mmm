@@ -1,0 +1,25 @@
+addresses checked: 2547; not multiple of 16384: 0
+rows (n,dtype,T<=n): 552; rows with n%T!=0 (edge tiles exist, excluded from exact positions): 316
+|W3_rel_mean|: median 0.00000 max 0.75000; signed max 0.75000 min -0.20000
+|W3_rel_max|: median 0.00000 max 0.75000; signed max 0.75000 min -0.20000
+|Wb_rel_mean|: median 0.00000 max 0.75000; signed max 0.75000 min -0.20000
+|Wb_rel_max|: median 0.00000 max 0.76471; signed max 0.76471 min -0.20000
+rows with exact_mean W3 != model W3: 82 of 552; n values: [64, 96, 128, 192, 256, 512, 768, 1000, 1024, 1536, 2000, 2048, 3000, 4096]
+rows where rowsum mean != distinct mean (row-sum overcount): 0
+rows with page count exact_max != model origin: 147; max diff 384
+max row lines over grid: 33 (S=128); rows violating maxrow_lines<=S: 0
+[T*s>=L (grid rows the model can select)] n_rows=456 |W3_rel_mean|: median 0.00000 max 0.75000; rows nonzero 66
+[T*s>=L (grid rows the model can select)] n_rows=456 |W3_rel_max|: median 0.00000 max 0.75000; rows nonzero 72
+[T*s>=L (grid rows the model can select)] n_rows=456 |Wb_rel_mean|: median 0.00000 max 0.75000; rows nonzero 66
+[T*s>=L (grid rows the model can select)] n_rows=456 |Wb_rel_max|: median 0.00000 max 0.76471; rows nonzero 75
+[T*s>=L (grid rows the model can select)] rows with pages_exact_max != pages_model_origin: 112
+[T within +-1 grid step of a frozen T_pred (W3 or Wb)] n_rows=143 |W3_rel_mean|: median 0.00000 max 0.37500; rows nonzero 33
+[T within +-1 grid step of a frozen T_pred (W3 or Wb)] n_rows=143 |W3_rel_max|: median 0.00000 max 0.60000; rows nonzero 44
+[T within +-1 grid step of a frozen T_pred (W3 or Wb)] n_rows=143 |Wb_rel_mean|: median 0.00000 max 0.37500; rows nonzero 33
+[T within +-1 grid step of a frozen T_pred (W3 or Wb)] n_rows=143 |Wb_rel_max|: median 0.00000 max 0.60000; rows nonzero 45
+[T within +-1 grid step of a frozen T_pred (W3 or Wb)] rows with pages_exact_max != pages_model_origin: 40
+variant repro_frozen: 0 of 64 (n,dtype,model) differ from frozen; []
+variant exact_mean: 0 of 64 (n,dtype,model) differ from frozen; []
+variant exact_max: 0 of 64 (n,dtype,model) differ from frozen; []
+variant exact_max_plus_exact_pages: 0 of 64 (n,dtype,model) differ from frozen; []
+variant exact_pages_only: 0 of 64 (n,dtype,model) differ from frozen; []

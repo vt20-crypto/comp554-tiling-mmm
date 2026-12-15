@@ -104,3 +104,28 @@ BEFORE any sweep data existed. The v1 predictions CSV (`model/predictions_frozen
 the sensitivity column `sens_W3_conf_w4`. This is a researcher degree of freedom (a rule chosen after seeing microbenchmark
 data) and is listed as a threat to validity. If w = 4 were correct, the L1 would also no longer be alias-free under the
 VIPT argument above (131072/4 = 32 KiB > the 16 KiB page), so the L1 conflict term would only be approximate.
+
+## Footprint-derivation cross-check (added 2026-12-15; documentation only, model and frozen predictions untouched)
+An independent derivation of the footprint terms (done by Dhyana Suresh and Shashank T N)
+was compared with `model/tile_model.py`. Exact-count evidence is POST-HOC (`analysis/footprint_exact_check.py`, outputs in
+`analysis/out/footprint_exact_check/`); it was not used to revise any frozen prediction.
+
+Agreement: line-granular per-row count (`tile_model.py:32-36`), W3 = L(N_A+N_B+N_C) (`:38-39`), Wb = B tile + A row + C row
+(`:41-42`), the per-set histogram of line indices mod S with S = L1/(w*L) = 128 (`:44-50, 85-87`; simulated directly, no closed
+form for p_set), VIPT condition S*L = 128*128 = 16384 = page size (`predictions_frozen_v1.meta.txt` line 4), TLB page unions
+(`:75-80`, rows' shared pages are deduplicated by the set) with 3*pages <= e (T <= floor(e/3)) and pages+2 <= e (T <= e-2) (`:102`).
+The "maxocc+2" shortcut is valid: the longest row segment on the grid is 33 lines <= S = 128 (T=512 double), so the A row and C row
+each add at most one line per set. Full-width/T>n: T>n is excluded (`:94`); among full interior tiles with T<=n (including T=n) the
+row-sum equals the distinct-line count in all 552 (n,dtype,T) rows (0 overcount rows).
+
+Discrepancies that are real:
+1. Offset averaging (`:32-36`): E(T) averages the start offset over tile-column starts only. Row offsets
+   (delta_0 + r*n*s) mod L also vary when L does not divide n*s (n=1000 double: 8000 mod 128 = 64). Example n=1000 double T=16: model W3 =
+   6144 B, exact mean over tile positions 9216 B. Of 456 grid rows with T*s >= L, 66 have exact-mean W3 != model (|diff| max 0.75, signed
+   range -0.20..+0.75; nonzero rows are n=1000, 3000 (both dtypes), 2000 (float) plus a few single rows elsewhere). Edge tiles
+   (n % T != 0) are excluded from the exact positions, as in the model.
+2. Origin-tile-only page and conflict counts (`:44-50, :75-80`): exact worst page count over all positions exceeds the origin value in 112 of the
+   456 rows (max +384 pages, n=4096 double T=384: rows straddle a page boundary at non-zero column starts).
+Effect on predictions (report only): replacing the frozen capacity term by the exact mean, the exact worst-position counts, and/or
+the exact page counts changes 0 of the 64 predicted T (32 (n,dtype) x {W3, Wb}); the frozen rule reproduces all 64 frozen values.
+Not checked: conflict histograms at non-origin tile positions beyond the existing v1 `unionmax`/`frac_fit` columns.
