@@ -1,0 +1,2 @@
+inner=23 min_ms=10000 kernel=neon dtype=f n=3000 T=0 mc=512 kc=256 nc=2048 reps=3 qos=p build=default median_ns=501748643 min_ns=499074022 iqr_ns=2250482 median_gflops=107.6236 addr_A=0x74a0404000 addr_B=0x74a2808000 addr_C=0x74a4c0c000
+check: err=0.704 threshold=10.0 PASS

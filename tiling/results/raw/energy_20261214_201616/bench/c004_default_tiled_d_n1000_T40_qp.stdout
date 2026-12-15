@@ -1,0 +1,2 @@
+inner=86 min_ms=10000 kernel=tiled dtype=d n=1000 T=40 mc=0 kc=0 nc=0 reps=3 qos=p build=default median_ns=130633337 min_ns=130315983 iqr_ns=263098 median_gflops=15.3100 addr_A=0x7c06404000 addr_B=0x7c06c08000 addr_C=0x7c0740c000
+check: err=0 threshold=10.0 PASS

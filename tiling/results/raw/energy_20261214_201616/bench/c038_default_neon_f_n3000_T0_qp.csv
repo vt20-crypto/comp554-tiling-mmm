@@ -1,0 +1,4 @@
+kernel,dtype,n,T,rep,ns,gflops,qos,build,inner,mc,kc,nc
+neon,f,3000,0,0,499074022,108.200382,p,default,23,512,256,2048
+neon,f,3000,0,1,503574986,107.233285,p,default,23,512,256,2048
+neon,f,3000,0,2,501748643,107.623609,p,default,23,512,256,2048

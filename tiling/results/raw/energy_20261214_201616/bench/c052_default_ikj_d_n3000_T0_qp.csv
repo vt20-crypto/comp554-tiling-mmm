@@ -1,0 +1,4 @@
+kernel,dtype,n,T,rep,ns,gflops,qos,build,inner,mc,kc,nc
+ikj,d,3000,0,0,3343381771,16.151311,p,default,4,0,0,0
+ikj,d,3000,0,1,3352715719,16.106346,p,default,4,0,0,0
+ikj,d,3000,0,2,3345585396,16.140673,p,default,4,0,0,0

@@ -1,0 +1,4 @@
+kernel,dtype,n,T,rep,ns,gflops,qos,build,inner,mc,kc,nc
+accel,f,3000,0,0,35408312,1525.065640,p,default,311,0,0,0
+accel,f,3000,0,1,35423106,1524.428716,p,default,311,0,0,0
+accel,f,3000,0,2,35254298,1531.728131,p,default,311,0,0,0

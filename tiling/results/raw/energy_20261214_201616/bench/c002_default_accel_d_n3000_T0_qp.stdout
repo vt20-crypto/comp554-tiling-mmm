@@ -1,0 +1,2 @@
+inner=75 min_ms=10000 kernel=accel dtype=d n=3000 T=0 mc=0 kc=0 nc=0 reps=3 qos=p build=default median_ns=136808602 min_ns=135920813 iqr_ns=658026 median_gflops=394.7120 addr_A=0x74a4404000 addr_B=0x74a8c08000 addr_C=0x74ad40c000
+check: err=0 threshold=10.0 PASS

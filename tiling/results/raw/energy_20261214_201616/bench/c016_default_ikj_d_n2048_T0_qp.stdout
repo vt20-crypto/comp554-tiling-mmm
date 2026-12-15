@@ -1,0 +1,2 @@
+inner=11 min_ms=10000 kernel=ikj dtype=d n=2048 T=0 mc=0 kc=0 nc=0 reps=3 qos=p build=default median_ns=1046429367 min_ns=1044511731 iqr_ns=1146148 median_gflops=16.4176 addr_A=0x7288400000 addr_B=0x728a400000 addr_C=0x728c400000
+check: err=0 threshold=10.0 PASS
