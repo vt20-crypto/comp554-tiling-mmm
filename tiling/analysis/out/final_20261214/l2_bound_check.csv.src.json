@@ -1,0 +1,11 @@
+{
+ "output": "l2_bound_check.csv",
+ "generated": "2026-12-14T20:01:39",
+ "script": "analysis/l2_bound_check.py",
+ "sources": {
+  "model/predictions_frozen_v1.csv": "ef8868e04c2e849a22f2cbb4fb8682a84f96cb4d7b162702dfbfee9269f70a09",
+  "analysis/out/final_20261214/table4_best_T.csv": "c0eb171e9af11bf2153cbee4c884d517f46ffb3400d5bdb4cba8bc3fc0f84fe6",
+  "results/raw/sweep_20261210_221724/sweep_summary.csv": "5433570a2fd7474b264c1ebe727a7d411ae92ce2d6c27211f51e327ad1d6a597",
+  "results/raw/sweep_ext_T_20261214_175823/sweep_summary.csv": "ab7d38c5a224ad24808d2e057b859fb29bcdf8682e20d1286b58a40938720845"
+ }
+}
