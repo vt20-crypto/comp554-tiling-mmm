@@ -1,0 +1,4 @@
+STATUS: COMPLETE
+sweep dir: results/raw/sweep_20261210_221724
+planned configs (grid minus skipped.csv): 846; done: 846; missing: 0; extra (not planned): 0
+sweep.log last non-empty line: DONE: results/raw/sweep_20261210_221724/sweep.csv + _summary.csv in results/raw/sweep_20261210_221724

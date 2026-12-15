@@ -1,0 +1,29 @@
+planned configs (sweep_grid.json plan minus skipped.csv): 846; present in sweep_summary.csv: 846; missing: 0; present but not planned: 0
+  missing tiled: 0
+  missing naive (ijk..kji): 0
+  missing accel: 0
+(n,dtype) with incomplete tiled T coverage: 0 of 32; with NO tiled data: 0
+duplicate (build,kernel,dtype,n,T) rows in sweep_summary.csv: 0
+check_pass values: {'PASS': 846}
+configs with reps<5: 0; qos values: {'p': 846}; builds: {'default': 688, 'novec': 158}
+max |recomputed GFLOPS (2n^3/median_ns) / median_gflops column - 1| = 8.77e-07
+configs with IQR/median > 5%: 8 of 846 (worst 8 below)
+    sweep_summary.csv[build=novec,kernel=kij,dtype=f,n=192,T=0] IQR/median=11.5% reps=7
+    sweep_summary.csv[build=novec,kernel=ikj,dtype=f,n=96,T=0] IQR/median=9.1% reps=7
+    sweep_summary.csv[build=default,kernel=tiled,dtype=f,n=3072,T=16] IQR/median=8.2% reps=5
+    sweep_summary.csv[build=default,kernel=tiled,dtype=d,n=3000,T=8] IQR/median=7.4% reps=5
+    sweep_summary.csv[build=default,kernel=tiled,dtype=d,n=3000,T=128] IQR/median=6.5% reps=5
+    sweep_summary.csv[build=default,kernel=tiled,dtype=d,n=2000,T=12] IQR/median=5.5% reps=5
+    sweep_summary.csv[build=novec,kernel=kji,dtype=f,n=1000,T=0] IQR/median=5.5% reps=5
+    sweep_summary.csv[build=default,kernel=tiled,dtype=d,n=3000,T=64] IQR/median=5.0% reps=5
+(n,dtype) where tiled best > Accelerate: 0
+(n,dtype) where best naive (any build) > tiled best: 17  128/d(ikj/default), 256/d(ikj/default), 512/d(ikj/default), 1024/d(ikj/default), 1536/d(ikj/default), 2048/d(ikj/default), 3072/d(ikj/default), 4096/d(ikj/default), 64/f(ikj/default), 96/f(ikj/default), 512/f(ikj/default), 1000/f(ikj/default), 1024/f(ikj/default), 1536/f(ikj/default), 2048/f(ikj/default), 3072/f(ikj/default), 4096/f(ikj/default)
+best-T at grid edge (lo/hi): [[64, 'd', 64, 'hi'], [96, 'd', 96, 'hi'], [128, 'd', 128, 'hi'], [256, 'd', 256, 'hi'], [512, 'd', 512, 'hi'], [1024, 'd', 768, 'hi'], [2048, 'd', 1024, 'hi'], [3072, 'd', 1024, 'hi'], [64, 'f', 64, 'hi'], [96, 'f', 96, 'hi'], [128, 'f', 128, 'hi'], [512, 'f', 512, 'hi'], [1024, 'f', 768, 'hi'], [2048, 'f', 1024, 'hi'], [3072, 'f', 1024, 'hi']]
+best-T with ties within the best config's IQR band: 1 of 32
+infeasible W3 predictions (status_W3 != ok): 12 of 32; sens_W3_conf_w4 == none: 12
+Wb prediction equal to grid minimum T=8: 8 rows (status_Wb is not stored in the frozen CSV)
+ext: sweep_ext_T_20261214_175823: configs.csv rows=49 summary rows=49 anchors(duplicates of main)=3 union rows added=46
+best-T at hi grid edge after extension (T=1024): [[2048, 'd'], [3072, 'd'], [2048, 'f'], [3072, 'f']]; at old edge T=512: [[512, 'd'], [4096, 'd'], [512, 'f'], [4096, 'f']]
+neon defaults: rows=32 check_pass={'PASS': 32} max IQR/median=2.3%
+neon blocking: rows=36 check_pass={'PASS': 36} max IQR/median=1.0%
+ecore: rows=28 check_pass={'PASS': 28} max IQR/median=20.4% (9 configs > 5%); QoS values {'e': 28} (no pinning: E-core placement is not verified)

@@ -1,0 +1,16 @@
+{
+ "output": "table7_neon_vs_tiled_ikj_accel.csv",
+ "status": "COMPLETE",
+ "generated": "2026-12-14T18:36:52",
+ "sources": {
+  "results/raw/sweep_20261210_221724/sweep_summary.csv": "5433570a2fd7474b264c1ebe727a7d411ae92ce2d6c27211f51e327ad1d6a597",
+  "results/raw/sweep_20261210_221724/skipped.csv": "f90550ec86376ec79b67db03f1a3e2b92f1fe800dea9ef0739408355e20e66ae",
+  "results/raw/sweep_20261210_221724/sweep.log": "5c50d1b62938f5c2e21c3640847dbc4d98f178315aec00f11ed194a143d075de",
+  "model/sweep_grid.json": "0325816ee95c2e870674769f4d828c3057df78d4408e0ca32a418735dc919bb7",
+  "model/predictions_frozen_v1.csv": "ef8868e04c2e849a22f2cbb4fb8682a84f96cb4d7b162702dfbfee9269f70a09",
+  "results/raw/sweep_ext_T_20261214_175823/sweep_summary.csv": "ab7d38c5a224ad24808d2e057b859fb29bcdf8682e20d1286b58a40938720845",
+  "results/raw/sweep_ext_T_20261214_175823/configs.csv": "11c356bf51cb6e5494c39b92de68fa0fc79e98a23aff8f951ca7a9a59bbd7fcc",
+  "results/raw/sweep_ext_T_20261214_175823/README.txt": "85f175dd97ba9c8b23de92315dd5332d9218a871dbabf093e040134f3998f4f6",
+  "results/raw/neon_defaults_20261214_181419/sweep_summary.csv": "ce51c6655bb5c38747095863faa537a3a0f2fe509506aabd2086cbeb19f4ba13"
+ }
+}

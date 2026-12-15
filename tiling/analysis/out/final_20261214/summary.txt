@@ -1,0 +1,385 @@
+STATUS: COMPLETE
+generated: 2026-12-14T18:36:54  by analysis/analyze_sweep.py
+sources (sha256):
+  results/raw/sweep_20261210_221724/sweep_summary.csv  5433570a2fd7474b264c1ebe727a7d411ae92ce2d6c27211f51e327ad1d6a597
+  results/raw/sweep_20261210_221724/skipped.csv  f90550ec86376ec79b67db03f1a3e2b92f1fe800dea9ef0739408355e20e66ae
+  results/raw/sweep_20261210_221724/sweep.log  5c50d1b62938f5c2e21c3640847dbc4d98f178315aec00f11ed194a143d075de
+  model/sweep_grid.json  0325816ee95c2e870674769f4d828c3057df78d4408e0ca32a418735dc919bb7
+  model/predictions_frozen_v1.csv  ef8868e04c2e849a22f2cbb4fb8682a84f96cb4d7b162702dfbfee9269f70a09
+  results/raw/sweep_ext_T_20261214_175823/sweep_summary.csv  ab7d38c5a224ad24808d2e057b859fb29bcdf8682e20d1286b58a40938720845
+  results/raw/sweep_ext_T_20261214_175823/configs.csv  11c356bf51cb6e5494c39b92de68fa0fc79e98a23aff8f951ca7a9a59bbd7fcc
+  results/raw/sweep_ext_T_20261214_175823/README.txt  85f175dd97ba9c8b23de92315dd5332d9218a871dbabf093e040134f3998f4f6
+  results/raw/neon_defaults_20261214_181419/sweep_summary.csv  ce51c6655bb5c38747095863faa537a3a0f2fe509506aabd2086cbeb19f4ba13
+  results/raw/neon_block_n2048_20261214_181419/sweep_summary.csv  e920e7ce75f1bc3ad14642377e69f241dbce638ebb427f6077066035be44bda9
+  results/raw/neon_block_nc_n2048_20261214_181419/sweep_summary.csv  7d505f720ab28c786ec9574b8c96dceda864fa4efc10dae80ee7eb725d2f373e
+  results/raw/ecore_gemm_20261214_181951/sweep_summary.csv  08a9992658fca20c1a4fbd876320361c9f400ea768ea40aa63ac9a878e87f094
+  model/predictions_frozen_ecore_v1.csv  50d205a236a7145c72cca3457b90f56f9e3615cabd466021cd7c2652d5cbdabf
+  model/predictions_frozen_ecore_v1.meta.txt  fc11fb14d303ef68829bff1cc836e8a86f3efab8076e7e15686001a6371d2650
+sweep.log last non-empty line: DONE: results/raw/sweep_20261210_221724/sweep.csv + _summary.csv in results/raw/sweep_20261210_221724
+
+== HEADLINE: predicted-vs-empirical aggregate (frozen v1 predictions; complete-coverage rows; table5c) ==
+W3 dtype=d: feasible=10 infeasible=6 exact_T=1 in_tie_set=1 median|rel_err|=0.643 median_gap=0.307 mean_gap=0.272 max_gap=0.425
+W3 dtype=f: feasible=10 infeasible=6 exact_T=1 in_tie_set=1 median|rel_err|=0.500 median_gap=0.253 mean_gap=0.269 max_gap=0.487
+W3 dtype=both: feasible=20 infeasible=12 exact_T=2 in_tie_set=2 median|rel_err|=0.542 median_gap=0.280 mean_gap=0.270 max_gap=0.487
+Wb dtype=d: feasible=16 infeasible=0 exact_T=5 in_tie_set=5 median|rel_err|=0.268 median_gap=0.121 mean_gap=0.237 max_gap=0.780
+Wb dtype=f: feasible=16 infeasible=0 exact_T=6 in_tie_set=6 median|rel_err|=0.225 median_gap=0.124 mean_gap=0.256 max_gap=0.859
+Wb dtype=both: feasible=32 infeasible=0 exact_T=11 in_tie_set=11 median|rel_err|=0.250 median_gap=0.121 mean_gap=0.246 max_gap=0.859
+best T at hi edge T=1024 (after extension): [[2048, 'd'], [3072, 'd'], [2048, 'f'], [3072, 'f']]; best T == 512 (old edge): [[512, 'd'], [4096, 'd'], [512, 'f'], [4096, 'f']]
+definitions: GFLOPS=2n^3/median_ns; ns/iter=median_ns/n^3; tie set = other T with median_ns <= q3_ns of best config;
+  gap=(GFLOPS_best-GFLOPS_at_T_used)/GFLOPS_best with T_used=nearest measured T; rel_err=(T_pred-T_best)/T_best.
+
+== DATA QUALITY (data_quality.txt) ==
+planned configs (sweep_grid.json plan minus skipped.csv): 846; present in sweep_summary.csv: 846; missing: 0; present but not planned: 0
+  missing tiled: 0
+  missing naive (ijk..kji): 0
+  missing accel: 0
+(n,dtype) with incomplete tiled T coverage: 0 of 32; with NO tiled data: 0
+duplicate (build,kernel,dtype,n,T) rows in sweep_summary.csv: 0
+check_pass values: {'PASS': 846}
+configs with reps<5: 0; qos values: {'p': 846}; builds: {'default': 688, 'novec': 158}
+max |recomputed GFLOPS (2n^3/median_ns) / median_gflops column - 1| = 8.77e-07
+configs with IQR/median > 5%: 8 of 846 (worst 8 below)
+    sweep_summary.csv[build=novec,kernel=kij,dtype=f,n=192,T=0] IQR/median=11.5% reps=7
+    sweep_summary.csv[build=novec,kernel=ikj,dtype=f,n=96,T=0] IQR/median=9.1% reps=7
+    sweep_summary.csv[build=default,kernel=tiled,dtype=f,n=3072,T=16] IQR/median=8.2% reps=5
+    sweep_summary.csv[build=default,kernel=tiled,dtype=d,n=3000,T=8] IQR/median=7.4% reps=5
+    sweep_summary.csv[build=default,kernel=tiled,dtype=d,n=3000,T=128] IQR/median=6.5% reps=5
+    sweep_summary.csv[build=default,kernel=tiled,dtype=d,n=2000,T=12] IQR/median=5.5% reps=5
+    sweep_summary.csv[build=novec,kernel=kji,dtype=f,n=1000,T=0] IQR/median=5.5% reps=5
+    sweep_summary.csv[build=default,kernel=tiled,dtype=d,n=3000,T=64] IQR/median=5.0% reps=5
+(n,dtype) where tiled best > Accelerate: 0
+(n,dtype) where best naive (any build) > tiled best: 17  128/d(ikj/default), 256/d(ikj/default), 512/d(ikj/default), 1024/d(ikj/default), 1536/d(ikj/default), 2048/d(ikj/default), 3072/d(ikj/default), 4096/d(ikj/default), 64/f(ikj/default), 96/f(ikj/default), 512/f(ikj/default), 1000/f(ikj/default), 1024/f(ikj/default), 1536/f(ikj/default), 2048/f(ikj/default), 3072/f(ikj/default), 4096/f(ikj/default)
+best-T at grid edge (lo/hi): [[64, 'd', 64, 'hi'], [96, 'd', 96, 'hi'], [128, 'd', 128, 'hi'], [256, 'd', 256, 'hi'], [512, 'd', 512, 'hi'], [1024, 'd', 768, 'hi'], [2048, 'd', 1024, 'hi'], [3072, 'd', 1024, 'hi'], [64, 'f', 64, 'hi'], [96, 'f', 96, 'hi'], [128, 'f', 128, 'hi'], [512, 'f', 512, 'hi'], [1024, 'f', 768, 'hi'], [2048, 'f', 1024, 'hi'], [3072, 'f', 1024, 'hi']]
+best-T with ties within the best config's IQR band: 1 of 32
+infeasible W3 predictions (status_W3 != ok): 12 of 32; sens_W3_conf_w4 == none: 12
+Wb prediction equal to grid minimum T=8: 8 rows (status_Wb is not stored in the frozen CSV)
+ext: sweep_ext_T_20261214_175823: configs.csv rows=49 summary rows=49 anchors(duplicates of main)=3 union rows added=46
+best-T at hi grid edge after extension (T=1024): [[2048, 'd'], [3072, 'd'], [2048, 'f'], [3072, 'f']]; at old edge T=512: [[512, 'd'], [4096, 'd'], [512, 'f'], [4096, 'f']]
+neon defaults: rows=32 check_pass={'PASS': 32} max IQR/median=2.3%
+neon blocking: rows=36 check_pass={'PASS': 36} max IQR/median=1.0%
+ecore: rows=28 check_pass={'PASS': 28} max IQR/median=20.4% (9 configs > 5%); QoS values {'e': 28} (no pinning: E-core placement is not verified)
+
+== 1. NOVEC loop orders at largest n with all six orders present (table1_novec_largest_common_n.csv) ==
+[d] n=1024 ijk: 2.489 GFLOPS, 0.8037 ns/iter, IQR 0.39%, rel_to_best=0.180   [src: sweep_summary.csv[build=novec,kernel=ijk,dtype=d,n=1024,T=0]]
+[d] n=1024 ikj: 13.817 GFLOPS, 0.1447 ns/iter, IQR 0.16%, rel_to_best=1.000   [src: sweep_summary.csv[build=novec,kernel=ikj,dtype=d,n=1024,T=0]]
+[d] n=1024 jik: 2.119 GFLOPS, 0.9440 ns/iter, IQR 0.33%, rel_to_best=0.153   [src: sweep_summary.csv[build=novec,kernel=jik,dtype=d,n=1024,T=0]]
+[d] n=1024 jki: 0.310 GFLOPS, 6.4431 ns/iter, IQR 0.58%, rel_to_best=0.022   [src: sweep_summary.csv[build=novec,kernel=jki,dtype=d,n=1024,T=0]]
+[d] n=1024 kij: 12.601 GFLOPS, 0.1587 ns/iter, IQR 0.16%, rel_to_best=0.912   [src: sweep_summary.csv[build=novec,kernel=kij,dtype=d,n=1024,T=0]]
+[d] n=1024 kji: 0.310 GFLOPS, 6.4553 ns/iter, IQR 0.85%, rel_to_best=0.022   [src: sweep_summary.csv[build=novec,kernel=kji,dtype=d,n=1024,T=0]]
+[f] n=1536 ijk: 2.657 GFLOPS, 0.7526 ns/iter, IQR 0.30%, rel_to_best=0.189   [src: sweep_summary.csv[build=novec,kernel=ijk,dtype=f,n=1536,T=0]]
+[f] n=1536 ikj: 14.085 GFLOPS, 0.1420 ns/iter, IQR 0.03%, rel_to_best=1.000   [src: sweep_summary.csv[build=novec,kernel=ikj,dtype=f,n=1536,T=0]]
+[f] n=1536 jik: 2.641 GFLOPS, 0.7572 ns/iter, IQR 0.32%, rel_to_best=0.188   [src: sweep_summary.csv[build=novec,kernel=jik,dtype=f,n=1536,T=0]]
+[f] n=1536 jki: 0.646 GFLOPS, 3.0970 ns/iter, IQR 0.28%, rel_to_best=0.046   [src: sweep_summary.csv[build=novec,kernel=jki,dtype=f,n=1536,T=0]]
+[f] n=1536 kij: 13.715 GFLOPS, 0.1458 ns/iter, IQR 0.23%, rel_to_best=0.974   [src: sweep_summary.csv[build=novec,kernel=kij,dtype=f,n=1536,T=0]]
+[f] n=1536 kji: 0.674 GFLOPS, 2.9689 ns/iter, IQR 0.07%, rel_to_best=0.048   [src: sweep_summary.csv[build=novec,kernel=kji,dtype=f,n=1536,T=0]]
+
+== 2. default vs NOVEC (table2_default_vs_novec.csv): ratio default/novec GFLOPS ==
+[d] ikj n=64: default 16.416 / novec 14.015 = 1.17x   [src: sweep_summary.csv build=default|novec,kernel=ikj,dtype=d,n=64,T=0]
+[d] ikj n=96: default 22.459 / novec 14.107 = 1.59x   [src: sweep_summary.csv build=default|novec,kernel=ikj,dtype=d,n=96,T=0]
+[d] ikj n=128: default 20.575 / novec 14.285 = 1.44x   [src: sweep_summary.csv build=default|novec,kernel=ikj,dtype=d,n=128,T=0]
+[d] ikj n=192: default 16.482 / novec 14.449 = 1.14x   [src: sweep_summary.csv build=default|novec,kernel=ikj,dtype=d,n=192,T=0]
+[d] ikj n=256: default 16.402 / novec 12.594 = 1.30x   [src: sweep_summary.csv build=default|novec,kernel=ikj,dtype=d,n=256,T=0]
+[d] ikj n=384: default 16.302 / novec 12.753 = 1.28x   [src: sweep_summary.csv build=default|novec,kernel=ikj,dtype=d,n=384,T=0]
+[d] ikj n=512: default 16.566 / novec 13.043 = 1.27x   [src: sweep_summary.csv build=default|novec,kernel=ikj,dtype=d,n=512,T=0]
+[d] ikj n=768: default 16.377 / novec 13.537 = 1.21x   [src: sweep_summary.csv build=default|novec,kernel=ikj,dtype=d,n=768,T=0]
+[d] ikj n=1000: default 16.274 / novec 13.814 = 1.18x   [src: sweep_summary.csv build=default|novec,kernel=ikj,dtype=d,n=1000,T=0]
+[d] ikj n=1024: default 16.481 / novec 13.817 = 1.19x   [src: sweep_summary.csv build=default|novec,kernel=ikj,dtype=d,n=1024,T=0]
+[d] ikj n=1536: default 16.245 / novec 13.934 = 1.17x   [src: sweep_summary.csv build=default|novec,kernel=ikj,dtype=d,n=1536,T=0]
+[d] ikj n=2000: default 16.261 / novec 14.072 = 1.16x   [src: sweep_summary.csv build=default|novec,kernel=ikj,dtype=d,n=2000,T=0]
+[d] ikj n=2048: default 16.398 / novec 14.167 = 1.16x   [src: sweep_summary.csv build=default|novec,kernel=ikj,dtype=d,n=2048,T=0]
+[d] ikj n=3000: default 16.122 / novec 14.272 = 1.13x   [src: sweep_summary.csv build=default|novec,kernel=ikj,dtype=d,n=3000,T=0]
+[d] ikj n=3072: default 16.157 / novec 14.133 = 1.14x   [src: sweep_summary.csv build=default|novec,kernel=ikj,dtype=d,n=3072,T=0]
+[d] ikj n=4096: default 16.207 / novec 14.278 = 1.14x   [src: sweep_summary.csv build=default|novec,kernel=ikj,dtype=d,n=4096,T=0]
+[d] ijk n=64: default 5.749 / novec 5.684 = 1.01x   [src: sweep_summary.csv build=default|novec,kernel=ijk,dtype=d,n=64,T=0]
+[d] ijk n=96: default 5.040 / novec 4.992 = 1.01x   [src: sweep_summary.csv build=default|novec,kernel=ijk,dtype=d,n=96,T=0]
+[d] ijk n=128: default 4.194 / novec 3.807 = 1.10x   [src: sweep_summary.csv build=default|novec,kernel=ijk,dtype=d,n=128,T=0]
+[d] ijk n=192: default 3.764 / novec 3.742 = 1.01x   [src: sweep_summary.csv build=default|novec,kernel=ijk,dtype=d,n=192,T=0]
+[d] ijk n=256: default 3.225 / novec 3.255 = 0.99x   [src: sweep_summary.csv build=default|novec,kernel=ijk,dtype=d,n=256,T=0]
+[d] ijk n=384: default 3.146 / novec 3.104 = 1.01x   [src: sweep_summary.csv build=default|novec,kernel=ijk,dtype=d,n=384,T=0]
+[d] ijk n=512: default 2.569 / novec 2.490 = 1.03x   [src: sweep_summary.csv build=default|novec,kernel=ijk,dtype=d,n=512,T=0]
+[d] ijk n=768: default 2.784 / novec 2.775 = 1.00x   [src: sweep_summary.csv build=default|novec,kernel=ijk,dtype=d,n=768,T=0]
+[d] ijk n=1000: default 2.763 / novec 2.863 = 0.96x   [src: sweep_summary.csv build=default|novec,kernel=ijk,dtype=d,n=1000,T=0]
+[d] ijk n=1024: default 2.431 / novec 2.489 = 0.98x   [src: sweep_summary.csv build=default|novec,kernel=ijk,dtype=d,n=1024,T=0]
+[d] ijk n=1536: default 2.263 / novec 2.231 = 1.01x   [src: sweep_summary.csv build=default|novec,kernel=ijk,dtype=d,n=1536,T=0]
+[d] ijk n=2000: default 2.523 / novec 2.479 = 1.02x   [src: sweep_summary.csv build=default|novec,kernel=ijk,dtype=d,n=2000,T=0]
+[d] ijk n=2048: default 0.987 / novec 1.025 = 0.96x   [src: sweep_summary.csv build=default|novec,kernel=ijk,dtype=d,n=2048,T=0]
+[f] ikj n=64: default 30.556 / novec 13.983 = 2.19x   [src: sweep_summary.csv build=default|novec,kernel=ikj,dtype=f,n=64,T=0]
+[f] ikj n=96: default 33.560 / novec 14.287 = 2.35x   [src: sweep_summary.csv build=default|novec,kernel=ikj,dtype=f,n=96,T=0]
+[f] ikj n=128: default 39.274 / novec 14.403 = 2.73x   [src: sweep_summary.csv build=default|novec,kernel=ikj,dtype=f,n=128,T=0]
+[f] ikj n=192: default 31.365 / novec 12.592 = 2.49x   [src: sweep_summary.csv build=default|novec,kernel=ikj,dtype=f,n=192,T=0]
+[f] ikj n=256: default 32.069 / novec 12.567 = 2.55x   [src: sweep_summary.csv build=default|novec,kernel=ikj,dtype=f,n=256,T=0]
+[f] ikj n=384: default 32.796 / novec 12.762 = 2.57x   [src: sweep_summary.csv build=default|novec,kernel=ikj,dtype=f,n=384,T=0]
+[f] ikj n=512: default 32.882 / novec 13.047 = 2.52x   [src: sweep_summary.csv build=default|novec,kernel=ikj,dtype=f,n=512,T=0]
+[f] ikj n=768: default 32.594 / novec 13.549 = 2.41x   [src: sweep_summary.csv build=default|novec,kernel=ikj,dtype=f,n=768,T=0]
+[f] ikj n=1000: default 34.653 / novec 15.028 = 2.31x   [src: sweep_summary.csv build=default|novec,kernel=ikj,dtype=f,n=1000,T=0]
+[f] ikj n=1024: default 32.628 / novec 13.833 = 2.36x   [src: sweep_summary.csv build=default|novec,kernel=ikj,dtype=f,n=1024,T=0]
+[f] ikj n=1536: default 32.708 / novec 14.085 = 2.32x   [src: sweep_summary.csv build=default|novec,kernel=ikj,dtype=f,n=1536,T=0]
+[f] ikj n=2000: default 32.035 / novec 14.253 = 2.25x   [src: sweep_summary.csv build=default|novec,kernel=ikj,dtype=f,n=2000,T=0]
+[f] ikj n=2048: default 32.281 / novec 14.103 = 2.29x   [src: sweep_summary.csv build=default|novec,kernel=ikj,dtype=f,n=2048,T=0]
+[f] ikj n=3000: default 32.240 / novec 14.312 = 2.25x   [src: sweep_summary.csv build=default|novec,kernel=ikj,dtype=f,n=3000,T=0]
+[f] ikj n=3072: default 32.782 / novec 14.313 = 2.29x   [src: sweep_summary.csv build=default|novec,kernel=ikj,dtype=f,n=3072,T=0]
+[f] ikj n=4096: default 32.782 / novec 14.415 = 2.27x   [src: sweep_summary.csv build=default|novec,kernel=ikj,dtype=f,n=4096,T=0]
+[f] ijk n=64: default 3.625 / novec 5.813 = 0.62x   [src: sweep_summary.csv build=default|novec,kernel=ijk,dtype=f,n=64,T=0]
+[f] ijk n=96: default 5.178 / novec 5.037 = 1.03x   [src: sweep_summary.csv build=default|novec,kernel=ijk,dtype=f,n=96,T=0]
+[f] ijk n=128: default 4.320 / novec 4.104 = 1.05x   [src: sweep_summary.csv build=default|novec,kernel=ijk,dtype=f,n=128,T=0]
+[f] ijk n=192: default 3.846 / novec 4.052 = 0.95x   [src: sweep_summary.csv build=default|novec,kernel=ijk,dtype=f,n=192,T=0]
+[f] ijk n=256: default 3.343 / novec 3.292 = 1.02x   [src: sweep_summary.csv build=default|novec,kernel=ijk,dtype=f,n=256,T=0]
+[f] ijk n=384: default 3.310 / novec 3.170 = 1.04x   [src: sweep_summary.csv build=default|novec,kernel=ijk,dtype=f,n=384,T=0]
+[f] ijk n=512: default 2.939 / novec 2.920 = 1.01x   [src: sweep_summary.csv build=default|novec,kernel=ijk,dtype=f,n=512,T=0]
+[f] ijk n=768: default 2.915 / novec 2.800 = 1.04x   [src: sweep_summary.csv build=default|novec,kernel=ijk,dtype=f,n=768,T=0]
+[f] ijk n=1000: default 2.876 / novec 2.865 = 1.00x   [src: sweep_summary.csv build=default|novec,kernel=ijk,dtype=f,n=1000,T=0]
+[f] ijk n=1024: default 2.474 / novec 2.430 = 1.02x   [src: sweep_summary.csv build=default|novec,kernel=ijk,dtype=f,n=1024,T=0]
+[f] ijk n=1536: default 2.611 / novec 2.657 = 0.98x   [src: sweep_summary.csv build=default|novec,kernel=ijk,dtype=f,n=1536,T=0]
+[f] ijk n=2000: default 2.632 / novec 2.681 = 0.98x   [src: sweep_summary.csv build=default|novec,kernel=ijk,dtype=f,n=2000,T=0]
+[f] ijk n=2048: default 1.683 / novec 1.644 = 1.02x   [src: sweep_summary.csv build=default|novec,kernel=ijk,dtype=f,n=2048,T=0]
+
+== 4. empirical best T (table4_best_T.csv) ==
+[d] n=64: best T=64 (21.307 GFLOPS, IQR 0.48%), T coverage 9/9, ties=none, edge=hi   [src: sweep_summary.csv[build=default,kernel=tiled,dtype=d,n=64,T=64]]
+[d] n=96: best T=96 (22.701 GFLOPS, IQR 0.34%), T coverage 12/12, ties=none, edge=hi   [src: sweep_summary.csv[build=default,kernel=tiled,dtype=d,n=96,T=96]]
+[d] n=128: best T=128 (20.570 GFLOPS, IQR 0.20%), T coverage 14/14, ties=none, edge=hi   [src: sweep_summary.csv[build=default,kernel=tiled,dtype=d,n=128,T=128]]
+[d] n=192: best T=96 (22.336 GFLOPS, IQR 0.04%), T coverage 16/16, ties=none   [src: sweep_summary.csv[build=default,kernel=tiled,dtype=d,n=192,T=96]]
+[d] n=256: best T=256 (16.278 GFLOPS, IQR 0.80%), T coverage 17/17, ties=none, edge=hi   [src: sweep_summary.csv[build=default,kernel=tiled,dtype=d,n=256,T=256]]
+[d] n=384: best T=96 (22.371 GFLOPS, IQR 0.18%), T coverage 18/18, ties=none   [src: sweep_summary.csv[build=default,kernel=tiled,dtype=d,n=384,T=96]]
+[d] n=512: best T=512 (16.381 GFLOPS, IQR 0.34%), T coverage 19/19, ties=none, edge=hi   [src: sweep_summary.csv[build=default,kernel=tiled,dtype=d,n=512,T=512]]
+[d] n=768: best T=64 (17.303 GFLOPS, IQR 0.26%), T coverage 20/20, ties=[56]   [src: sweep_summary.csv[build=default,kernel=tiled,dtype=d,n=768,T=64]]
+[d] n=1000: best T=112 (23.400 GFLOPS, IQR 1.00%), T coverage 21/21, ties=none   [src: sweep_summary.csv[build=default,kernel=tiled,dtype=d,n=1000,T=112]]
+[d] n=1024: best T=768 (14.838 GFLOPS, IQR 0.77%), T coverage 21/21, ties=none, edge=hi   [src: sweep_summary.csv[build=default,kernel=tiled,dtype=d,n=1024,T=768]]
+[d] n=1536: best T=768 (15.390 GFLOPS, IQR 0.19%), T coverage 22/22, ties=none   [src: sweep_summary.csv[build=default,kernel=tiled,dtype=d,n=1536,T=768]]
+[d] n=2000: best T=96 (20.906 GFLOPS, IQR 0.29%), T coverage 22/22, ties=none   [src: sweep_summary.csv[build=default,kernel=tiled,dtype=d,n=2000,T=96]]
+[d] n=2048: best T=1024 (15.400 GFLOPS, IQR 0.23%), T coverage 22/22, ties=none, edge=hi   [src: sweep_summary.csv[build=default,kernel=tiled,dtype=d,n=2048,T=1024]]
+[d] n=3000: best T=112 (20.567 GFLOPS, IQR 0.05%), T coverage 22/22, ties=none   [src: sweep_summary.csv[build=default,kernel=tiled,dtype=d,n=3000,T=112]]
+[d] n=3072: best T=1024 (14.962 GFLOPS, IQR 0.06%), T coverage 22/22, ties=none, edge=hi   [src: sweep_summary.csv[build=default,kernel=tiled,dtype=d,n=3072,T=1024]]
+[d] n=4096: best T=512 (13.498 GFLOPS, IQR 0.26%), T coverage 22/22, ties=none   [src: sweep_summary.csv[build=default,kernel=tiled,dtype=d,n=4096,T=512]]
+[f] n=64: best T=64 (16.717 GFLOPS, IQR 0.48%), T coverage 9/9, ties=none, edge=hi   [src: sweep_summary.csv[build=default,kernel=tiled,dtype=f,n=64,T=64]]
+[f] n=96: best T=96 (30.729 GFLOPS, IQR 0.67%), T coverage 12/12, ties=none, edge=hi   [src: sweep_summary.csv[build=default,kernel=tiled,dtype=f,n=96,T=96]]
+[f] n=128: best T=128 (39.367 GFLOPS, IQR 0.04%), T coverage 14/14, ties=none, edge=hi   [src: sweep_summary.csv[build=default,kernel=tiled,dtype=f,n=128,T=128]]
+[f] n=192: best T=128 (35.717 GFLOPS, IQR 0.43%), T coverage 16/16, ties=none   [src: sweep_summary.csv[build=default,kernel=tiled,dtype=f,n=192,T=128]]
+[f] n=256: best T=128 (35.374 GFLOPS, IQR 0.13%), T coverage 17/17, ties=none   [src: sweep_summary.csv[build=default,kernel=tiled,dtype=f,n=256,T=128]]
+[f] n=384: best T=128 (38.971 GFLOPS, IQR 0.06%), T coverage 18/18, ties=none   [src: sweep_summary.csv[build=default,kernel=tiled,dtype=f,n=384,T=128]]
+[f] n=512: best T=512 (32.800 GFLOPS, IQR 0.12%), T coverage 19/19, ties=none, edge=hi   [src: sweep_summary.csv[build=default,kernel=tiled,dtype=f,n=512,T=512]]
+[f] n=768: best T=128 (35.357 GFLOPS, IQR 0.24%), T coverage 20/20, ties=none   [src: sweep_summary.csv[build=default,kernel=tiled,dtype=f,n=768,T=128]]
+[f] n=1000: best T=128 (32.396 GFLOPS, IQR 0.26%), T coverage 21/21, ties=none   [src: sweep_summary.csv[build=default,kernel=tiled,dtype=f,n=1000,T=128]]
+[f] n=1024: best T=768 (29.658 GFLOPS, IQR 0.24%), T coverage 21/21, ties=none, edge=hi   [src: sweep_summary.csv[build=default,kernel=tiled,dtype=f,n=1024,T=768]]
+[f] n=1536: best T=768 (29.107 GFLOPS, IQR 0.89%), T coverage 22/22, ties=none   [src: sweep_summary.csv[build=default,kernel=tiled,dtype=f,n=1536,T=768]]
+[f] n=2000: best T=160 (40.736 GFLOPS, IQR 0.23%), T coverage 22/22, ties=none   [src: sweep_summary.csv[build=default,kernel=tiled,dtype=f,n=2000,T=160]]
+[f] n=2048: best T=1024 (29.028 GFLOPS, IQR 0.13%), T coverage 22/22, ties=none, edge=hi   [src: sweep_summary.csv[build=default,kernel=tiled,dtype=f,n=2048,T=1024]]
+[f] n=3000: best T=160 (40.576 GFLOPS, IQR 0.18%), T coverage 22/22, ties=none   [src: sweep_summary.csv[build=default,kernel=tiled,dtype=f,n=3000,T=160]]
+[f] n=3072: best T=1024 (28.739 GFLOPS, IQR 0.30%), T coverage 22/22, ties=none, edge=hi   [src: sweep_summary.csv[build=default,kernel=tiled,dtype=f,n=3072,T=1024]]
+[f] n=4096: best T=512 (26.250 GFLOPS, IQR 0.14%), T coverage 22/22, ties=none   [src: sweep_summary.csv[build=default,kernel=tiled,dtype=f,n=4096,T=512]]
+
+== 5. prediction vs empirical (table5_*.csv); feasible rows ==
+[d] n=64 W3: T_pred=64.0 T_best=64 abs_err=0.0 rel_err=+0.000 T_used=64.0 gap=0.00% in_tie_set=True   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=d,n=64,T in {64,64.0}]
+[d] n=64 Wb: T_pred=64.0 T_best=64 abs_err=0.0 rel_err=+0.000 T_used=64.0 gap=0.00% in_tie_set=True   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=d,n=64,T in {64,64.0}]
+[d] n=64 sens_W3_conf_w4: T_pred=64.0 T_best=64 abs_err=0.0 rel_err=+0.000 T_used=64.0 gap=0.00% in_tie_set=True   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=d,n=64,T in {64,64.0}]
+[d] n=96 W3: T_pred=64.0 T_best=96 abs_err=32.0 rel_err=-0.333 T_used=64.0 gap=22.79% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=d,n=96,T in {96,64.0}]
+[d] n=96 Wb: T_pred=96.0 T_best=96 abs_err=0.0 rel_err=+0.000 T_used=96.0 gap=0.00% in_tie_set=True   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=d,n=96,T in {96,96.0}]
+[d] n=96 sens_W3_conf_w4: T_pred=40.0 T_best=96 abs_err=56.0 rel_err=-0.583 T_used=40.0 gap=39.24% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=d,n=96,T in {96,40.0}]
+[d] n=128 W3: T_pred=32.0 T_best=128 abs_err=96.0 rel_err=-0.750 T_used=32.0 gap=28.28% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=d,n=128,T in {128,32.0}]
+[d] n=128 Wb: T_pred=96.0 T_best=128 abs_err=32.0 rel_err=-0.250 T_used=96.0 gap=4.19% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=d,n=128,T in {128,96.0}]
+[d] n=128 sens_W3_conf_w4: T_pred=32.0 T_best=128 abs_err=96.0 rel_err=-0.750 T_used=32.0 gap=28.28% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=d,n=128,T in {128,32.0}]
+[d] n=192 W3: T_pred=64.0 T_best=96 abs_err=32.0 rel_err=-0.333 T_used=64.0 gap=13.27% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=d,n=192,T in {96,64.0}]
+[d] n=192 Wb: T_pred=96.0 T_best=96 abs_err=0.0 rel_err=+0.000 T_used=96.0 gap=0.00% in_tie_set=True   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=d,n=192,T in {96,96.0}]
+[d] n=192 sens_W3_conf_w4: T_pred=64.0 T_best=96 abs_err=32.0 rel_err=-0.333 T_used=64.0 gap=13.27% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=d,n=192,T in {96,64.0}]
+[d] n=256 W3: T_pred=16.0 T_best=256 abs_err=240.0 rel_err=-0.938 T_used=16.0 gap=37.73% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=d,n=256,T in {256,16.0}]
+[d] n=256 Wb: T_pred=48.0 T_best=256 abs_err=208.0 rel_err=-0.812 T_used=48.0 gap=14.47% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=d,n=256,T in {256,48.0}]
+[d] n=256 sens_W3_conf_w4: T_pred=16.0 T_best=256 abs_err=240.0 rel_err=-0.938 T_used=16.0 gap=37.73% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=d,n=256,T in {256,16.0}]
+[d] n=384 W3: T_pred=32.0 T_best=96 abs_err=64.0 rel_err=-0.667 T_used=32.0 gap=33.89% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=d,n=384,T in {96,32.0}]
+[d] n=384 Wb: T_pred=96.0 T_best=96 abs_err=0.0 rel_err=+0.000 T_used=96.0 gap=0.00% in_tie_set=True   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=d,n=384,T in {96,96.0}]
+[d] n=384 sens_W3_conf_w4: T_pred=32.0 T_best=96 abs_err=64.0 rel_err=-0.667 T_used=32.0 gap=33.89% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=d,n=384,T in {96,32.0}]
+[d] n=512 Wb: T_pred=24.0 T_best=512 abs_err=488.0 rel_err=-0.953 T_used=24.0 gap=31.62% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=d,n=512,T in {512,24.0}]
+[d] n=768 W3: T_pred=16.0 T_best=64 abs_err=48.0 rel_err=-0.750 T_used=16.0 gap=42.51% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=d,n=768,T in {64,16.0}]
+[d] n=768 Wb: T_pred=48.0 T_best=64 abs_err=16.0 rel_err=-0.250 T_used=48.0 gap=15.70% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=d,n=768,T in {64,48.0}]
+[d] n=768 sens_W3_conf_w4: T_pred=16.0 T_best=64 abs_err=48.0 rel_err=-0.750 T_used=16.0 gap=42.51% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=d,n=768,T in {64,16.0}]
+[d] n=1000 W3: T_pred=40.0 T_best=112 abs_err=72.0 rel_err=-0.643 T_used=40.0 gap=31.94% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=d,n=1000,T in {112,40.0}]
+[d] n=1000 Wb: T_pred=80.0 T_best=112 abs_err=32.0 rel_err=-0.286 T_used=80.0 gap=9.76% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=d,n=1000,T in {112,80.0}]
+[d] n=1000 sens_W3_conf_w4: T_pred=40.0 T_best=112 abs_err=72.0 rel_err=-0.643 T_used=40.0 gap=31.94% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=d,n=1000,T in {112,40.0}]
+[d] n=1024 Wb: T_pred=8.0 T_best=768 abs_err=760.0 rel_err=-0.990 T_used=8.0 gap=58.59% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=d,n=1024,T in {768,8.0}]
+[d] n=1536 Wb: T_pred=24.0 T_best=768 abs_err=744.0 rel_err=-0.969 T_used=24.0 gap=24.41% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=d,n=1536,T in {768,24.0}]
+[d] n=2000 W3: T_pred=40.0 T_best=96 abs_err=56.0 rel_err=-0.583 T_used=40.0 gap=29.89% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=d,n=2000,T in {96,40.0}]
+[d] n=2000 Wb: T_pred=96.0 T_best=96 abs_err=0.0 rel_err=+0.000 T_used=96.0 gap=0.00% in_tie_set=True   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=d,n=2000,T in {96,96.0}]
+[d] n=2000 sens_W3_conf_w4: T_pred=40.0 T_best=96 abs_err=56.0 rel_err=-0.583 T_used=40.0 gap=29.89% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=d,n=2000,T in {96,40.0}]
+[d] n=2048 Wb: T_pred=8.0 T_best=1024 abs_err=1016.0 rel_err=-0.992 T_used=8.0 gap=76.63% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=d,n=2048,T in {1024,8.0}]
+[d] n=3000 W3: T_pred=40.0 T_best=112 abs_err=72.0 rel_err=-0.643 T_used=40.0 gap=31.52% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=d,n=3000,T in {112,40.0}]
+[d] n=3000 Wb: T_pred=96.0 T_best=112 abs_err=16.0 rel_err=-0.143 T_used=96.0 gap=2.24% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=d,n=3000,T in {112,96.0}]
+[d] n=3000 sens_W3_conf_w4: T_pred=48.0 T_best=112 abs_err=64.0 rel_err=-0.571 T_used=48.0 gap=35.93% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=d,n=3000,T in {112,48.0}]
+[d] n=3072 Wb: T_pred=8.0 T_best=1024 abs_err=1016.0 rel_err=-0.992 T_used=8.0 gap=63.27% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=d,n=3072,T in {1024,8.0}]
+[d] n=4096 Wb: T_pred=8.0 T_best=512 abs_err=504.0 rel_err=-0.984 T_used=8.0 gap=77.95% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=d,n=4096,T in {512,8.0}]
+[f] n=64 W3: T_pred=64.0 T_best=64 abs_err=0.0 rel_err=+0.000 T_used=64.0 gap=0.00% in_tie_set=True   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=f,n=64,T in {64,64.0}]
+[f] n=64 Wb: T_pred=64.0 T_best=64 abs_err=0.0 rel_err=+0.000 T_used=64.0 gap=0.00% in_tie_set=True   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=f,n=64,T in {64,64.0}]
+[f] n=64 sens_W3_conf_w4: T_pred=64.0 T_best=64 abs_err=0.0 rel_err=+0.000 T_used=64.0 gap=0.00% in_tie_set=True   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=f,n=64,T in {64,64.0}]
+[f] n=96 W3: T_pred=80.0 T_best=96 abs_err=16.0 rel_err=-0.167 T_used=80.0 gap=27.01% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=f,n=96,T in {96,80.0}]
+[f] n=96 Wb: T_pred=96.0 T_best=96 abs_err=0.0 rel_err=+0.000 T_used=96.0 gap=0.00% in_tie_set=True   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=f,n=96,T in {96,96.0}]
+[f] n=96 sens_W3_conf_w4: T_pred=80.0 T_best=96 abs_err=16.0 rel_err=-0.167 T_used=80.0 gap=27.01% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=f,n=96,T in {96,80.0}]
+[f] n=128 W3: T_pred=64.0 T_best=128 abs_err=64.0 rel_err=-0.500 T_used=64.0 gap=23.32% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=f,n=128,T in {128,64.0}]
+[f] n=128 Wb: T_pred=128.0 T_best=128 abs_err=0.0 rel_err=+0.000 T_used=128.0 gap=0.00% in_tie_set=True   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=f,n=128,T in {128,128.0}]
+[f] n=128 sens_W3_conf_w4: T_pred=64.0 T_best=128 abs_err=64.0 rel_err=-0.500 T_used=64.0 gap=23.32% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=f,n=128,T in {128,64.0}]
+[f] n=192 W3: T_pred=64.0 T_best=128 abs_err=64.0 rel_err=-0.500 T_used=64.0 gap=16.73% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=f,n=192,T in {128,64.0}]
+[f] n=192 Wb: T_pred=128.0 T_best=128 abs_err=0.0 rel_err=+0.000 T_used=128.0 gap=0.00% in_tie_set=True   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=f,n=192,T in {128,128.0}]
+[f] n=192 sens_W3_conf_w4: T_pred=64.0 T_best=128 abs_err=64.0 rel_err=-0.500 T_used=64.0 gap=16.73% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=f,n=192,T in {128,64.0}]
+[f] n=256 W3: T_pred=32.0 T_best=128 abs_err=96.0 rel_err=-0.750 T_used=32.0 gap=45.77% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=f,n=256,T in {128,32.0}]
+[f] n=256 Wb: T_pred=96.0 T_best=128 abs_err=32.0 rel_err=-0.250 T_used=96.0 gap=15.98% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=f,n=256,T in {128,96.0}]
+[f] n=256 sens_W3_conf_w4: T_pred=32.0 T_best=128 abs_err=96.0 rel_err=-0.750 T_used=32.0 gap=45.77% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=f,n=256,T in {128,32.0}]
+[f] n=384 W3: T_pred=64.0 T_best=128 abs_err=64.0 rel_err=-0.500 T_used=64.0 gap=23.52% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=f,n=384,T in {128,64.0}]
+[f] n=384 Wb: T_pred=128.0 T_best=128 abs_err=0.0 rel_err=+0.000 T_used=128.0 gap=0.00% in_tie_set=True   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=f,n=384,T in {128,128.0}]
+[f] n=384 sens_W3_conf_w4: T_pred=64.0 T_best=128 abs_err=64.0 rel_err=-0.500 T_used=64.0 gap=23.52% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=f,n=384,T in {128,64.0}]
+[f] n=512 Wb: T_pred=48.0 T_best=512 abs_err=464.0 rel_err=-0.906 T_used=48.0 gap=32.21% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=f,n=512,T in {512,48.0}]
+[f] n=768 W3: T_pred=32.0 T_best=128 abs_err=96.0 rel_err=-0.750 T_used=32.0 gap=48.73% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=f,n=768,T in {128,32.0}]
+[f] n=768 Wb: T_pred=96.0 T_best=128 abs_err=32.0 rel_err=-0.250 T_used=96.0 gap=18.16% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=f,n=768,T in {128,96.0}]
+[f] n=768 sens_W3_conf_w4: T_pred=32.0 T_best=128 abs_err=96.0 rel_err=-0.750 T_used=32.0 gap=48.73% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=f,n=768,T in {128,32.0}]
+[f] n=1000 W3: T_pred=72.0 T_best=128 abs_err=56.0 rel_err=-0.438 T_used=72.0 gap=16.89% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=f,n=1000,T in {128,72.0}]
+[f] n=1000 Wb: T_pred=128.0 T_best=128 abs_err=0.0 rel_err=+0.000 T_used=128.0 gap=0.00% in_tie_set=True   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=f,n=1000,T in {128,128.0}]
+[f] n=1000 sens_W3_conf_w4: T_pred=40.0 T_best=128 abs_err=88.0 rel_err=-0.688 T_used=40.0 gap=36.45% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=f,n=1000,T in {128,40.0}]
+[f] n=1024 Wb: T_pred=8.0 T_best=768 abs_err=760.0 rel_err=-0.990 T_used=8.0 gap=71.42% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=f,n=1024,T in {768,8.0}]
+[f] n=1536 Wb: T_pred=48.0 T_best=768 abs_err=720.0 rel_err=-0.938 T_used=48.0 gap=15.75% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=f,n=1536,T in {768,48.0}]
+[f] n=2000 W3: T_pred=80.0 T_best=160 abs_err=80.0 rel_err=-0.500 T_used=80.0 gap=27.62% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=f,n=2000,T in {160,80.0}]
+[f] n=2000 Wb: T_pred=128.0 T_best=160 abs_err=32.0 rel_err=-0.200 T_used=128.0 gap=6.88% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=f,n=2000,T in {160,128.0}]
+[f] n=2000 sens_W3_conf_w4: T_pred=64.0 T_best=160 abs_err=96.0 rel_err=-0.600 T_used=64.0 gap=29.61% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=f,n=2000,T in {160,64.0}]
+[f] n=2048 Wb: T_pred=8.0 T_best=1024 abs_err=1016.0 rel_err=-0.992 T_used=8.0 gap=79.36% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=f,n=2048,T in {1024,8.0}]
+[f] n=3000 W3: T_pred=56.0 T_best=160 abs_err=104.0 rel_err=-0.650 T_used=56.0 gap=39.39% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=f,n=3000,T in {160,56.0}]
+[f] n=3000 Wb: T_pred=128.0 T_best=160 abs_err=32.0 rel_err=-0.200 T_used=128.0 gap=9.09% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=f,n=3000,T in {160,128.0}]
+[f] n=3000 sens_W3_conf_w4: T_pred=64.0 T_best=160 abs_err=96.0 rel_err=-0.600 T_used=64.0 gap=32.50% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=f,n=3000,T in {160,64.0}]
+[f] n=3072 Wb: T_pred=8.0 T_best=1024 abs_err=1016.0 rel_err=-0.992 T_used=8.0 gap=75.16% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=f,n=3072,T in {1024,8.0}]
+[f] n=4096 Wb: T_pred=8.0 T_best=512 abs_err=504.0 rel_err=-0.984 T_used=8.0 gap=85.86% in_tie_set=False   [src: model/predictions_frozen_v1.csv + sweep_summary.csv tiled/default dtype=f,n=4096,T in {512,8.0}]
+infeasible predictions (reported separately, table5b_infeasible_predictions.csv):
+[d] n=512 W3: INFEASIBLE (no grid T satisfies constraints); empirical best T=512 (tie set 512)   [src: model/predictions_frozen_v1.csv]
+[d] n=512 sens_W3_conf_w4: INFEASIBLE (no grid T satisfies constraints); empirical best T=512 (tie set 512)   [src: model/predictions_frozen_v1.csv]
+[d] n=1024 W3: INFEASIBLE (no grid T satisfies constraints); empirical best T=768 (tie set 768)   [src: model/predictions_frozen_v1.csv]
+[d] n=1024 sens_W3_conf_w4: INFEASIBLE (no grid T satisfies constraints); empirical best T=768 (tie set 768)   [src: model/predictions_frozen_v1.csv]
+[d] n=1536 W3: INFEASIBLE (no grid T satisfies constraints); empirical best T=768 (tie set 768)   [src: model/predictions_frozen_v1.csv]
+[d] n=1536 sens_W3_conf_w4: INFEASIBLE (no grid T satisfies constraints); empirical best T=768 (tie set 768)   [src: model/predictions_frozen_v1.csv]
+[d] n=2048 W3: INFEASIBLE (no grid T satisfies constraints); empirical best T=1024 (tie set 1024)   [src: model/predictions_frozen_v1.csv]
+[d] n=2048 sens_W3_conf_w4: INFEASIBLE (no grid T satisfies constraints); empirical best T=1024 (tie set 1024)   [src: model/predictions_frozen_v1.csv]
+[d] n=3072 W3: INFEASIBLE (no grid T satisfies constraints); empirical best T=1024 (tie set 1024)   [src: model/predictions_frozen_v1.csv]
+[d] n=3072 sens_W3_conf_w4: INFEASIBLE (no grid T satisfies constraints); empirical best T=1024 (tie set 1024)   [src: model/predictions_frozen_v1.csv]
+[d] n=4096 W3: INFEASIBLE (no grid T satisfies constraints); empirical best T=512 (tie set 512)   [src: model/predictions_frozen_v1.csv]
+[d] n=4096 sens_W3_conf_w4: INFEASIBLE (no grid T satisfies constraints); empirical best T=512 (tie set 512)   [src: model/predictions_frozen_v1.csv]
+[f] n=512 W3: INFEASIBLE (no grid T satisfies constraints); empirical best T=512 (tie set 512)   [src: model/predictions_frozen_v1.csv]
+[f] n=512 sens_W3_conf_w4: INFEASIBLE (no grid T satisfies constraints); empirical best T=512 (tie set 512)   [src: model/predictions_frozen_v1.csv]
+[f] n=1024 W3: INFEASIBLE (no grid T satisfies constraints); empirical best T=768 (tie set 768)   [src: model/predictions_frozen_v1.csv]
+[f] n=1024 sens_W3_conf_w4: INFEASIBLE (no grid T satisfies constraints); empirical best T=768 (tie set 768)   [src: model/predictions_frozen_v1.csv]
+[f] n=1536 W3: INFEASIBLE (no grid T satisfies constraints); empirical best T=768 (tie set 768)   [src: model/predictions_frozen_v1.csv]
+[f] n=1536 sens_W3_conf_w4: INFEASIBLE (no grid T satisfies constraints); empirical best T=768 (tie set 768)   [src: model/predictions_frozen_v1.csv]
+[f] n=2048 W3: INFEASIBLE (no grid T satisfies constraints); empirical best T=1024 (tie set 1024)   [src: model/predictions_frozen_v1.csv]
+[f] n=2048 sens_W3_conf_w4: INFEASIBLE (no grid T satisfies constraints); empirical best T=1024 (tie set 1024)   [src: model/predictions_frozen_v1.csv]
+[f] n=3072 W3: INFEASIBLE (no grid T satisfies constraints); empirical best T=1024 (tie set 1024)   [src: model/predictions_frozen_v1.csv]
+[f] n=3072 sens_W3_conf_w4: INFEASIBLE (no grid T satisfies constraints); empirical best T=1024 (tie set 1024)   [src: model/predictions_frozen_v1.csv]
+[f] n=4096 W3: INFEASIBLE (no grid T satisfies constraints); empirical best T=512 (tie set 512)   [src: model/predictions_frozen_v1.csv]
+[f] n=4096 sens_W3_conf_w4: INFEASIBLE (no grid T satisfies constraints); empirical best T=512 (tie set 512)   [src: model/predictions_frozen_v1.csv]
+aggregates (table5c_pred_vs_empirical_aggregate.csv):
+W3 | complete-coverage rows only | dtype=d: feasible=10 infeasible=6 exact_T=1 in_tie_set=1 median|rel_err|=0.643 median_gap=0.307 mean_gap=0.272 max_gap=0.425   [src: table5_pred_vs_empirical.csv <- model/predictions_frozen_v1.csv, results/raw/sweep_20261210_221724/sweep_summary.csv]
+W3 | complete-coverage rows only | dtype=f: feasible=10 infeasible=6 exact_T=1 in_tie_set=1 median|rel_err|=0.500 median_gap=0.253 mean_gap=0.269 max_gap=0.487   [src: table5_pred_vs_empirical.csv <- model/predictions_frozen_v1.csv, results/raw/sweep_20261210_221724/sweep_summary.csv]
+W3 | complete-coverage rows only | dtype=both: feasible=20 infeasible=12 exact_T=2 in_tie_set=2 median|rel_err|=0.542 median_gap=0.280 mean_gap=0.270 max_gap=0.487   [src: table5_pred_vs_empirical.csv <- model/predictions_frozen_v1.csv, results/raw/sweep_20261210_221724/sweep_summary.csv]
+W3 | all rows (incl. incomplete T coverage) | dtype=d: feasible=10 infeasible=6 exact_T=1 in_tie_set=1 median|rel_err|=0.643 median_gap=0.307 mean_gap=0.272 max_gap=0.425   [src: table5_pred_vs_empirical.csv <- model/predictions_frozen_v1.csv, results/raw/sweep_20261210_221724/sweep_summary.csv]
+W3 | all rows (incl. incomplete T coverage) | dtype=f: feasible=10 infeasible=6 exact_T=1 in_tie_set=1 median|rel_err|=0.500 median_gap=0.253 mean_gap=0.269 max_gap=0.487   [src: table5_pred_vs_empirical.csv <- model/predictions_frozen_v1.csv, results/raw/sweep_20261210_221724/sweep_summary.csv]
+W3 | all rows (incl. incomplete T coverage) | dtype=both: feasible=20 infeasible=12 exact_T=2 in_tie_set=2 median|rel_err|=0.542 median_gap=0.280 mean_gap=0.270 max_gap=0.487   [src: table5_pred_vs_empirical.csv <- model/predictions_frozen_v1.csv, results/raw/sweep_20261210_221724/sweep_summary.csv]
+Wb | complete-coverage rows only | dtype=d: feasible=16 infeasible=0 exact_T=5 in_tie_set=5 median|rel_err|=0.268 median_gap=0.121 mean_gap=0.237 max_gap=0.780   [src: table5_pred_vs_empirical.csv <- model/predictions_frozen_v1.csv, results/raw/sweep_20261210_221724/sweep_summary.csv]
+Wb | complete-coverage rows only | dtype=f: feasible=16 infeasible=0 exact_T=6 in_tie_set=6 median|rel_err|=0.225 median_gap=0.124 mean_gap=0.256 max_gap=0.859   [src: table5_pred_vs_empirical.csv <- model/predictions_frozen_v1.csv, results/raw/sweep_20261210_221724/sweep_summary.csv]
+Wb | complete-coverage rows only | dtype=both: feasible=32 infeasible=0 exact_T=11 in_tie_set=11 median|rel_err|=0.250 median_gap=0.121 mean_gap=0.246 max_gap=0.859   [src: table5_pred_vs_empirical.csv <- model/predictions_frozen_v1.csv, results/raw/sweep_20261210_221724/sweep_summary.csv]
+Wb | all rows (incl. incomplete T coverage) | dtype=d: feasible=16 infeasible=0 exact_T=5 in_tie_set=5 median|rel_err|=0.268 median_gap=0.121 mean_gap=0.237 max_gap=0.780   [src: table5_pred_vs_empirical.csv <- model/predictions_frozen_v1.csv, results/raw/sweep_20261210_221724/sweep_summary.csv]
+Wb | all rows (incl. incomplete T coverage) | dtype=f: feasible=16 infeasible=0 exact_T=6 in_tie_set=6 median|rel_err|=0.225 median_gap=0.124 mean_gap=0.256 max_gap=0.859   [src: table5_pred_vs_empirical.csv <- model/predictions_frozen_v1.csv, results/raw/sweep_20261210_221724/sweep_summary.csv]
+Wb | all rows (incl. incomplete T coverage) | dtype=both: feasible=32 infeasible=0 exact_T=11 in_tie_set=11 median|rel_err|=0.250 median_gap=0.121 mean_gap=0.246 max_gap=0.859   [src: table5_pred_vs_empirical.csv <- model/predictions_frozen_v1.csv, results/raw/sweep_20261210_221724/sweep_summary.csv]
+sens_W3_conf_w4 | complete-coverage rows only | dtype=d: feasible=10 infeasible=6 exact_T=1 in_tie_set=1 median|rel_err|=0.613 median_gap=0.329 mean_gap=0.293 max_gap=0.425   [src: table5_pred_vs_empirical.csv <- model/predictions_frozen_v1.csv, results/raw/sweep_20261210_221724/sweep_summary.csv]
+sens_W3_conf_w4 | complete-coverage rows only | dtype=f: feasible=10 infeasible=6 exact_T=1 in_tie_set=1 median|rel_err|=0.550 median_gap=0.283 mean_gap=0.284 max_gap=0.487   [src: table5_pred_vs_empirical.csv <- model/predictions_frozen_v1.csv, results/raw/sweep_20261210_221724/sweep_summary.csv]
+sens_W3_conf_w4 | complete-coverage rows only | dtype=both: feasible=20 infeasible=12 exact_T=2 in_tie_set=2 median|rel_err|=0.592 median_gap=0.309 mean_gap=0.288 max_gap=0.487   [src: table5_pred_vs_empirical.csv <- model/predictions_frozen_v1.csv, results/raw/sweep_20261210_221724/sweep_summary.csv]
+sens_W3_conf_w4 | all rows (incl. incomplete T coverage) | dtype=d: feasible=10 infeasible=6 exact_T=1 in_tie_set=1 median|rel_err|=0.613 median_gap=0.329 mean_gap=0.293 max_gap=0.425   [src: table5_pred_vs_empirical.csv <- model/predictions_frozen_v1.csv, results/raw/sweep_20261210_221724/sweep_summary.csv]
+sens_W3_conf_w4 | all rows (incl. incomplete T coverage) | dtype=f: feasible=10 infeasible=6 exact_T=1 in_tie_set=1 median|rel_err|=0.550 median_gap=0.283 mean_gap=0.284 max_gap=0.487   [src: table5_pred_vs_empirical.csv <- model/predictions_frozen_v1.csv, results/raw/sweep_20261210_221724/sweep_summary.csv]
+sens_W3_conf_w4 | all rows (incl. incomplete T coverage) | dtype=both: feasible=20 infeasible=12 exact_T=2 in_tie_set=2 median|rel_err|=0.592 median_gap=0.309 mean_gap=0.288 max_gap=0.487   [src: table5_pred_vs_empirical.csv <- model/predictions_frozen_v1.csv, results/raw/sweep_20261210_221724/sweep_summary.csv]
+
+== 6. tiled vs naive vs Accelerate (table6_speedups.csv); L2 flag = 3n^2*s > 16 MiB ==
+[d] n=64: exceeds_L2=False (0.09 MiB) tiled_best=21.307 (T=64) naive_any=16.416 (ikj/default) naive_novec=14.015 (ikj) accel=359.841 tiled/naive_any=1.30x tiled/naive_novec=1.52x accel/tiled=16.89x   [src: sweep_summary.csv]
+[d] n=96: exceeds_L2=False (0.21 MiB) tiled_best=22.701 (T=96) naive_any=22.459 (ikj/default) naive_novec=14.187 (kij) accel=407.150 tiled/naive_any=1.01x tiled/naive_novec=1.60x accel/tiled=17.94x   [src: sweep_summary.csv]
+[d] n=128: exceeds_L2=False (0.38 MiB) tiled_best=20.570 (T=128) naive_any=20.575 (ikj/default) naive_novec=14.285 (ikj) accel=429.656 tiled/naive_any=1.00x tiled/naive_novec=1.44x accel/tiled=20.89x   [src: sweep_summary.csv]
+[d] n=192: exceeds_L2=False (0.84 MiB) tiled_best=22.336 (T=96) naive_any=16.482 (ikj/default) naive_novec=14.449 (ikj) accel=452.811 tiled/naive_any=1.36x tiled/naive_novec=1.55x accel/tiled=20.27x   [src: sweep_summary.csv]
+[d] n=256: exceeds_L2=False (1.50 MiB) tiled_best=16.278 (T=256) naive_any=16.402 (ikj/default) naive_novec=12.594 (ikj) accel=450.534 tiled/naive_any=0.99x tiled/naive_novec=1.29x accel/tiled=27.68x   [src: sweep_summary.csv]
+[d] n=384: exceeds_L2=False (3.38 MiB) tiled_best=22.371 (T=96) naive_any=16.302 (ikj/default) naive_novec=12.753 (ikj) accel=475.844 tiled/naive_any=1.37x tiled/naive_novec=1.75x accel/tiled=21.27x   [src: sweep_summary.csv]
+[d] n=512: exceeds_L2=False (6.00 MiB) tiled_best=16.381 (T=512) naive_any=16.566 (ikj/default) naive_novec=13.043 (ikj) accel=436.742 tiled/naive_any=0.99x tiled/naive_novec=1.26x accel/tiled=26.66x   [src: sweep_summary.csv]
+[d] n=768: exceeds_L2=False (13.50 MiB) tiled_best=17.303 (T=64) naive_any=16.377 (ikj/default) naive_novec=13.537 (ikj) accel=463.081 tiled/naive_any=1.06x tiled/naive_novec=1.28x accel/tiled=26.76x   [src: sweep_summary.csv]
+[d] n=1000: exceeds_L2=True (22.89 MiB) tiled_best=23.400 (T=112) naive_any=16.274 (ikj/default) naive_novec=13.814 (ikj) accel=465.387 tiled/naive_any=1.44x tiled/naive_novec=1.69x accel/tiled=19.89x   [src: sweep_summary.csv]
+[d] n=1024: exceeds_L2=True (24.00 MiB) tiled_best=14.838 (T=768) naive_any=16.481 (ikj/default) naive_novec=13.817 (ikj) accel=418.796 tiled/naive_any=0.90x tiled/naive_novec=1.07x accel/tiled=28.22x   [src: sweep_summary.csv]
+[d] n=1536: exceeds_L2=True (54.00 MiB) tiled_best=15.390 (T=768) naive_any=16.245 (ikj/default) naive_novec=13.934 (ikj) accel=379.272 tiled/naive_any=0.95x tiled/naive_novec=1.10x accel/tiled=24.64x   [src: sweep_summary.csv]
+[d] n=2000: exceeds_L2=True (91.55 MiB) tiled_best=20.906 (T=96) naive_any=16.261 (ikj/default) naive_novec=14.072 (ikj) accel=389.766 tiled/naive_any=1.29x tiled/naive_novec=1.49x accel/tiled=18.64x   [src: sweep_summary.csv]
+[d] n=2048: exceeds_L2=True (96.00 MiB) tiled_best=15.400 (T=1024) naive_any=16.398 (ikj/default) naive_novec=14.167 (ikj) accel=384.362 tiled/naive_any=0.94x tiled/naive_novec=1.09x accel/tiled=24.96x   [src: sweep_summary.csv]
+[d] n=3000: exceeds_L2=True (205.99 MiB) tiled_best=20.567 (T=112) naive_any=16.122 (ikj/default) naive_novec=14.272 (ikj) accel=397.929 tiled/naive_any=1.28x tiled/naive_novec=1.44x accel/tiled=19.35x   [src: sweep_summary.csv]
+[d] n=3072: exceeds_L2=True (216.00 MiB) tiled_best=14.962 (T=1024) naive_any=16.157 (ikj/default) naive_novec=14.133 (ikj) accel=383.072 tiled/naive_any=0.93x tiled/naive_novec=1.06x accel/tiled=25.60x   [src: sweep_summary.csv]
+[d] n=4096: exceeds_L2=True (384.00 MiB) tiled_best=13.498 (T=512) naive_any=16.207 (ikj/default) naive_novec=14.278 (ikj) accel=393.711 tiled/naive_any=0.83x tiled/naive_novec=0.95x accel/tiled=29.17x   [src: sweep_summary.csv]
+[f] n=64: exceeds_L2=False (0.05 MiB) tiled_best=16.717 (T=64) naive_any=30.556 (ikj/default) naive_novec=13.983 (ikj) accel=967.321 tiled/naive_any=0.55x tiled/naive_novec=1.20x accel/tiled=57.86x   [src: sweep_summary.csv]
+[f] n=96: exceeds_L2=False (0.11 MiB) tiled_best=30.729 (T=96) naive_any=33.560 (ikj/default) naive_novec=14.287 (ikj) accel=1269.349 tiled/naive_any=0.92x tiled/naive_novec=2.15x accel/tiled=41.31x   [src: sweep_summary.csv]
+[f] n=128: exceeds_L2=False (0.19 MiB) tiled_best=39.367 (T=128) naive_any=39.274 (ikj/default) naive_novec=14.403 (ikj) accel=1443.822 tiled/naive_any=1.00x tiled/naive_novec=2.73x accel/tiled=36.68x   [src: sweep_summary.csv]
+[f] n=192: exceeds_L2=False (0.42 MiB) tiled_best=35.717 (T=128) naive_any=31.365 (ikj/default) naive_novec=12.592 (ikj) accel=1600.608 tiled/naive_any=1.14x tiled/naive_novec=2.84x accel/tiled=44.81x   [src: sweep_summary.csv]
+[f] n=256: exceeds_L2=False (0.75 MiB) tiled_best=35.374 (T=128) naive_any=32.069 (ikj/default) naive_novec=12.567 (ikj) accel=1688.868 tiled/naive_any=1.10x tiled/naive_novec=2.81x accel/tiled=47.74x   [src: sweep_summary.csv]
+[f] n=384: exceeds_L2=False (1.69 MiB) tiled_best=38.971 (T=128) naive_any=32.796 (ikj/default) naive_novec=12.762 (ikj) accel=1788.588 tiled/naive_any=1.19x tiled/naive_novec=3.05x accel/tiled=45.89x   [src: sweep_summary.csv]
+[f] n=512: exceeds_L2=False (3.00 MiB) tiled_best=32.800 (T=512) naive_any=32.882 (ikj/default) naive_novec=13.047 (ikj) accel=1765.721 tiled/naive_any=1.00x tiled/naive_novec=2.51x accel/tiled=53.83x   [src: sweep_summary.csv]
+[f] n=768: exceeds_L2=False (6.75 MiB) tiled_best=35.357 (T=128) naive_any=32.594 (ikj/default) naive_novec=13.549 (ikj) accel=1893.025 tiled/naive_any=1.08x tiled/naive_novec=2.61x accel/tiled=53.54x   [src: sweep_summary.csv]
+[f] n=1000: exceeds_L2=False (11.44 MiB) tiled_best=32.396 (T=128) naive_any=34.653 (ikj/default) naive_novec=15.028 (ikj) accel=1757.576 tiled/naive_any=0.93x tiled/naive_novec=2.16x accel/tiled=54.25x   [src: sweep_summary.csv]
+[f] n=1024: exceeds_L2=False (12.00 MiB) tiled_best=29.658 (T=768) naive_any=32.628 (ikj/default) naive_novec=13.833 (ikj) accel=1584.175 tiled/naive_any=0.91x tiled/naive_novec=2.14x accel/tiled=53.41x   [src: sweep_summary.csv]
+[f] n=1536: exceeds_L2=True (27.00 MiB) tiled_best=29.107 (T=768) naive_any=32.708 (ikj/default) naive_novec=14.085 (ikj) accel=1526.729 tiled/naive_any=0.89x tiled/naive_novec=2.07x accel/tiled=52.45x   [src: sweep_summary.csv]
+[f] n=2000: exceeds_L2=True (45.78 MiB) tiled_best=40.736 (T=160) naive_any=32.035 (ikj/default) naive_novec=14.253 (ikj) accel=1605.750 tiled/naive_any=1.27x tiled/naive_novec=2.86x accel/tiled=39.42x   [src: sweep_summary.csv]
+[f] n=2048: exceeds_L2=True (48.00 MiB) tiled_best=29.028 (T=1024) naive_any=32.281 (ikj/default) naive_novec=14.103 (ikj) accel=1584.079 tiled/naive_any=0.90x tiled/naive_novec=2.06x accel/tiled=54.57x   [src: sweep_summary.csv]
+[f] n=3000: exceeds_L2=True (103.00 MiB) tiled_best=40.576 (T=160) naive_any=32.240 (ikj/default) naive_novec=14.312 (ikj) accel=1519.133 tiled/naive_any=1.26x tiled/naive_novec=2.84x accel/tiled=37.44x   [src: sweep_summary.csv]
+[f] n=3072: exceeds_L2=True (108.00 MiB) tiled_best=28.739 (T=1024) naive_any=32.782 (ikj/default) naive_novec=14.313 (ikj) accel=1511.427 tiled/naive_any=0.88x tiled/naive_novec=2.01x accel/tiled=52.59x   [src: sweep_summary.csv]
+[f] n=4096: exceeds_L2=True (192.00 MiB) tiled_best=26.250 (T=512) naive_any=32.782 (ikj/default) naive_novec=14.415 (ikj) accel=1531.263 tiled/naive_any=0.80x tiled/naive_novec=1.82x accel/tiled=58.33x   [src: sweep_summary.csv]
+
+== 7. ANCHOR consistency (same config re-run in the T-extension session vs main sweep) ==
+ikj/default d n=1000 T=0: main 16.274 (IQR 0.12%) vs rerun 16.243 (IQR 0.15%) -> -0.19%  [sweep_ext_T_20261214_175823]
+tiled/default d n=2048 T=512: main 13.861 (IQR 0.26%) vs rerun 14.064 (IQR 0.46%) -> +1.46%  [sweep_ext_T_20261214_175823]
+tiled/default f n=3000 T=256: main 26.493 (IQR 0.17%) vs rerun 26.063 (IQR 1.02%) -> -1.62%  [sweep_ext_T_20261214_175823]
+
+== 8. NEON (defaults) vs tiled best vs ikj vs Accelerate (table7_neon_vs_tiled_ikj_accel.csv); median GFLOPS (IQR%) ==
+[d] n=64: tiled_best=21.307 (T=64, 0.5%) ikj=16.416 (0.2%) neon=50.378 (0.8%; mc/kc/nc=256/256/2048) accel=359.841 (0.1%) neon/tiled=2.36x neon/accel=0.14
+[d] n=96: tiled_best=22.701 (T=96, 0.3%) ikj=22.459 (0.1%) neon=50.548 (0.4%; mc/kc/nc=256/256/2048) accel=407.150 (0.3%) neon/tiled=2.23x neon/accel=0.12
+[d] n=128: tiled_best=20.570 (T=128, 0.2%) ikj=20.575 (0.1%) neon=50.793 (0.7%; mc/kc/nc=256/256/2048) accel=429.656 (0.1%) neon/tiled=2.47x neon/accel=0.12
+[d] n=192: tiled_best=22.336 (T=96, 0.0%) ikj=16.482 (0.3%) neon=53.207 (0.4%; mc/kc/nc=256/256/2048) accel=452.811 (0.3%) neon/tiled=2.38x neon/accel=0.12
+[d] n=256: tiled_best=16.278 (T=256, 0.8%) ikj=16.402 (0.2%) neon=53.785 (0.4%; mc/kc/nc=256/256/2048) accel=450.534 (0.3%) neon/tiled=3.30x neon/accel=0.12
+[d] n=384: tiled_best=22.371 (T=96, 0.2%) ikj=16.302 (0.1%) neon=54.659 (0.3%; mc/kc/nc=256/256/2048) accel=475.844 (0.2%) neon/tiled=2.44x neon/accel=0.11
+[d] n=512: tiled_best=16.381 (T=512, 0.3%) ikj=16.566 (0.1%) neon=55.063 (0.7%; mc/kc/nc=256/256/2048) accel=436.742 (0.2%) neon/tiled=3.36x neon/accel=0.13
+[d] n=768: tiled_best=17.303 (T=64, 0.3%) ikj=16.377 (0.2%) neon=54.975 (0.7%; mc/kc/nc=256/256/2048) accel=463.081 (2.5%) neon/tiled=3.18x neon/accel=0.12
+[d] n=1000: tiled_best=23.400 (T=112, 1.0%) ikj=16.274 (0.1%) neon=54.152 (2.3%; mc/kc/nc=256/256/2048) accel=465.387 (3.7%) neon/tiled=2.31x neon/accel=0.12
+[d] n=1024: tiled_best=14.838 (T=768, 0.8%) ikj=16.481 (0.5%) neon=54.305 (0.9%; mc/kc/nc=256/256/2048) accel=418.796 (0.4%) neon/tiled=3.66x neon/accel=0.13
+[d] n=1536: tiled_best=15.390 (T=768, 0.2%) ikj=16.245 (0.1%) neon=54.027 (0.5%; mc/kc/nc=256/256/2048) accel=379.272 (0.4%) neon/tiled=3.51x neon/accel=0.14
+[d] n=2000: tiled_best=20.906 (T=96, 0.3%) ikj=16.261 (0.1%) neon=53.605 (0.5%; mc/kc/nc=256/256/2048) accel=389.766 (0.3%) neon/tiled=2.56x neon/accel=0.14
+[d] n=2048: tiled_best=15.400 (T=1024, 0.2%) ikj=16.398 (0.1%) neon=53.524 (0.4%; mc/kc/nc=256/256/2048) accel=384.362 (0.3%) neon/tiled=3.48x neon/accel=0.14
+[d] n=3000: tiled_best=20.567 (T=112, 0.1%) ikj=16.122 (0.1%) neon=52.328 (0.8%; mc/kc/nc=256/256/2048) accel=397.929 (1.4%) neon/tiled=2.54x neon/accel=0.13
+[d] n=3072: tiled_best=14.962 (T=1024, 0.1%) ikj=16.157 (0.1%) neon=54.123 (0.4%; mc/kc/nc=256/256/2048) accel=383.072 (0.1%) neon/tiled=3.62x neon/accel=0.14
+[d] n=4096: tiled_best=13.498 (T=512, 0.3%) ikj=16.207 (0.8%) neon=53.702 (0.2%; mc/kc/nc=256/256/2048) accel=393.711 (0.1%) neon/tiled=3.98x neon/accel=0.14
+[f] n=64: tiled_best=16.717 (T=64, 0.5%) ikj=30.556 (0.3%) neon=92.483 (0.6%; mc/kc/nc=512/256/2048) accel=967.321 (0.5%) neon/tiled=5.53x neon/accel=0.10
+[f] n=96: tiled_best=30.729 (T=96, 0.7%) ikj=33.560 (1.5%) neon=97.621 (0.5%; mc/kc/nc=512/256/2048) accel=1269.349 (0.1%) neon/tiled=3.18x neon/accel=0.08
+[f] n=128: tiled_best=39.367 (T=128, 0.0%) ikj=39.274 (0.1%) neon=101.616 (0.6%; mc/kc/nc=512/256/2048) accel=1443.822 (0.1%) neon/tiled=2.58x neon/accel=0.07
+[f] n=192: tiled_best=35.717 (T=128, 0.4%) ikj=31.365 (0.0%) neon=106.286 (0.5%; mc/kc/nc=512/256/2048) accel=1600.608 (0.1%) neon/tiled=2.98x neon/accel=0.07
+[f] n=256: tiled_best=35.374 (T=128, 0.1%) ikj=32.069 (0.1%) neon=107.711 (0.9%; mc/kc/nc=512/256/2048) accel=1688.868 (0.2%) neon/tiled=3.04x neon/accel=0.06
+[f] n=384: tiled_best=38.971 (T=128, 0.1%) ikj=32.796 (0.3%) neon=109.998 (0.4%; mc/kc/nc=512/256/2048) accel=1788.588 (0.1%) neon/tiled=2.82x neon/accel=0.06
+[f] n=512: tiled_best=32.800 (T=512, 0.1%) ikj=32.882 (0.1%) neon=111.925 (0.4%; mc/kc/nc=512/256/2048) accel=1765.721 (0.0%) neon/tiled=3.41x neon/accel=0.06
+[f] n=768: tiled_best=35.357 (T=128, 0.2%) ikj=32.594 (0.2%) neon=113.152 (0.7%; mc/kc/nc=512/256/2048) accel=1893.025 (0.1%) neon/tiled=3.20x neon/accel=0.06
+[f] n=1000: tiled_best=32.396 (T=128, 0.3%) ikj=34.653 (1.0%) neon=113.301 (1.1%; mc/kc/nc=512/256/2048) accel=1757.576 (0.1%) neon/tiled=3.50x neon/accel=0.06
+[f] n=1024: tiled_best=29.658 (T=768, 0.2%) ikj=32.628 (0.3%) neon=113.166 (0.9%; mc/kc/nc=512/256/2048) accel=1584.175 (0.5%) neon/tiled=3.82x neon/accel=0.07
+[f] n=1536: tiled_best=29.107 (T=768, 0.9%) ikj=32.708 (0.2%) neon=110.904 (1.5%; mc/kc/nc=512/256/2048) accel=1526.729 (0.3%) neon/tiled=3.81x neon/accel=0.07
+[f] n=2000: tiled_best=40.736 (T=160, 0.2%) ikj=32.035 (0.4%) neon=110.414 (1.2%; mc/kc/nc=512/256/2048) accel=1605.750 (1.2%) neon/tiled=2.71x neon/accel=0.07
+[f] n=2048: tiled_best=29.028 (T=1024, 0.1%) ikj=32.281 (0.9%) neon=108.250 (0.5%; mc/kc/nc=512/256/2048) accel=1584.079 (0.5%) neon/tiled=3.73x neon/accel=0.07
+[f] n=3000: tiled_best=40.576 (T=160, 0.2%) ikj=32.240 (0.1%) neon=108.990 (0.5%; mc/kc/nc=512/256/2048) accel=1519.133 (0.2%) neon/tiled=2.69x neon/accel=0.07
+[f] n=3072: tiled_best=28.739 (T=1024, 0.3%) ikj=32.782 (0.0%) neon=108.909 (0.1%; mc/kc/nc=512/256/2048) accel=1511.427 (0.0%) neon/tiled=3.79x neon/accel=0.07
+[f] n=4096: tiled_best=26.250 (T=512, 0.1%) ikj=32.782 (0.0%) neon=106.307 (0.2%; mc/kc/nc=512/256/2048) accel=1531.263 (2.8%) neon/tiled=4.05x neon/accel=0.07
+
+== 9. NEON blocking sweep at n=2048 (table8_neon_blocking_n2048.csv); NC=2048 grid MC x KC, median GFLOPS ==
+[d] best MC=64 KC=128: 55.333 GFLOPS (IQR 0.37%); worst 51.451; spread best/worst = 1.075x; configs within 1% of best: 3 of 16; default (mc/kc/nc = 256/..): see section 8
+    NC stage [d] MC=64 KC=128 NC=1024: 54.560 GFLOPS (IQR 0.42%)   (NC>n is clamped to n by the kernel)
+    NC stage [d] MC=64 KC=128 NC=4096: 55.440 GFLOPS (IQR 0.43%)   (NC>n is clamped to n by the kernel)
+[f] best MC=128 KC=128: 114.113 GFLOPS (IQR 0.19%); worst 110.044; spread best/worst = 1.037x; configs within 1% of best: 3 of 16; default (mc/kc/nc = 512/..): see section 8
+    NC stage [f] MC=128 KC=128 NC=1024: 111.955 GFLOPS (IQR 0.38%)   (NC>n is clamped to n by the kernel)
+    NC stage [f] MC=128 KC=128 NC=4096: 114.516 GFLOPS (IQR 0.81%)   (NC>n is clamped to n by the kernel)
+
+== 10. E-core (QoS e = BACKGROUND; steers to E-cores, NOT pinned) predicted vs best T, double (table9_ecore_pred_vs_best.csv) ==
+n=512 W3: INFEASIBLE in frozen E-core predictions (T_pred = grid minimum fallback, not scored); T_best=128 ties=[]
+n=512 Wb: T_pred=8.0 (nearest measured T_used=16.0) T_best=128 ties=[] gap=38.79% in_tie_set=False
+n=1000 W3: T_pred=40.0 (nearest measured T_used=40.0) T_best=40 ties=[] gap=0.00% in_tie_set=True
+n=1000 Wb: T_pred=64.0 (nearest measured T_used=64.0) T_best=40 ties=[] gap=6.24% in_tie_set=False
+n=2048 W3: INFEASIBLE in frozen E-core predictions (T_pred = grid minimum fallback, not scored); T_best=128 ties=[]
+n=2048 Wb: T_pred=8.0 (nearest measured T_used=16.0) T_best=128 ties=[] gap=35.12% in_tie_set=False
+n=512 ikj (E-core): 2.610 GFLOPS (IQR 7.46%)
+n=512 neon (E-core): 7.688 GFLOPS (IQR 5.87%)
+n=512 tiled best on E-core T=128: 2.443 GFLOPS (IQR 20.44%); P-core best (main+ext) T=512: 16.381 GFLOPS -> E/P = 0.149
+n=1000 ikj (E-core): 2.389 GFLOPS (IQR 3.28%)
+n=1000 neon (E-core): 8.056 GFLOPS (IQR 5.16%)
+n=1000 tiled best on E-core T=40: 2.721 GFLOPS (IQR 4.46%); P-core best (main+ext) T=112: 23.400 GFLOPS -> E/P = 0.116
+n=2048 ikj (E-core): 2.628 GFLOPS (IQR 1.02%)
+n=2048 neon (E-core): 8.177 GFLOPS (IQR 0.77%)
+n=2048 tiled best on E-core T=128: 1.973 GFLOPS (IQR 0.94%); P-core best (main+ext) T=1024: 15.400 GFLOPS -> E/P = 0.128
+
