@@ -1,0 +1,7 @@
+{
+ "output": "p2f_tab_agg.tex",
+ "generated": "2026-12-15T05:42:43",
+ "sources": {
+  "analysis/out/final_20261214/table5c_pred_vs_empirical_aggregate.csv": "6d9273469cf51fb280255ff758e469422be0f5184444942f98ecedea841cc780"
+ }
+}

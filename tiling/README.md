@@ -139,3 +139,6 @@ Two-level cache-blocked GEMM with packing and an intrinsics micro-kernel, `C += 
 - Asm check (`make asm` -> `build/asm/neon_default.s`): the micro-kernel is inlined; its k-loop has 16 `fmla` per
   iteration, 16 accumulators in v0-v7/v16-v23, no stack access in the loop. A code-review bundle is in
   `docs/neon_review_bundle.md`.
+
+## Report tables
+`python3 analysis/make_report_tables.py OUTDIR` regenerates the nine main-sweep report tables (`p2f_tab_{loop,vec,pow2,bestT,agg,l2,kern,ecore,anchor}.tex`) from `analysis/out/final_20261214/` CSVs; `--check` diffs them against `report/sections` (exit 1 on mismatch). Committed output: `analysis/out/report_tables_20261215/`.

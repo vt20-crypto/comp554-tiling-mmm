@@ -1,0 +1,8 @@
+{
+ "output": "p2f_tab_bestT.tex",
+ "generated": "2026-12-15T05:42:43",
+ "sources": {
+  "analysis/out/final_20261214/table4_best_T.csv": "c0eb171e9af11bf2153cbee4c884d517f46ffb3400d5bdb4cba8bc3fc0f84fe6",
+  "analysis/out/final_20261214/table5_pred_vs_empirical.csv": "94e09aca341b809d2a83ac640941918edb51fb2502991905046f793aaecf65dd"
+ }
+}
