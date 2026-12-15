@@ -1,0 +1,12 @@
+{
+ "output": "table_all_configs.csv",
+ "generated": "2026-12-14T22:14:25",
+ "sources": {
+  "results/raw/energy_20261214_201616/energy_summary.csv": "1365e442e81eb427c367101e6d71247f464ed33eea52b4e401f72932b9484393",
+  "analysis/out/final_20261214/table4_best_T.csv": "c0eb171e9af11bf2153cbee4c884d517f46ffb3400d5bdb4cba8bc3fc0f84fe6",
+  "results/raw/sweep_20261210_221724/sweep_summary.csv": "5433570a2fd7474b264c1ebe727a7d411ae92ce2d6c27211f51e327ad1d6a597",
+  "results/raw/sweep_ext_T_20261214_175823/sweep_summary.csv": "ab7d38c5a224ad24808d2e057b859fb29bcdf8682e20d1286b58a40938720845",
+  "results/raw/neon_defaults_20261214_181419/sweep_summary.csv": "ce51c6655bb5c38747095863faa537a3a0f2fe509506aabd2086cbeb19f4ba13",
+  "results/raw/ecore_gemm_20261214_181951/sweep_summary.csv": "08a9992658fca20c1a4fbd876320361c9f400ea768ea40aa63ac9a878e87f094"
+ }
+}

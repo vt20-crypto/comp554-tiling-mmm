@@ -87,7 +87,12 @@ Limits: a kernel can pass only for the inputs tested (random in [-1,1]); n = 1 i
 `bench/mmm_bench.c`; `tests/run_tests.sh`; `scripts/env_capture.sh`; `results/raw/`;
 `model/`, `analysis/` (empty so far).
 
-## Energy measurement (objective O2: energy per GFLOP vs T) -- tooling only, NO results yet
+## Sweep size: 810 planned vs 800 run
+`results/raw/sweep_20261210_221724/sweep.log` prints `plan: 810 configs after static caps (30 skipped)`; the 800 configs actually run are 810 minus 10 *dynamic-cap* skips
+(`skipped.csv`: 30 `static cap` + 10 `dynamic cap > 120.0s` = 40; all 10 are NOVEC jki/kji at double n=1536, 2000, 2048 and float n=2000, 2048; log: `after dynamic caps: 800 configs`).
+
+## Energy measurement (objective O2: energy per GFLOP vs T)
+Results: `results/raw/energy_20261214_201616/` (56/56 configs), `analysis/energy_analyze.py` -> `energy_summary.csv`, `analysis/energy_report.py` -> `analysis/out/energy_20261214/`. The text below describes the tooling.
 Files: `scripts/energy_run.py` (driver, root), `analysis/energy_analyze.py`, `scripts/energy_configs_draft.csv` (DRAFT; final T list
 chosen after the sweep analysis), `tests/test_energy_analyze.py` (parser test on a hand-written SYNTHETIC powermetrics sample).
 Per config: 20 s idle baseline, bench run (`--min-ms 10000 --reps 3 --warmup 1 --qos p|e --check 1`, `VECLIB_MAXIMUM_THREADS=1`),

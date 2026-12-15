@@ -1,0 +1,60 @@
+configs: 56; PASS: 56; low_samples flagged: 0; run_rc!=0: 0
+timed_frac range: 0.426 .. 0.601
+P_idle_W range: 0.0361 .. 2.4672; median 0.1622; configs with P_idle_W > 1.0 W: 7
+P_net_W <= 0 (net metrics undefined): 2 configs: c009_default_tiled_d_n1000_T256_qe, c020_default_ikj_d_n1000_T0_qe
+max gpu_run_W: 0.1447; max ane_run_W: 0.1052
+P-core tiled: n_cfg=33 P_run_W 6.133 .. 9.308; J/GFLOP net 0.15362 .. 1.65281
+P-core ikj: n_cfg=6 P_run_W 6.630 .. 7.992; J/GFLOP net 0.20059 .. 0.41029
+P-core neon: n_cfg=6 P_run_W 6.634 .. 7.139; J/GFLOP net 0.05862 .. 0.12970
+P-core accel: n_cfg=6 P_run_W 3.317 .. 4.507; J/GFLOP net 0.00106 .. 0.00922
+P-core tiled: Spearman rho(J_per_GFLOP_net, 1/gflops) = 0.969; Spearman rho(P_run_W, gflops) = 0.232
+E-core: P_run_W 0.1951 .. 0.6585; P_net_W -0.0855 .. 0.1286
+
+Optimal T within the T set run in the energy run (P-cores, tiled):
+  d n=1000: T set [16 40 80 112 256 512]  time-opt T=112 (21.175 GFLOPS)  energy-opt(net) T=112 (0.36411 J/GFLOP)  energy-opt(gross) T=112 (0.36730 J/GFLOP)  coincide net=True gross=True  worst/best J_net 1.891; time-opt J_net excess over min 0.00% | sweep best T=112 (23.400 GFLOPS) in energy set=True time-opt==sweep best: True
+  d n=2048: T set [8 32 128 512 1024]  time-opt T=1024 (15.431 GFLOPS)  energy-opt(net) T=1024 (0.42983 J/GFLOP)  energy-opt(gross) T=1024 (0.43759 J/GFLOP)  coincide net=True gross=True  worst/best J_net 3.845; time-opt J_net excess over min 0.00% | sweep best T=1024 (15.400 GFLOPS) in energy set=True time-opt==sweep best: True
+  d n=3000: T set [16 40 96 112 256 512]  time-opt T=112 (20.602 GFLOPS)  energy-opt(net) T=112 (0.36043 J/GFLOP)  energy-opt(gross) T=112 (0.36747 J/GFLOP)  coincide net=True gross=True  worst/best J_net 2.024; time-opt J_net excess over min 0.00% | sweep best T=112 (20.567 GFLOPS) in energy set=True time-opt==sweep best: True
+  f n=1000: T set [16 72 128 256 512]  time-opt T=128 (32.530 GFLOPS)  energy-opt(net) T=512 (0.23510 J/GFLOP)  energy-opt(gross) T=512 (0.24073 J/GFLOP)  coincide net=False gross=False  worst/best J_net 1.674; time-opt J_net excess over min 1.08% | sweep best T=128 (32.396 GFLOPS) in energy set=True time-opt==sweep best: True
+  f n=2048: T set [8 32 128 512 1024]  time-opt T=1024 (29.182 GFLOPS)  energy-opt(net) T=1024 (0.22363 J/GFLOP)  energy-opt(gross) T=512 (0.24953 J/GFLOP)  coincide net=True gross=False  worst/best J_net 5.668; time-opt J_net excess over min 0.00% | sweep best T=1024 (29.028 GFLOPS) in energy set=True time-opt==sweep best: True
+  f n=3000: T set [16 56 128 160 256 512]  time-opt T=160 (40.339 GFLOPS)  energy-opt(net) T=160 (0.15362 J/GFLOP)  energy-opt(gross) T=160 (0.19445 J/GFLOP)  coincide net=True gross=True  worst/best J_net 2.429; time-opt J_net excess over min 0.00% | sweep best T=160 (40.576 GFLOPS) in energy set=True time-opt==sweep best: True
+
+Kernel comparison (P-cores), tiled at its time-optimal T within the energy set; ratio = tiled J/GFLOP / kernel J/GFLOP:
+  d n=1000 ikj             T=0        16.270 GFLOPS  P_run 7.122 W  P_net 6.676 W  J/GFLOP net 0.41029 gross 0.43772  tiled/this net 0.89 gross 0.84
+  d n=1000 tiled_time_opt  T=112      21.175 GFLOPS  P_run 7.777 W  P_net 7.710 W  J/GFLOP net 0.36411 gross 0.36730  tiled/this net 1.00 gross 1.00
+  d n=1000 neon            T=0        54.770 GFLOPS  P_run 7.139 W  P_net 6.978 W  J/GFLOP net 0.12741 gross 0.13035  tiled/this net 2.86 gross 2.82
+  d n=1000 accel           T=0       433.564 GFLOPS  P_run 4.507 W  P_net 3.998 W  J/GFLOP net 0.00922 gross 0.01040  tiled/this net 39.49 gross 35.32
+  d n=2048 ikj             T=0        16.418 GFLOPS  P_run 6.751 W  P_net 6.592 W  J/GFLOP net 0.40152 gross 0.41119  tiled/this net 1.07 gross 1.06
+  d n=2048 tiled_time_opt  T=1024     15.431 GFLOPS  P_run 6.753 W  P_net 6.633 W  J/GFLOP net 0.42983 gross 0.43759  tiled/this net 1.00 gross 1.00
+  d n=2048 neon            T=0        52.370 GFLOPS  P_run 6.743 W  P_net 5.577 W  J/GFLOP net 0.10648 gross 0.12876  tiled/this net 4.04 gross 3.40
+  d n=2048 accel           T=0       380.200 GFLOPS  P_run 3.317 W  P_net 3.240 W  J/GFLOP net 0.00852 gross 0.00872  tiled/this net 50.45 gross 50.18
+  d n=3000 ikj             T=0        16.141 GFLOPS  P_run 6.634 W  P_net 6.484 W  J/GFLOP net 0.40173 gross 0.41101  tiled/this net 0.90 gross 0.89
+  d n=3000 tiled_time_opt  T=112      20.602 GFLOPS  P_run 7.571 W  P_net 7.425 W  J/GFLOP net 0.36043 gross 0.36747  tiled/this net 1.00 gross 1.00
+  d n=3000 neon            T=0        51.761 GFLOPS  P_run 6.750 W  P_net 6.713 W  J/GFLOP net 0.12970 gross 0.13040  tiled/this net 2.78 gross 2.82
+  d n=3000 accel           T=0       394.712 GFLOPS  P_run 3.673 W  P_net 3.581 W  J/GFLOP net 0.00907 gross 0.00931  tiled/this net 39.74 gross 39.47
+  f n=1000 ikj             T=0        33.083 GFLOPS  P_run 7.992 W  P_net 7.864 W  J/GFLOP net 0.23770 gross 0.24156  tiled/this net 1.00 gross 1.06
+  f n=1000 tiled_time_opt  T=128      32.530 GFLOPS  P_run 8.296 W  P_net 7.730 W  J/GFLOP net 0.23764 gross 0.25502  tiled/this net 1.00 gross 1.00
+  f n=1000 neon            T=0       111.619 GFLOPS  P_run 6.634 W  P_net 6.543 W  J/GFLOP net 0.05862 gross 0.05943  tiled/this net 4.05 gross 4.29
+  f n=1000 accel           T=0      1758.345 GFLOPS  P_run 4.336 W  P_net 1.869 W  J/GFLOP net 0.00106 gross 0.00247  tiled/this net 224.19 gross 103.25
+  f n=2048 ikj             T=0        32.581 GFLOPS  P_run 6.787 W  P_net 6.572 W  J/GFLOP net 0.20170 gross 0.20833  tiled/this net 1.11 gross 1.20
+  f n=2048 tiled_time_opt  T=1024     29.182 GFLOPS  P_run 7.318 W  P_net 6.526 W  J/GFLOP net 0.22363 gross 0.25077  tiled/this net 1.00 gross 1.00
+  f n=2048 neon            T=0       110.179 GFLOPS  P_run 6.821 W  P_net 6.658 W  J/GFLOP net 0.06043 gross 0.06191  tiled/this net 3.70 gross 4.05
+  f n=2048 accel           T=0      1539.886 GFLOPS  P_run 3.623 W  P_net 3.542 W  J/GFLOP net 0.00230 gross 0.00235  tiled/this net 97.23 gross 106.71
+  f n=3000 ikj             T=0        32.270 GFLOPS  P_run 6.630 W  P_net 6.473 W  J/GFLOP net 0.20059 gross 0.20547  tiled/this net 0.77 gross 0.95
+  f n=3000 tiled_time_opt  T=160      40.339 GFLOPS  P_run 7.844 W  P_net 6.197 W  J/GFLOP net 0.15362 gross 0.19445  tiled/this net 1.00 gross 1.00
+  f n=3000 neon            T=0       107.624 GFLOPS  P_run 6.801 W  P_net 6.704 W  J/GFLOP net 0.06229 gross 0.06320  tiled/this net 2.47 gross 3.08
+  f n=3000 accel           T=0      1525.066 GFLOPS  P_run 4.261 W  P_net 3.771 W  J/GFLOP net 0.00247 gross 0.00279  tiled/this net 62.19 gross 69.70
+
+P vs E (double, n=1000):
+  tiled T=256: GFLOPS E 2.507 P 13.876 | P_run E 0.3573 P 6.8368 W | P_net E -0.0196 P 6.7663 | GFLOPS/W gross E 7.017 P 2.030 (E/P 3.46) | net E -- P 2.051 (E/P --)
+  ikj T=0: GFLOPS E 0.708 P 16.270 | P_run E 0.6174 P 7.1219 W | P_net E -0.0855 P 6.6756 | GFLOPS/W gross E 1.147 P 2.284 (E/P 0.50) | net E -- P 2.437 (E/P --)
+  tiled T=40: GFLOPS E 3.128 P 15.310 | P_run E 0.6585 P 7.9914 W | P_net E 0.0068 P 7.9201 | GFLOPS/W gross E 4.751 P 1.916 (E/P 2.48) | net E 462.795 P 1.933 (E/P 239.41)
+  neon T=0: GFLOPS E 7.683 P 54.770 | P_run E 0.1958 P 7.1394 W | P_net E 0.1286 P 6.9781 | GFLOPS/W gross E 39.239 P 7.671 (E/P 5.11) | net E 59.756 P 7.849 (E/P 7.61)
+  tiled T=64: E-only (no P counterpart): 2.594 GFLOPS, GFLOPS/W gross 13.296
+
+GFLOPS agreement energy run vs sweep: matched 56 of 56 configs; ratio min 0.296 max 1.220 median 1.001; flagged (>10%): 3
+  unmatched: none
+  FLAG c009_default_tiled_d_n1000_T256_qe: energy 2.507 vs sweep 2.054 (ecore) ratio 1.220
+  FLAG c020_default_ikj_d_n1000_T0_qe: energy 0.708 vs sweep 2.389 (ecore) ratio 0.296
+  FLAG c024_default_tiled_d_n1000_T40_qe: energy 3.128 vs sweep 2.721 (ecore) ratio 1.150
+  qos p: n=51 ratio min 0.905 max 1.032
+  qos e: n=5 ratio min 0.296 max 1.220
