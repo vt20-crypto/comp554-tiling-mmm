@@ -1,0 +1,2 @@
+kernel,dtype,n,T,reps,warmup,qos,build,median_ns,min_ns,q1_ns,q3_ns,iqr_ns,median_gflops,max_gflops,check_err,check_pass,addr_A,addr_B,addr_C,inner,min_ms,mc,kc,nc
+tiled,d,1000,40,3,1,e,default,592418431.0,401827039,497122735.0,674567046.0,177444311.0,3.375992,4.977266,0,PASS,0x721e404000,0x721ec08000,0x721f40c000,15,10000,0,0,0

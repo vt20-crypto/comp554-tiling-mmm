@@ -1,0 +1,75 @@
+== c000_default_tiled_d_n1000_T64_qe after run
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+
+== c001_default_tiled_d_n1000_T40_qe after run
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+
+== c002_default_tiled_d_n1000_T256_qe after run
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+
+== c003_default_neon_d_n1000_T0_qe after run
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+
+== c004_default_neon_d_n1000_T0_qe after run
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+
+== c005_default_tiled_d_n1000_T64_qe after run
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+
+== c006_default_neon_d_n1000_T0_qe after run
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+
+== c007_default_tiled_d_n1000_T40_qe after run
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+
+== c008_default_tiled_d_n1000_T256_qe after run
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+
+== c009_default_tiled_d_n1000_T64_qe after run
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+
+== c010_default_ikj_d_n1000_T0_qe after run
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+
+== c011_default_ikj_d_n1000_T0_qe after run
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+
+== c012_default_tiled_d_n1000_T256_qe after run
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+
+== c013_default_tiled_d_n1000_T40_qe after run
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+
+== c014_default_ikj_d_n1000_T0_qe after run
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+

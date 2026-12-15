@@ -1,0 +1,4 @@
+VECLIB_MAXIMUM_THREADS=1 scripts/energy_run.py scripts/energy_configs_ecore_rerun.csv --out-dir results/raw/energy_ecore_rerun_20261215_001636
+seed=554
+powermetrics: powermetrics -i 200 -s cpu_power,gpu_power --format plist --handle-invalid-values | gzip -c > /Users/aneeshthatiparti/Documents/GitHub/comp554/tiling/results/raw/energy_ecore_rerun_20261215_001636/powermetrics.plist.gz
+powermetrics_launch_ns=1797315401492051000
